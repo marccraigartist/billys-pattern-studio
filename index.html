@@ -158,6 +158,108 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
  nav button:not(.dark){width:31px}.brand>span{width:6.75em}nav .dark{padding:0 10px}
 }
 @media(max-width:327px){.brand .flower{display:none}.round{width:36px;min-height:36px}.datetext{font-size:.76rem}.datetext:before{display:none}.datecount{font-size:.71rem}.label{letter-spacing:.05em}.small{font-size:.76rem}#reset{margin-right:0}}
+.layout{grid-template-areas:"modes copy" "art copy" "palette copy";grid-template-rows:auto auto 1fr;padding-top:clamp(22px,2.2vw,36px)}
+.mixbar{display:flex;grid-area:modes;align-items:center;justify-content:space-between;gap:9px;margin-bottom:18px}
+.modes{display:flex;align-items:center;background:#ede9e0;border-radius:35px;padding:4px}
+.modes button{font-size:.93rem;min-height:38px;padding:0 18px;border-radius:30px;gap:6px;white-space:nowrap}
+.modes [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.modes button svg{width:17px;height:17px;color:var(--accent)}
+.modes [aria-pressed=true] svg{color:#ff987a}
+#surprise{padding:0 18px;min-height:44px;gap:8px;font-size:.94rem;background:#ce3b24;color:white;white-space:nowrap}
+#surprise:hover{background:#9f2916}
+#surprise:disabled{background:#dad7cf;color:#514b43;cursor:default}
+#surprise svg{width:19px;height:19px}
+#mixPanel{min-width:0}
+#mixFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px 14px}
+.slot>label{display:block;color:#504e48;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.095em;margin:0 0 5px 2px}
+.slot .control{display:flex;align-items:stretch;border:1px solid #cfc9bb;border-radius:9px;background:#fffcf7}
+.slot .select{flex:1;min-width:0}
+.slot select{width:100%;display:block;height:46px;line-height:1.1;border-radius:9px;padding:0 28px 0 12px;background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem;letter-spacing:-.025em}
+.slot .select svg{width:17px;height:17px;right:7px}
+.slot .lock{width:40px;border-left:1px solid var(--line);flex-shrink:0;color:#78746a}
+.slot .lock svg{width:17px;height:17px}
+.slot .lock:hover{color:var(--accent)}
+.slot .lock[aria-pressed=true]{background:#fbe0d7;color:#a32312;border-radius:0 8px 8px 0;border-color:#deae98}
+.mix-actions{display:flex;justify-content:space-between;gap:8px;padding-top:8px}
+.mix-actions button{font-size:.89rem;color:var(--accent);font-weight:700;gap:6px;min-height:38px}
+.mix-actions button:hover{text-decoration:underline;text-underline-offset:3px}
+.mix-actions button svg{width:18px;height:18px}
+#notesBox{padding:5px 0 13px}
+#notesBox p{font-size:.96rem;line-height:1.47;margin-top:5px}
+#notesBox p+p{margin-top:10px}
+.mixing h1{font-size:clamp(52px,4.5vw,69px);margin:18px 0;line-height:1}
+.mixing h1 i{display:inline;margin-left:.04em}
+.mixing .brief{margin-top:10px;padding-top:21px}
+.mixing .brief p,.mixing .task p{font-size:clamp(1.02rem,1.25vw,1.16rem);line-height:1.5}
+.mixing .task,.mixing .quote{margin-top:21px;padding-top:21px}
+.mixing .quote blockquote{font-size:clamp(1.32rem,1.8vw,1.73rem)}
+.mixing .task p,.mixing .brief p{margin-top:10px}
+#mixTip{font-size:.91rem;color:var(--muted);line-height:1.4;margin-top:7px}
+#mixTip svg{width:15px;height:15px}
+#saveDialog .tabs button{white-space:nowrap}
+#tileLink{border-radius:24px;display:flex;min-height:42px}
+#showTile{position:absolute;bottom:20px;left:20px;background:var(--paper);border-radius:32px;box-shadow:0 2px 9px #160d0322;min-height:42px;padding:0 16px;gap:8px;font-size:.88rem}
+#showTile svg{width:18px;height:18px}
+#showTile[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#pasteText{overflow-wrap:anywhere;white-space:pre-line}
+@media(min-width:761px) and (max-width:1080px){
+ .mixbar{gap:6px}.modes button{padding:0 11px;min-height:36px;font-size:.86rem}
+ #surprise{padding:0 13px;font-size:.86rem;gap:6px;min-height:42px}
+ .modes button svg{display:none}
+ #mixFields{gap:10px}.slot select{font-size:.94rem;padding:0 23px 0 9px}.slot .lock{width:35px}
+ .mixing h1{font-size:clamp(37px,4.7vw,55px)}
+}
+@media(min-width:761px) and (max-width:920px){
+ .modes button{padding:0 10px;font-size:.82rem}#surprise{padding:0 10px;font-size:.82rem}
+ .slot .lock{width:32px}.slot select{font-size:.88rem;letter-spacing:-.04em}
+ .mix-actions button{font-size:.84rem}
+ .mixing .brief p,.mixing .task p{font-size:1.01rem}
+}
+@media(max-width:760px){
+ .layout{padding-top:11px}.datebar{order:-5;margin-bottom:8px}
+ .mixbar{order:-4;margin-bottom:14px;gap:6px}
+ .modes button{padding:0 13px;min-height:35px;font-size:.89rem}
+ #surprise{min-height:42px;padding:0 14px;font-size:.88rem}
+ #showTile{bottom:13px;left:13px}
+ .mixing h1{font-size:clamp(37px,10vw,61px);margin:18px 0}
+ .mixing .brief{margin-top:9px}
+ #mixFields{gap:10px}.slot select{font-size:16px;padding:0 24px 0 9px;letter-spacing:-.04em}
+ .slot .lock{width:37px}
+ .mix-actions{padding-top:8px}.mix-actions button{font-size:.85rem}
+ #mixTip{font-size:.86rem}
+}
+@media(max-width:460px){
+ .modes button{padding:0 10px;font-size:.83rem}.modes button svg{display:none}
+ #surprise{padding:0 13px;gap:6px;font-size:.84rem}
+ .slot select{font-size:.92rem}.slot .lock{width:34px}
+ .slot .select svg{right:4px}
+ .mix-actions button{font-size:.84rem;gap:4px}
+}
+@media(max-width:370px){
+ .modes button{padding:0 8px;font-size:.79rem}#surprise{font-size:.79rem;padding:0 12px}
+ #surprise svg,.mix-actions button svg{display:none}
+ .slot .lock{width:31px}.slot select{font-size:.85rem}
+ #mixFields{gap:7px}.slot>label{font-size:11px}
+}
+
+.selectedName{display:none}
+@media(max-width:1150px){
+ .slot .select{min-height:46px}
+ .slot .select:focus-within{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+ .slot .select select{opacity:0;position:absolute;inset:0;height:100%;font-size:16px}
+ .selectedName{display:block;min-width:0;padding:4px 21px 4px 8px;font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere;line-height:1.18;font-size:14px;pointer-events:none}
+ .slot .select svg{right:3px}
+}
+@media(max-width:373px),(min-width:761px) and (max-width:794px){
+ .selectedName{font-size:13px;padding-left:6px;padding-right:16px}
+ .slot .select svg{right:1px;width:14px}
+}
+@media(max-width:335px){
+ #mixFields{grid-template-columns:minmax(0,1fr)}
+ .slot{display:grid;grid-template-columns:93px minmax(0,1fr);align-items:center}
+ .slot>label{margin-bottom:0}
+}
+
 </style>
 </head>
 <body>
@@ -179,6 +281,13 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 <symbol id="external" viewBox="0 0 24 24"><path d="M13 5H5v15h15v-8m-10 2L21 3m-6 0h6v6"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-10 12 12)"/><g fill="currentColor" stroke="none"><circle cx="7" cy="8.5" r="1.5"/><circle cx="15.5" cy="7" r="1.5"/><circle cx="8.5" cy="17" r="1.5"/><circle cx="17" cy="15.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/></g></symbol>
+<symbol id="locked" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="unlocked" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3"/></symbol>
+<symbol id="switch" viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="M11 13a4 4 0 0 0 6 0l3-3a4.25 4.25 0 0 0-6-6l-2 2M13 11a4 4 0 0 0-6 0l-3 3a4.25 4.25 0 0 0 6 6l2-2"/></symbol>
 </defs></svg>
 <header><div class="bar">
 <button class="brand" id="home" aria-label="Billy’s Pattern Studio, today"><svg class="flower" aria-hidden="true"><use href="#bloom"></use></svg><span>Billy’s Pattern Studio</span></button>
@@ -190,9 +299,14 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 </nav>
 </div></header>
 <main class="layout">
+<div class="mixbar">
+<div class="modes" role="group" aria-label="Choose a pattern"><button id="original" aria-pressed="true">Daily print</button><button id="mixMode" aria-pressed="false"><svg aria-hidden="true"><use href="#shuffle"></use></svg>Mix &amp; match</button></div>
+<button id="surprise" class="dark"><svg aria-hidden="true"><use href="#dice"></use></svg>Surprise me</button>
+</div>
 <div class="art">
 <canvas id="swatch" width="1200" height="1200" role="img"></canvas>
 <button id="love" class="float" title="Add to favourites" aria-label="Add to favourites"><svg aria-hidden="true"><use href="#heart"></use></svg></button>
+<button id="showTile" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#repeat"></use></svg><span>See repeat</span></button>
 <button id="zoom" class="float" title="Enlarge print" aria-label="Enlarge print"><svg aria-hidden="true"><use href="#expand"></use></svg></button>
 </div>
 <section class="copy" aria-live="polite">
@@ -202,11 +316,16 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 </div>
 <h1 id="title"></h1>
 <div class="ingredients" id="sources"></div>
+<div id="mixPanel" hidden><div id="mixFields"><div class="slot"><label for="mixa">Background</label><div class="control"><div class="select"><select id="mixa"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="locka" title="Lock background"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixb">Accent</label><div class="control"><div class="select"><select id="mixb"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockb" title="Lock accent"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixm">Motif</label><div class="control"><div class="select"><select id="mixm"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockm" title="Lock motif"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixw">Wild card</label><div class="control"><div class="select"><select id="mixw"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockw" title="Lock wild card"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div></div>
+<div class="mix-actions"><button id="swap"><svg aria-hidden="true"><use href="#switch"></use></svg>Swap styles</button><button id="notes" aria-expanded="false" aria-controls="notesBox"><svg aria-hidden="true"><use href="#info"></use></svg>Style notes</button><button id="shareMix"><svg aria-hidden="true"><use href="#chain"></use></svg>Copy link</button></div>
+<div id="notesBox" hidden><p id="fieldNote"></p><p id="accentNote"></p></div>
+</div>
 <div class="brief"><div class="row"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#pencil"></use></svg>Pattern prompt</h3><button class="iconbutton" id="copy" title="Copy prompt and colours" aria-label="Copy prompt and colours"><svg aria-hidden="true"><use href="#copyicon"></use></svg></button></div><p id="prompt"></p></div>
 <div class="task"><div class="row"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#scissors"></use></svg>Creative challenge</h3><span class="timing" id="minutes"></span></div><p id="challenge"></p></div>
 <div class="quote"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M16 0C5 3 0 11 0 20q0 10 9 10a8 8 0 0 0 1-16Q9 9 18 3Zm21 0C26 3 21 11 21 20q0 10 9 10a8 8 0 0 0 1-16Q30 9 39 3Z"/></svg><div><blockquote id="quotation"></blockquote><a id="author" target="_blank" rel="noopener noreferrer"><span id="artist"></span><svg aria-hidden="true"><use href="#external"></use></svg></a></div></div>
 </section>
-<section class="palette"><div class="minihead"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#palette"></use></svg>Colour palette</h3><div class="inline"><button class="small" id="reset" hidden>Reset</button><button class="small" id="remix"><svg aria-hidden="true"><use href="#shuffle"></use></svg>Remix colours</button></div></div><div id="chips"></div></section>
+<section class="palette"><div class="minihead"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#palette"></use></svg>Colour palette</h3><div class="inline"><button class="small" id="reset" hidden>Reset</button><button class="small" id="remix"><svg aria-hidden="true"><use href="#shuffle"></use></svg>Remix colours</button></div></div><div id="chips"></div>
+<p id="mixTip" hidden><svg aria-hidden="true"><use href="#unlocked"></use></svg> Lock a choice to keep it when you tap <b>Surprise me</b>.</p></section>
 </main>
 <footer><svg class="flower" aria-hidden="true"><use href="#bloom"></use></svg>For Billy, with love from Marc<svg class="flower" aria-hidden="true"><use href="#bloom"></use></svg></footer>
 <dialog id="gallery" aria-labelledby="galleryTitle">
@@ -221,6 +340,7 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 <div><div class="tabs"><button id="sheet" aria-pressed="true">Daily sheet</button><button id="only" aria-pressed="false">Art only</button></div>
 <div class="actions"><a class="btn dark" id="pdfLink" download><svg aria-hidden="true"><use href="#download"></use></svg>Download PDF</a>
 <a class="btn outline" id="imageLink" download><svg aria-hidden="true"><use href="#download"></use></svg>Save as image</a>
+<a id="tileLink" class="btn outline" download hidden><svg aria-hidden="true"><use href="#repeat"></use></svg>Save repeat tile (PNG)</a>
 <button id="share" class="outline" hidden><svg aria-hidden="true"><use href="#share"></use></svg>Share or save to Files</button>
 <a id="openPDF" class="small btn" target="_blank" rel="noopener">Open PDF to print <svg aria-hidden="true"><use href="#external"></use></svg></a></div><p id="saveNote" aria-live="polite"></p></div>
 </div></dialog>
@@ -499,6 +619,1124 @@ function texture(canvas,seed){
  ctx.putImageData(img,0,0)
 }
 
+const STYLES = [
+// Name, field instruction, accent instruction, studio note
+['Pop Art','Print giant halftone dots in blocks of clashing colour.','Cut a comic burst from a food label and repeat it between the rows.','Try an ordinary object at billboard scale. A grid of dots can make one flat ink look like several shades.'],
+['Circus Art','Alternate broad and narrow stripes like the roof of a big top.','Ring the stars of the show with a double row of marquee bulbs.','Cover the wording on a poster. Which shapes still tell you where to look first?'],
+['Street Art','Overlap torn poster shapes across the cloth, as on a flyposted wall.','Stamp broken stencils into the gaps and leave the bridges unpainted.','Leave a strip of the older layer visible along every rip. The pattern can carry a little history of its own.'],
+['Graffiti','Join loops of fat spray lines into a continuous wall of lettering.','Drag a looping tag across two repeats and let it drip.','Draw your initials in one breath. The bends and overlaps can survive even when the letters disappear.'],
+['Neo-Expressionism','Lay down slabs of rough colour with the edge of a card.','Scratch a frantic second outline through the wet paint.','A big, uneven gesture can hold a feeling. Let the pressure of your hand change as you draw.'],
+['Op Art','Bend a field of stripes so it seems to swell out of the cloth.','Add a target of concentric rings that slip out of alignment.','Change the spacing between two lines very gradually. Watch how a flat surface starts to buckle in the eye.'],
+['Minimalism','Leave the cloth nearly bare except for one thin line per row.','Give each repeat one precise dash and a generous pause.','Take away one mark at a time. Which absence changes the rhythm of the whole piece?'],
+['Manga','Draw a page of tilted comic panels with strips of light between them.','Fan speed lines out from the busiest point.','Choose the moment just before something happens. Use the direction of the lines to let us guess what comes next.'],
+['Art Nouveau','Let a whiplash curve grow into a trellis of winding stems.','Curl a pair of long leaves around the outer contours.','Follow a stem from its thick base to its fine tip. Let that change of weight carry a line across the seam.'],
+['Bauhaus','Build a grid from squares, half discs and off-centre circles.','Balance each circle with a short bar and a small square.','Imagine cutting one circle into two. Try balancing the halves across a rectangular field.'],
+['Art Deco','Stack fan shapes in overlapping rows like a cinema façade.','Trim the edges with stepped rays and sharp little diamonds.','Give the smallest detail the same silhouette as the whole building. Try it at three different scales.'],
+['Dada','Collage strips of mismatched type into a crooked chequerboard.','Paste in an enormous punctuation mark from a torn headline.','Cut up a sentence and arrange it by the shapes of the letters. Let the accident suggest a new reading.'],
+['Psychedelia','Pool ribbons of colour into a liquid, undulating repeat.','Set a spinning spiral inside a ring of soft petals.','Put two strong colours of similar brightness beside each other. See whether their shared edge seems to vibrate.'],
+['Memphis','Scatter zigzags and squiggles over a grid of tilted tiles.','Pepper the empty spaces with confetti and crooked springs.','Try one perfectly straight line alongside a ridiculous wiggle. Give them equal visual weight.'],
+['Cubism','Split the ground into overlapping facets of light and shade.','Cut a profile into shards and offset each piece a fraction.','Look at a cup from above and from the side. Can its rim and handle occupy both views at once?'],
+['Surrealism','Hang scalloped clouds above a receding chequerboard floor.','Float a single watchful eye in a gap between the shapes.','Keep the light and shadows quite believable. Then change the scale of just one thing until the scene feels impossible.'],
+['Constructivism','March strong diagonal bars across a field of circles.','Drive a sharp wedge through a ring of contrasting colour.','Give one diagonal the job of steering the eye. Let the remaining shapes push against it.'],
+['Pointillism','Build bands of light from thousands of separate dots of ink.','Shade the edges with clusters of two contrasting dots.','Place two small dots of different colours close together. Step back until the eye starts to mix them.'],
+['Folk Art','Arrange pairs of flower heads along a branching border.','Tuck a small mirrored sprig into each corner of the repeat.','Make the second half of a symmetrical flower by hand. Keep the tiny differences between its two sides.'],
+['Woodcut','Carve sweeping channels through a dark field of printed ink.','Cut light slivers through a broad shadow like gouge marks.','Draw what you would cut away from a block. The bare paper becomes the brightest part of the print.']
+]
+const MOTIFS=['octopus','mushroom','sardine','eye','lobster','tiger','teapot','banana','pigeon','roller skate','butterfly','cactus']
+const SHORT=['Octopus','Mushroom','Sardine','Eye','Lobster','Tiger','Teapot','Banana','Pigeon','Skate','Butterfly','Cactus']
+const FORMATS=['a silk scarf','an opera curtain','a velvet cushion','a quilt','a deckchair','a party dress','a wall hanging','a lampshade','a beach towel','a bomber jacket','a satin lining','a festival flag','a tote bag','a picnic rug','a pair of socks','a woven blanket']
+const TITLEWORDS='Disco Ghost Jelly Baggage Spaghetti Mirror Rocket Yolk Ticket Cyclone Grinning Teacup Haunted Submarine Umbrella Banquet Bingo Magic Clockwork Balloon Laundry Candy Lunar Tattoo Elastic Prize Lamplight Postal Rubber Tinned Fishnet Picnic Hotline Biscuit Spark Stilt Arcade Confetti Stolen Cannon Onion Lava Coaster Fortune Safety Royal Snow Peacock Drifting Gala Traffic Secret Frozen Cosmic Escaped Poker Glass Marble Armoured Monster'.split(' ')
+const INTRO=[
+ 'Pop Art borrows the scale and colour of adverts, packaging and comics.',
+ 'Circus posters mix the scale of a billboard with the spectacle of the ring.',
+ 'Street artists often work with the surfaces they find, from cracked walls to layers of posters.',
+ 'In graffiti writing, the letters of a name can become the whole picture.',
+ 'Neo-Expressionist painters use rough marks and distorted figures to give emotion a physical presence.',
+ 'Op Art uses repeated shapes and contrasts to make still images appear to move.',
+ 'Minimalism draws attention to simple forms, their materials and the spaces between them.',
+ 'Manga is a broad world of Japanese comics. Panels can stretch a split second across a page.',
+ 'Art Nouveau turns the curves of leaves, flowers and hair into flowing ornament.',
+ 'At the Bauhaus, weavers experimented with the way different fibres catch light as well as with geometry and colour.',
+ 'Art Deco often pairs a sense of luxury with sharp geometry, from a stepped skyline to a sunburst.',
+ 'Dada artists used chance, nonsense and ordinary scraps to question what could count as art.',
+ 'Psychedelic posters turn lettering and colour into rippling shapes that can be hard to separate.',
+ 'The Memphis design group brought playful patterns and unexpected colours to furniture and everyday objects.',
+ 'A Cubist painting can show several views of a single object at once.',
+ 'Surrealists brought dream logic into everyday scenes by putting familiar things in unlikely company.',
+ 'Constructivist posters often use slanting type and bold geometric shapes to give a message momentum.',
+ 'Pointillist painters put separate dots of colour side by side so the eye can blend them at a distance.',
+ 'Folk art grows from local traditions. In many embroidered borders, a flower or bird returns with small variations.',
+ 'In a woodcut, the raised surface takes the ink. The grooves leave the paper showing through.'
+]
+const MIXPAL=[
+'161423 FFF5D8 FF385F FFCA19 187BDC 40DBAB','1C1532 FFF1CF F34728 EBA4DD F8B122 138978',
+'192847 FFF5E9 DB252C FF9B13 59C7B3 F7859C','171728 F9F9EA E9549B 96E836 F96021 8D7AFF',
+'191426 FBF3CF E62C13 0367DA F4AE08 F685BA','111126 FFFDF5 EF3257 B8A5FF 16A5DD FFCC07',
+'1F242D F9F0DC C34425 7EAB96 E5AE4E D97B7A','191621 FFFFF3 F33B3D 55CFEB FEAECA FFCD45',
+'102F35 FDF1C7 D25137 A3BCA6 EF9E3A C96D98','162433 FFF1D7 E6402E 2571B4 F8B500 65B69B',
+'102337 FFEFC6 238D88 D9983D CE483C 94CCC4','13191F F8EBCD E5342C FFC200 68779C D6898D',
+'261253 FFE9C2 FF4897 FECB16 F95F2D 7F6BE4','232144 FFF1D1 FF888D 38BCBE F8CD27 686AE8',
+'2B1F28 F5DDAB 517682 EFA222 C95745 7ABDAD','13234A FCF4CF 328CBC F3888E 36B9AE F2C21D',
+'1C1D1B F3E3C4 E62B18 DE992A 396485 879475','2C183C FFF7E7 716FD1 E85449 55AF87 FEAA11',
+'11243D FFF1C9 E53631 3564AD FFAD01 4B9E73','151C1C F9E9C4 DC461F 429391 F0AC2F C5606F'
+].map(row=>row.split(' ').map(s=>'#'+s))
+const WILD=[["Disco balls","Hang a disco ball over each {motif} and scatter its square reflections across the seams.","Cut a foil wrapper into tiny squares. Arrange them into a flash of light on dark paper."],["Ghost trains","Send each {motif} through a ghost train tunnel with a sheet-white shadow one carriage behind.","Fold paper into a concertina. Cut a ghost through all the layers and stretch out the train."],["Jelly moulds","Trap the {motif} inside a wobbling jelly mould with fluted sides and a cherry on top.","Draw a jelly balanced on a spoon. Shake the paper under your pen to make the jelly wobble."],["Lost luggage","Give each {motif} a suitcase full of clouds spilling out through the zip.","Make a luggage label for a cloud. Invent a stamp to show where it last rained."],["Spaghetti","Wind spaghetti round the {motif} and let the loose ends knit the next row together.","Drop a shoelace into a bowl. Trace all the little shapes caught inside the loops."],["Mirror maze","Split the {motif} into tall slivers and reflect alternate strips as if in a mirror maze.","Draw half a face and slide a mirror along its edge. Sketch the strangest face you discover."],["Rocket boots","Strap a pair of rocket boots to the {motif} and fill their exhaust trails with daisies.","Draw three flames in a line. Turn the last one into a flower without changing its outline."],["Fried eggs","Let each {motif} burst out of a fried egg, trailing a bright comet of runny yolk.","Tear a wobbly circle of paper. Move a coin round it until your fried egg looks surprised."],["Cinema tickets","Give each {motif} a long, curling tail of torn cinema tickets with punched holes.","Turn a till receipt into a strip of film. Draw the same door opening in five little frames."],["Weather maps","Put the {motif} at the eye of a storm and spin the forecast symbols into its wake.","Draw today’s mood as a tiny weather map on the back of an envelope."],["False teeth","Leave a row of scalloped bite marks in each {motif} and hide the false teeth in the border.","Cut two rows of teeth from scrap paper. Give them three different grins by shifting the top row."],["Tea leaves","Float the {motif} in a teacup and repeat its silhouette in tea leaves on the saucer.","Sprinkle crumbs on a plate. Sketch the creature you spot in the gaps and give it a name."],["Haunted socks","Pull a striped sock over half the {motif} and give the empty toe a pair of staring eyes.","Lay a sock flat. Turn its outline into a sea monster by adding just three pen strokes."],["Submarine windows","Show the {motif} through a round porthole with a broken string of bubbles leaking out.","Trace a mug three times. Draw one long sea serpent swimming through all three circles."],["Umbrella ribs","Stretch each {motif} over the ribs of an upside-down umbrella catching falling stars.","Fold a paper fan. Draw a storm across the folded edge and open it to see where the rain lands."],["Banquet","Serve each {motif} on a silver platter under a lid just high enough for a peek.","Sketch a place setting for a giant who eats peas one at a time. Include the right cutlery."],["Bingo night","Swap the middle number on each bingo card for the {motif} and stamp a winning diagonal.","Draw a grid of nine circles. Fill them with tiny pictures of the first nine things you see."],["Magician’s hat","Pull the {motif} out of a top hat on a silk ribbon that threads through the whole repeat.","Cut two slits in a paper hat. Thread a strip of paper through to make a vanishing trick."],["Wind-up keys","Fit a brass key to the {motif} and trail clock springs behind it in tighter and tighter coils.","Draw a spiral without lifting your pen. Turn its centre into a tiny winding key."],["Hot air balloons","Suspend each {motif} from a patched balloon and tie its ropes in outrageous bows.","Draw a balloon the shape of a fruit. Design a patch to cover its biggest bruise."],["Washing lines","Peg the {motif} to a washing line and let it drip little copies of itself into a puddle.","Hang three scraps of paper over a pencil. Draw their shadows as one long skyline."],["Candy floss","Wrap the {motif} in wisps of candy floss with just one sharp corner poking through.","Scrunch up a tissue and draw its folds in one long looping line. Add a stick."],["Moon boots","Plant the {motif} on a tiny moon criss-crossed by enormous boot prints.","Rub a pencil sideways over paper laid on a clean shoe sole. Turn the tread into moon craters."],["Tattoo parlour","Dress each {motif} in a sailor’s tattoo of a sinking ship framed by roses.","Draw a tiny anchor on paper. Give it a banner bearing the name of an imaginary port."],["Elastic bands","Pinch the middle of the {motif} with a stack of elastic bands until both ends bulge.","Draw a straight-sided bottle. Make six quick sketches of it being squeezed in different places."],["Dog show","Award the {motif} a frilly prize rosette with ribbon tails twice as long as the winner.","Fold a paper rosette for an everyday object. Write the most ridiculous prize it could win."],["Street lamps","Bend the {motif} under a street lamp and stretch its shadow across three paving slabs.","Shine a light past a fork. Sketch the shadow as the gates of a secret garden."],["Snail mail","Seal each {motif} into an envelope with a window and leave a silver slime trail on the flap.","Design a stamp for the slowest letter in the world. Draw the route it took round the edge."],["Rubber gloves","Have a giant rubber glove pinch the {motif} between two fingers like a delicate jewel.","Trace your hand with fingers spread. Give every fingertip a different personality."],["Tinned laughter","Pack the {motif} into a half-open tin with a burst of tiny grinning mouths escaping.","Draw a label for a tin of laughter. Show the volume of the laugh using only the lettering."],["Fishnet tights","Stretch a fishnet stocking over the {motif} so the diamonds swell around every curve.","Draw a grid on a scrap of paper, crumple it lightly and copy the bent lines onto a fresh sheet."],["Sandwiches","Layer the {motif} between triangles of toast and let the filling slide out one side.","Design a sandwich for a very tall mouth. Give each layer a different sort of line."],["Phone boxes","Squeeze each {motif} into a phone box and curl the receiver cord into a speech bubble.","Draw a phone call between two people as one tangled line. Let a long silence interrupt it."],["Broken biscuits","Print the {motif} on a fancy biscuit and snap it in two with a trail of crumbs between.","Cut a paper circle into five jagged pieces. Reassemble it with little rivers of space."],["Fireworks","Launch each {motif} from a firework and show it breaking into sparks at the selvedge.","Make a starburst of short pencil dashes. Rub out a path through it for a shooting star."],["Circus stilts","Balance the {motif} on candy-striped stilts stepping over a skyline of tiny tents.","Draw the tallest pair of legs that will fit on a postcard. Give them the smallest possible shoes."],["Claw machine","Dangle the {motif} from a mechanical claw above a heap of soft imitations.","Make a claw with your fingers and hold it over a pile of buttons. Draw the view from below."],["Confetti cannon","Fire the {motif} through a paper hoop and turn its outline into a shower of confetti.","Tear a strip of coloured paper into confetti. Drop it on a page and join the closest neighbours."],["Museum heist","Sneak the {motif} through a broken picture frame on a ladder of knotted bed sheets.","Draw an empty frame. Add three clues to show how the painting escaped."],["Human cannonball","Put a crash helmet on each {motif} and launch it from a tiny cannon into a lace doily.","Sketch the flight of a cannonball as a dotted arc. Put an absurdly soft landing at the end."],["Fried onions","Crown each {motif} with a tower of onion rings that tips into the next strip of fabric.","Draw six wonky rings, each balanced on the one below. Shade only the places where they touch."],["Lava lamps","Melt the {motif} inside a lava lamp so its top drifts away in a luminous blob.","Draw two puddles almost touching. Add a tiny bridge and turn the shape into a lamp."],["Roller coasters","Buckle the {motif} into a roller coaster and flip it upside down at the top of each loop.","Draw a roller coaster with your eyes closed. Mark the spot where you would lose your hat."],["Fortune cookies","Let the {motif} tumble from a cracked fortune cookie on a strip of handwritten prophecy.","Write a fortune for your future self. Fold it into a tiny hat and draw its lucky wearer."],["Safety pins","Split the {motif} along a crooked seam and fasten the halves with enormous safety pins.","Cut a paper heart in half. Draw a different imaginary fastener for each centimetre of the split."],["Paper crowns","Perch a folded paper crown on each {motif} and tip it further askew with every row.","Cut a crown from a shopping list. Turn the most expensive item into the jewel in the centre."],["Snow globes","Shake the {motif} inside a snow globe where the flakes fall upwards in little spirals.","Draw a snow globe around something on your desk. Invent a new shape for the snow."],["Peacock fans","Open a fan of peacock feathers behind the {motif} and put a different wink in every eye.","Draw a folding fan with five panels. Hide a different expression in each fold."],["Jellyfish","Give each {motif} a jellyfish parasol with tentacles tangled in the fringe of the cloth.","Turn the outline of a bowl upside down. Add eight drifting tentacles using eight different lines."],["Ball gowns","Sweep the {motif} across a dance floor in a ball gown made of overlapping postage stamps.","Make a skirt from a pleated scrap of paper. Draw a tiny dancer who could lift it."],["Traffic cones","Turn a traffic cone into a megaphone and send the {motif} out in widening rings of sound.","Draw the sound of a whisper growing into a shout. Keep the whole thing inside a triangle."],["Skeleton keys","Peek at the {motif} through a keyhole and hide a skeleton key in the repeat.","Design a key for a door in the sea. Give its teeth the outline of a wave."],["Ice lollies","Freeze each {motif} into an ice lolly and let it melt into stripes down the stick.","Draw a lolly in three stages of melting. Make a tiny landscape out of the final puddle."],["Space helmets","Seal the {motif} in a space helmet with a tiny planet reflected in its curved visor.","Draw the view from a spaceship in the bowl of a spoon. Bend the horizon to fit."],["Birdcages","Open a birdcage just wide enough for the {motif} to squeeze out and leave its stripes behind.","Draw a birdcage with one missing bar. Turn the loose bar into a bird in flight."],["Playing cards","Turn the {motif} into a two-headed playing card with a tiny crown at either end.","Invent a fifth suit for a pack of cards. Draw its ace and a thoroughly disreputable king."],["Stained glass","Break the {motif} into stained glass shards and let the lead lines turn into climbing vines.","Draw a window with six panes. Run a single branch across them and colour only the gaps."],["Marbles","Magnify one small part of each {motif} through a glass marble with a twisted core.","Trace a coin over a doodle. Redraw the bit inside the circle at the size of a dinner plate."],["Suit of armour","Outfit the {motif} in a suit of armour with scalloped plates and a ridiculous plume.","Design a helmet for a nervous knight. Draw a feather so large it doubles as a hiding place."],["Monster slippers","Give the {motif} shaggy monster slippers and leave a trail of three-toed prints behind.","Sketch a slipper from memory. Add fur, fangs and a little label with its feeding instructions."]]
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function mixSeed(m){return (m.a*39777+m.b*1579+m.m*113+m.w*367+m.day*179+19)>>>0}
+// Walk the 380 possible ordered style pairs once. Reserve four opening prints.
+const duos=Array.from({length:380},(_,n)=>{
+ const a=7*n%20
+ return [a,(a+1+(7*n)%19)%20]
+})
+for(const [k,[a,b]] of [[0,1],[3,7],[6,4],[5,2]].entries()){
+ const target=duos.findIndex(([x,y])=>x===a&&y===b)
+ const hold=duos[k];duos[k]=duos[target];duos[target]=hold
+}
+// Each sequence of sixty uses all wild cards and rotates their partners.
+const wildOrder=Array.from({length:60},(_,n)=>(n*17)%60)
+for(const [i,w] of [0,1,2,5].entries()){
+ const target=wildOrder.indexOf(w);wildOrder[target]=wildOrder[i];wildOrder[i]=w
+}
+function dailyMix(n){
+ const [a,b]=duos[n],w=wildOrder[n%60]
+ const m=([0,6,4,7,10,2,11,3,5,1,8,9][n%12]+Math.floor(n/60)*5)%12
+ return {day:n,a,b,m,w,pal:-1}
+}
+function mixKey(m){return [m.day,m.a,m.b,m.m,m.w,m.pal].join('.')}
+function parseKey(key){
+ if(!/^\d{1,3}(\.\d{1,2}){4}\.(-1|\d{1,2})$/.test(key))return null
+ const [day,a,b,m,w,pal]=key.split('.').map(Number)
+ return day<365&&a<STYLES.length&&b<STYLES.length&&a!==b&&m<MOTIFS.length&&w<WILD.length&&pal<MIXPAL.length?{day,a,b,m,w,pal}:null
+}
+function makeMix(m){
+ const day=DAYS[m.day],wild=WILD[m.w],seed=mixSeed(m)
+ const src=[STYLES[m.a][0],STYLES[m.b][0],cap(MOTIFS[m.m]),wild[0]]
+ const first=TITLEWORDS[m.w]
+ let title=first+' '+SHORT[m.m],p=MIXPAL[m.pal<0?m.a:m.pal]
+ const focus=wild[1].replace('{motif}',MOTIFS[m.m])
+ const line=STYLES[m.a][1],format=FORMATS[seed%FORMATS.length]
+ const prompt='On '+format+', '+line[0].toLowerCase()+line.slice(1)+' '+focus+' '+STYLES[m.b][2]
+ return {...day,mix:{...m},p,src,title,text:prompt,ch:[10,wild[2]],format:FORMATS[seed%FORMATS.length],s:seed}
+}
+
+function mixedPrint(canvas,m,p,fine=true){
+ const c=canvas.getContext('2d'),seed=mixSeed(m),rng=randomiser(seed)
+ const [K,W,A,B,C,D]=p,swatches=p.slice(2),tau=Math.PI*2,pi=Math.PI
+ const mod=(n,v)=>(n%v+v)%v,ink=n=>p[2+mod(n,4)]
+ const counts=[3,3,3,3,2,3,2,3,3,3,3,3,2,3,3,3,3,3,3,3]
+ let n=counts[m.a],size=n*300
+ function at(x,y,a,s,fn,sy=s){c.save();c.translate(x,y);c.rotate(a);c.scale(s,sy);fn();c.restore()}
+ function fill(f,w,b,shape){
+  if(f){c.fillStyle=f;shape?c.fill(shape):c.fill()}
+  if(w){c.lineWidth=w;c.strokeStyle=b||K;shape?c.stroke(shape):c.stroke()}
+ }
+ function path(d,f,w,b){fill(f,w,b,new Path2D(d))}
+ function line(x,y,u,v,col=K,w=2){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);fill(null,w,col)}
+ function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+ function dot(x,y,r,col,h=r,w=0,b=K){c.beginPath();c.ellipse(x,y,r,h,0,0,tau);fill(col,w,b)}
+ function rays(num,fn,rot=0){for(let j=0;j<num;j++)at(0,0,tau*j/num+rot,1,()=>fn(j))}
+ function star(x,y,n,r,s,f,w=0,b=K){c.beginPath();for(let j=0;j<n*2;j++){let t=pi*j/n,l=j%2?s:r;c.lineTo(x+Math.sin(t)*l,y-Math.cos(t)*l)}c.closePath();fill(f,w,b)}
+ function brush(x,y,angle,length,width,col,rnd){
+  at(x,y,angle,1,()=>{
+   box(0,-width/2,length,width,col)
+   for(let j=0;j<22;j++){let a=width*(rnd()-.5)*1.3;line(-rnd()*15,a,length+20*rnd(),a+4*rnd(),col,1+rnd()*2)}
+  })
+ }
+ function stem(f,b){
+  path('M0 2 C-45 -15 -40 -64 -15 -87 C-24 -57 20 -40 0 2Z',f,1.7,b)
+  path('M2 9 Q-16 -26 -17 -69',null,2,b)
+  for(let j=0;j<4;j++)line(-4-3*j,-5-j*10,-20-3*j,-22-j*10,b,1.3)
+ }
+ function floral(a,b){
+  rays(8,()=>dot(0,21,8,a,20,2,K))
+  dot(0,0,14,b,14,2,K);rays(8,()=>dot(0,9,2,K))
+ }
+ function scribble(ink1,rnd){for(let j=0;j<3;j++)at(rnd()*10,rnd()*12,rnd()/10,1,()=>{
+  path('M-71 64L-79 -24 -30 3 -5 -68 15 -9 54 -83 73 48 -71 64 56 24 -55 24 57 -7',null,4+j,ink1)
+ })}
+ function graffiti(u,v){
+  const shape='M-124 43Q-148 -47 -96 -43L-68 -40Q-68 -90 -25 -93Q11 -96 -1 -40L-10 -21 27 -60Q55 -98 63 -43Q99 -56 114 -29Q146 4 95 30L115 42 67 89 22 59Q-20 96 -61 54L-91 77Z'
+  at(8,14,0,1,()=>path(shape,K,9,K))
+  path(shape,u,10,K);path('M-112 20L-87 -20 -80 20 -56 -11 -32 38 1 -3 -13 33 63 -15 37 22 92 -6',null,10,v)
+  path('M-93 -33L-71 -32M-46 -58Q-34 -82 -21 -77M74 -35Q102 -41 101 -15',null,6,W)
+ }
+ function field(a,i,j,rnd){
+  let z=i+2*j,u=ink(z),v=ink(z+1),t=ink(z+2),s=ink(z+3)
+  c.save();c.beginPath();c.rect(-150.12,-150.12,300.24,300.24);c.clip()
+  let bg=[v,W,ink(j),C,W,W,W,W,B,W,K,W,A,B,u,C,W,W,K,K][a]
+  box(-151,-151,302,302,bg)
+  switch(a){
+   case 0:
+    path('M-150 -150 H150 L-150 150Z',s)
+    for(let y=-142;y<150;y+=15)for(let x=-143;x<150;x+=15)dot(x,y,1.6+2.2*(Math.sin((x-y)*.018)+1),x+y<0?K:W)
+    break
+   case 1:
+    for(let l=0;l<6;l++)path('M'+(50*l-150)+' -151 l26 0 -20 302 h-26Z',j%2?A:C)
+    for(let s=0;s<2;s++)at(0,s?149:-149,s?pi:0,1,()=>{
+      for(let k=-3;k<3;k++){dot(k*50+25,1,26,K,22);dot(k*50+25,0,24,B,18);dot(k*50+25,1,5,W)}
+    })
+    break
+   case 2:
+    for(let k=0;k<5;k++)at(-180+rnd()*130,-130+60*k,rnd()*.6-.3,1,()=>{
+     const r=k%2?W:ink(i+k);box(0,0,300,82,r)
+     for(let q=0;q<42;q++)box(q*7,-rnd()*12,9,17,r)
+     for(let q=0;q<7;q++)line(7,q*10+8,25+rnd()*240,q*10+8,k%2?K:W,2)
+    })
+    path('M-145 30 l107 -93 9 83 131 -106 -21 100 105 -78',null,24,A)
+    break
+   case 3:
+    for(let q=0;q<230;q++)dot(300*rnd()-150,300*rnd()-150,.5+2*rnd(),q%2?W:K)
+    for(let q=0;q<3;q++)at(45*rnd()-30,q*117-110,-.32+rnd()*.25,1.3,()=>graffiti(ink(q+j),ink(q+j+2)))
+    break
+   case 4:
+    for(let q=0;q<9;q++)brush(-160+rnd()*64,-135+q*38,rnd()*.57-.3,100+rnd()*250,12+66*rnd(),ink(i+q),rnd)
+    at(-104,58,-.57,1.4,()=>scribble(K,rnd));at(110,-50,.34,.99,()=>scribble(W,rnd))
+    for(let q=0;q<42;q++)dot(300*rnd()-150,300*rnd()-150,1+4*rnd(),q<21?W:K)
+    break
+   case 5:
+    for(let q=-14;q<=14;q++){
+     c.beginPath();for(let y=-153;y<=153;y+=3)c.lineTo(15*q+23*Math.cos(y*tau/300+1.1*Math.sin(q*tau/20))+11*Math.sin(y*tau/150+q*tau/20),y)
+     fill(null,q%4===0?10:6,q%4===0?u:K)
+    }
+    break
+   case 6:
+    line(-151,66,151,66,K,2.4);line(107,-151,107,151,A,1.8)
+    dot(107,66,7,K);break
+   case 7:
+    path('M-150 -150 L141 -150 150 94 -150 146Z',j%2?W:C,6,K)
+    path('M-142 -138L-57 -138 -143 84Z',K)
+    for(let q=0;q<37;q++){let x=300*rnd()-150;line(x,-150,x-39,-136+rnd()*98,K,1.2+rnd()*2.2)}
+    for(let y=85;y<146;y+=8)for(let x=-144;x<150;x+=8)dot(x,y,2.5,K)
+    break
+   case 8:
+    for(const h of [-1,1])at(0,0,0,h,()=>{
+      path('M0 -153 C-244 -21 -15 27 0 152 C-4 52 -157 -20 0 -153Z',C,2,K)
+      for(let k=0;k<4;k++)at(-95+12*k,42*k-60,-.55+.32*k,.86,()=>stem(k%2?D:W,K))
+    },1)
+    break
+   case 9:
+    box(-150,-150,150,300,u);dot(0,0,147,v);box(-150,0,300,150,K)
+    for(let q=0;q<8;q++)box(-143+38*q,0,20,151,q%2?W:t)
+    dot(0,0,100,s);break
+   case 10:
+    for(let y=-150;y<=150;y+=150)for(let x=-150;x<=150;x+=150)at(x,y,0,1,()=>{
+      for(let r=83;r>18;r-=15)dot(0,0,r,r===83?A:K,r*1.18,2.5,B)
+      rays(20,()=>line(0,0,0,56,B,1.7))
+    })
+    break
+   case 11:
+    for(let q=0;q<5;q++)at(10*rnd()-7,67*q-130,rnd()*.31-.155,1,()=>{
+     box(-180,-31,360,61,[K,A,W,K,B][q])
+     for(let l=0;l<7;l++){
+      c.font='bold 59px serif';c.fillStyle=(q===0||q===3)?W:K
+      c.fillText(['!','?','&','O','8','%','R'][Math.floor(rnd()*7)],l*50-166,21)
+     }
+    })
+    break
+   case 12:
+    for(let q=0;q<9;q++){let x=rnd()*320-160,y=rnd()*320-160
+      for(let r=102;r>=6;r-=12)dot(x,y,r,ink(q+Math.floor(r/12)),r*.76)
+    }
+    break
+   case 13:
+    path('M-150 -88H150V114L-100 31Z',t)
+    for(let q=0;q<12;q++)at(rnd()*300-150,rnd()*300-150,rnd()*3,.8,()=>{
+      path('M-53 0 q9 -30 18 0 t18 0t18 0t18 0t18 0',null,6,K);dot(44,30,5,W)
+    })
+    break
+   case 14:
+    for(let q=0;q<10;q++)at(-143+300*rnd(),-150+300*rnd(),3*rnd(),1,()=>path('M-99 -71 L123 -143 77 29 -45 100Z',q%3?ink(q):W,3,K))
+    break
+   case 15:
+    dot(-83,-75,42,B)
+    for(let q=0;q<5;q++)dot(-138+60*q,-25,34,W,17)
+    for(let q=0;q<=5;q++)for(let x=0;x<10;x++)box(x*30-150,q*21+34,31,22,(x+q)%2?W:K)
+    break
+   case 16:
+    dot(77,-53,114,A);at(0,0,-.62,1,()=>{box(-220,-60,432,68,K);box(-217,19,430,13,B);box(-220,48,455,38,D)})
+    dot(-99,-89,40,K);break
+   case 17:
+    box(-150,-150,300,300,D)
+    for(let y=-148;y<151;y+=8)for(let x=-149;x<151;x+=8){
+     let d=Math.sin(x*.028)+Math.cos(y*.03)
+     dot(x+rnd()*4,y+rnd()*4,2+rnd()*3,rnd()<.08?K:rnd()<.23?W:d<-.4?A:d<1?B:C)
+    }break
+   case 18:
+    for(let q=-1;q<=1;q++)at(q*145,0,0,1,()=>{
+     line(0,-160,0,160,C,5)
+     for(let l=-1;l<=1;l++){
+      at(0,l*105,0,.85,()=>floral(ink(q+l),B))
+      for(let v of [-1,1])at(0,l*105+45,-v*1.1,.6,()=>stem(D,K))
+     }
+    })
+    break
+   case 19:
+    for(let q=-25;q<=25;q++){
+     c.beginPath()
+     for(let x=-157;x<=161;x+=6)c.lineTo(x,q*8+15*Math.sin(x/30+Math.sin(q/5))+8*Math.cos(q*.27+x*.052)+rnd()*2)
+     fill(null,1.3+rnd()*3,q%7===0?A:W)
+    }
+    break
+  }
+  c.restore()
+ }
+ function accent(id,j,rnd){
+  let u=ink(j+1),v=ink(j+3)
+  switch(id){
+   case 0: star(6,5,16,148,87,K);star(0,0,16,146,85,B,4,K);star(0,0,16,119,72,W);break
+   case 1:
+    dot(0,0,114,K,114,3,K);dot(0,0,110,A);dot(0,0,90,W,90,3,K)
+    rays(36,()=>{dot(0,101,6,K);dot(0,100,5,B);dot(-1,99,2,W)})
+    rays(30,()=>dot(0,86,2.7,B));break
+   case 2:
+    at(0,0,-.22,1,()=>{box(-107,-98,212,198,W);c.setLineDash([46,7]);path('M-99 -91H97V89H-99Z',null,6,K);c.setLineDash([]);path('M-108 -28H108 M-105 36H107',null,6,K)})
+    break
+   case 3:
+    for(let q=0;q<6;q++){let x=rnd()*166-83,l=25+97*rnd();line(x,12,x,l,K,4);dot(x,l,4,K,8)}
+    for(let q=0;q<49;q++)dot(258*rnd()-129,252*rnd()-126,1+rnd()*3.4,W)
+    at(0,-9,-.27,1.05,()=>graffiti(u,v));break
+   case 4:
+    brush(-119,-44,-.26,211,65,u,rnd)
+    brush(-85,89,-.16,180,39,W,rnd)
+    at(0,0,-.45,1.22,()=>scribble(K,rnd))
+    at(0,0,.15,1.23,()=>scribble(v,rnd));break
+   case 5:
+    for(let q=12;q>=2;q--)dot((q-9)*4,0,10*q,q%2?W:K);break
+   case 6:
+    dot(0,0,99,W);line(-38,-110,46,-110,K,8);break
+   case 7:
+    star(0,0,28,113,87,W,3,K)
+    rays(57,()=>path('M0 -73 L-3 -'+(90+Math.floor(45*rnd()))+' l7 -7Z',K));break
+   case 8:
+    dot(0,0,102,u,110,4,K)
+    for(let q of [-1,1])at(0,0,0,q,()=>{path('M-33 98Q-160 34 -39 -83',null,6,K)
+     for(let l=0;l<5;l++)at(-61-22*Math.sin(l*pi/4),87-l*32,-.87+.12*l,.6,()=>stem(l%2?v:W,K))},1)
+    break
+   case 9: dot(-9,0,100,u);box(45,-76,57,59,K);box(-109,55,214,20,W);break
+   case 10:
+    star(0,0,14,136,64,B,3,K);dot(0,0,84,K,84,4,B)
+    rays(14,()=>path('M0 -128 L-3 -111L0 -102L3 -111Z',K));break
+   case 11:
+    at(0,0,-.23,1,()=>{box(-89,-94,199,198,W);box(-98,-113,59,126,K);c.fillStyle=W;c.font='bold 133px serif';c.fillText('!',-91,-9);line(60,92,126,54,A,15)})
+    break
+   case 12:
+    rays(13,q=>dot(0,-76,26,q%2?u:v,44,3,K))
+    for(let q=8;q>0;q--)dot(-11+q*2,0,10*q,q%2?K:W);break
+   case 13:
+    dot(0,0,94,v,94,5,K)
+    rays(8,q=>{path('M-40 -108q9 -21 18 0t18 0t18 0',null,6,K);box(26,-118,12,22,q%2?W:u)})
+    break
+   case 14:
+    path('M-125 -35L-47 -113L119 -81L90 80L-53 90Z',u,4,K)
+    path('M58 -120L129 19L29 112L-30 -79Z',W,4,K)
+    path('M-123 59L-38 -112L-51 92Z',v,4,K);break
+   case 15:
+    path('M-132 -8Q-4 -162 134 0 Q0 140 -132 -8Z',W,5,K)
+    dot(0,-9,67,A,67,3,K)
+    at(75,-71,.33,.68,()=>{path('M-70 0Q0 -86 70 0Q0 84 -70 0Z',W,5,K);dot(0,0,34,B,34,4,K);dot(0,0,24,K);dot(7,-11,8,W)})
+    break
+   case 16:
+    dot(0,0,96,null,96,14,K);path('M-131 105 L125 -106L-10 116Z',A,3,K);break
+   case 17:
+    dot(0,0,91,W);rays(51,q=>{for(let l=0;l<5;l++)dot(0,87+9*l,2.7+rnd()*2.3,(q+l)%2?u:v,4,1,K)});break
+   case 18:
+    for(let f=0;f<4;f++)at(0,0,f*pi/2,1,()=>{at(68,76,.8,.52,()=>floral(W,v));at(48,77,-.92,.53,()=>stem(C,K));at(71,63,.4,.56,()=>stem(u,K))})
+    break
+   case 19:
+    dot(0,0,107,K)
+    rays(56,()=>path('M0 -63L-2 -99 1 -104 4 -83Z',W));break
+  }
+ }
+ c.save();c.scale(canvas.width/size,canvas.height/size);c.lineCap='round';c.lineJoin='round';box(0,0,size,size,W)
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)at(x*300+150,y*300+150,0,1,()=>field(m.a,x,y,randomiser(seed+10*y+x)))
+ const shift=[0,1,5,7,10,14,15,16,18].includes(m.a)?.47:0
+ // Draw the same elements on both sides of the printed repeat.
+ for(let y=-1;y<=n;y++)for(let x=-1;x<=n;x++){
+  let tx=mod(x,n),ty=mod(y,n),pos=tx+ty*n,j=tx+2*ty
+  const rnd=randomiser(seed+21*pos),roff=(rnd()-.5)*.31,sz=.86+.14*rnd()
+  at(150+(x+shift*(ty%2))*300,150+y*300,roff,sz,()=>{
+   accent(m.b,j,rnd)
+   let q=[K,W,ink(j),ink(j+1),ink(j+2),ink(j+3)]
+   at(0,0,-roff*.5,1.04,()=>oddity(c,m.m,q,seed+pos))
+  })
+ }
+ for(let y=0;y<=n;y++)for(let x=-1;x<=n;x++){
+    const ty=mod(y,n),tx=mod(x,n),q=[K,W,ink(tx+1),ink(ty),ink(tx+2),ink(ty+3)]
+    const sx=(x+shift*(ty%2))*300+32,sy=300*y+14
+    at(sx,sy,.2*Math.sin(tx+ty*4),.94,()=>trinket(c,m.w,q))
+    if(m.a!==6&&m.b!==6){star(sx+64,sy-19,4,17,5,W,2.6,K);star(sx-53,sy+37,4,11,3.5,B,2,K)}
+ }
+ c.restore()
+ if(fine)texture(canvas,seed)
+}
+
+/* Original textile cuts, centred on a 180-unit square. */
+function oddity(ctx,id,p,seed){
+ const [K,W,A,B,C,D]=p, pi=Math.PI, tau=2*pi
+ let z=((Number(seed)||0)^((+id+1)*8191))>>>0
+ function rand(){z=(Math.imul(z,1664525)+1013904223)>>>0;return (z ^ (z>>>15))>>>0}
+ const flip=(rand()&1)?1:-1,turn=((rand()%19)-9)*pi/180
+ function transform(x,y,a,sx,sy,draw){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(sx,sy);draw();ctx.restore()}
+ function pair(fn){for(const s of [-1,1])transform(0,0,0,s,1,()=>fn(s))}
+ function shape(d,f=K,w=0,b=K){
+   const path=new Path2D(d)
+   if(f){ctx.fillStyle=f;ctx.fill(path)}
+   if(w){ctx.lineWidth=w;ctx.strokeStyle=b;ctx.stroke(path)}
+ }
+ function pen(d,c=K,w=2){shape(d,null,w,c)}
+ function oval(x,y,r,f=K,h=r,w=0,b=K,a=0){
+   ctx.beginPath();ctx.ellipse(x,y,r,h,a,0,tau)
+   if(f){ctx.fillStyle=f;ctx.fill()}
+   if(w){ctx.lineWidth=w;ctx.strokeStyle=b;ctx.stroke()}
+ }
+ function line(x,y,u,v,c=K,w=2){
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()
+ }
+ function jewel(x,y,r,f=W,angle=0){transform(x,y,angle,r/10,r/10,()=>shape('M0 -12 Q1 -1 10 0 Q1 1 0 12 Q-1 1 -10 0 Q-1 -1 0 -12Z',f))}
+ function flower(x,y,r,f,g,n=6){
+   transform(x,y,0,r/20,r/20,()=>{
+    for(let i=0;i<n;i++){
+     const a=tau*i/n
+     oval(12*Math.sin(a),-12*Math.cos(a),6.7,f,9.6,2.3,K,a)
+    }
+    oval(0,0,7,g,7,2.2)
+   })
+ }
+ function dots(points,r,c){for(let i=0;i<points.length;i+=2)oval(points[i],points[i+1],r,c)}
+ ctx.save()
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([])
+ const scale=[1,1,.94,1,1,1,.94,.99,.96,1,.94,1][id]||1
+ ctx.scale(flip*scale,scale);ctx.rotate(turn)
+ switch(+id){
+ case 0: { // The deep-sea calligrapher
+   const waves=[
+    'M18 -6 C39 10 49 -1 53 -15 C65 -45 94 -19 72 -10 C76 -22 67 -20 66 -14 C62 14 46 18 22 15Z',
+    'M16 3 C45 24 68 -6 79 21 C89 47 51 50 59 28 Q62 24 67 25 C62 38 76 35 71 25 C64 15 39 39 12 20Z',
+    'M9 15 C55 16 42 53 60 55 C72 57 72 45 77 41 C84 60 65 75 47 64 C33 55 33 27 10 31Z',
+    'M2 13 C21 12 43 56 29 72 C21 83 -3 74 8 59 Q12 55 17 56 C9 67 24 73 23 59 C22 40 4 47 -5 26Z'
+   ]
+   pair(()=>{
+     for(const d of waves)shape(d,A,4)
+     pen('M33 6 Q52 11 60 -13 M29 20 Q42 24 59 18 M29 29 Q42 42 45 52 T60 61 M4 27 C8 39 26 38 28 54',W,2.7)
+     dots([42,9,49,7,55,2,60,-5,40,26,49,24,59,21,37,46,41,55,47,62,53,65,15,44,20,50,19,68],1.8,K)
+   })
+   shape('M-21 16 C-21 1 -44 -11 -42 -43 C-39 -89 19 -94 38 -60 C52 -32 33 -4 23 12 Q14 28 -21 16',A,4.5)
+   pen('M-29 -45 Q-28 -61 -12 -67 M-32 -35 L-32 -31',W,4.5)
+   dots([14,-62,21,-56,26,-48,29,-39],3.7,B)
+   dots([9,-55,15,-49,18,-42,10,-38,1,-62],1.8,K)
+   pair(()=>{oval(16,-15,14,W,16,3.5);oval(13,-14,7,K,10);oval(15,-18,2.5,W);pen('M6 -33 Q14 -39 23 -35',K,2.9)})
+   oval(0,12,12,B,10,3.6);oval(0,12,6,K,4.5);line(-3,6,2,6,W,1.7)
+   break
+ }
+ case 1: { // Spore songs
+   pair(()=>{
+    shape('M1 67 Q17 25 53 25 Q47 54 1 67Z',D,3.5)
+    shape('M8 72 Q38 45 70 54 Q55 77 8 72Z',C,3.5)
+    pen('M15 65 L44 35 M21 69 L57 59 M35 62 L45 65 M33 46 L41 45',K,2.4)
+   })
+   shape('M-15 -27 L12 -27 Q10 14 25 42 C51 88 -42 91 -32 52 Q-14 1 -15 -27Z',W,4.5)
+   shape('M-17 19 Q-7 33 17 15 L22 36 Q16 28 11 34 Q6 37 0 33 Q-5 28 -11 36 Q-15 40 -22 36Z',B,3)
+   pen('M-19 46 Q-24 54 -23 62 M-12 42 Q-18 58 -15 68 M-8 48 L-9 59 M18 46 Q26 58 17 66',K,2)
+   transform(0,-5,-.14,1,1,()=>{
+     oval(0,0,76,W,22,4.5)
+     for(let j=-7;j<8;j++)line(9.5*j,-6,5*j,19-.18*j*j,K,2.2)
+     shape('M-76 0 C-74 -22 -31 -73 1 -73 S71 -31 76 1 Q42 10 18 2 Q9 -2 -3 2 Q-25 9 -47 2 Q-60 -2 -76 0Z',A,4.5)
+     for(const [x,y,r,h] of [[1,-54,13,9],[-35,-34,12,9],[32,-29,13,11],[2,-15,11,8],[-57,-14,6,4],[54,-10,6,4],[-22,-10,4,4]])oval(x,y,r,W,h,2.4,K,x/80)
+     jewel(7,-35,7,B);jewel(-18,-26,5,W)
+     dots([-25,-52,-42,-17,18,-21,24,-10,43,-17,26,-47,-13,-42],2.1,K)
+   })
+   jewel(-57,-49,13,B);jewel(53,-64,10,C)
+   break
+ }
+ case 2: { // Sardine with a wake
+   transform(0,0,-.23,1,1,()=>{
+    shape('M-11 -19 Q-5 -52 25 -47 L15 -24Z',D,4)
+    pen('M-3 -24 L14 -42 M4 -22 L17 -37')
+    shape('M-27 17 Q-24 43 3 42 L8 24Z',A,3.8)
+    pen('M-22 26 L-9 34 M-12 26 L-4 36')
+    shape('M-43 0 Q-59 -29 -86 -30 Q-81 -13 -72 -4 Q-80 4 -84 31 Q-60 22 -43 0Z',A,4.5)
+    pen('M-50 -1 L-73 -19 M-51 0 L-74 18 M-54 -1 L-70 -8 M-55 2 L-69 8',W,2.2)
+    shape('M-58 1 C-12 -32 32 -54 84 -5 L73 -2 L82 6 C37 47 -8 37 -58 1Z',W,4.5)
+    shape('M-52 0 Q1 -43 34 -30 Q19 -13 33 10 Q-20 5 -52 0Z',B,2.8)
+    shape('M-44 3 Q6 6 31 14 Q32 19 39 25 Q-5 31 -44 3Z',C)
+    for(let y=0;y<3;y++)for(let j=0;j<5-y;j++){
+      let x=14-j*13+5*y
+      if(y===0&&j===4)continue
+      pen('M'+x+' '+(5-y*11)+'q-12 -5 0 -10',K,2.5)
+    }
+    shape('M38 -31 Q8 -6 47 25 Q59 25 81 6 L72 -2 L83 -5 Q62 -26 38 -31Z',D,4)
+    oval(54,-8,12,W,12,3);oval(57,-8,6.5);oval(59,-10,2.1,W)
+    pen('M70 -1 L61 3 M37 -17 Q23 -1 45 16',K,2.6)
+    shape('M19 6 Q11 26 -12 24 L3 6Z',A,3)
+    line(2,16,10,9,W,2.5)
+    dots([68,-49,51,-55,65,-68],3,C);oval(50,-38,6,W,6,2.7)
+    pen('M-78 -41 Q-60 -52 -35 -44 M-60 42 Q-49 39 -40 45 M-69 52 Q-54 49 -44 56',K,3.6)
+   })
+   break
+ }
+ case 3: { // Watchful sun
+   for(let k=-4;k<=4;k++){
+    let a=k*.26, x=65*Math.sin(a),y=-30*Math.cos(a),u=x+22*Math.sin(a),v=y-40*Math.cos(a)
+    shape('M'+(x-7)+' '+y+' L'+u+' '+v+' L'+(x+7)+' '+y+'Z',k%2?B:A,3.4)
+    oval(u,v,4.5,k%2?C:W,4.5,2.7)
+   }
+   shape('M-83 -2 Q-2 -88 83 -2 Q3 73 -83 -2Z',W,5)
+   pen('M-70 -3 Q0 -69 70 -3',K,4)
+   oval(0,-3,35,D,35,4)
+   for(let q=0;q<28;q++){
+    const a=q*tau/28
+    line(21*Math.cos(a),-3+21*Math.sin(a),31*Math.cos(a+.1),-3+31*Math.sin(a+.1),q%2?W:K,2.3)
+   }
+   oval(0,-3,22,B,22,2.4);oval(0,-3,17,K)
+   jewel(-5,-8,8,W);oval(8,5,3.2,W)
+   pair(()=>{
+    shape('M31 40 L55 21 Q55 36 47 47 Q41 57 31 40Z',A,3.3)
+    pen('M64 17 L77 28 M21 39 L26 54',K,4.4)
+    dots([63,40,69,46,77,49],2.5,K)
+   })
+   shape('M0 43 C-3 51 -16 62 -13 72 C-7 91 16 81 13 67 Q10 56 0 43Z',C,4.5)
+   pen('M-6 65 Q-9 71 -5 74',W,3)
+   break
+ }
+ case 4: { // Velvet claws
+   pair(()=>{
+    pen('M7 -28 Q2 -93 37 -80 Q51 -75 30 -60',K,3)
+    shape('M12 -25 Q32 -81 68 -74 Q55 -72 12 -19Z',B,2.7)
+    for(let j=0;j<3;j++)transform(11,-10+j*11,.18*j,1,1,()=>{
+     pen('M-1 0 Q33 -11 39 -8 L54 10',K,7)
+     pen('M-1 0 Q33 -11 39 -8 L54 10',A,3)
+     oval(39,-8,4.2,B,4.2,2.1)
+    })
+    shape('M13 -13 Q33 -6 36 -43 L49 -36 C48 -6 27 15 13 7Z',A,3.8)
+    shape('M33 -28 Q24 -50 49 -62 L49 -50 L56 -49 L50 -38 Q61 -43 66 -66 Q83 -47 71 -30 Q62 -16 39 -20Z',A,4)
+    pen('M66 -43 Q64 -32 54 -30',W,3.5);dots([35,-38,39,-46,45,-33],2,B)
+    shape('M5 54 C25 44 51 59 36 72 Q19 82 5 54Z',A,4.2)
+    line(9,57,32,66,W,2.5)
+   })
+   shape('M0 46 Q-27 75 -10 81 Q0 86 10 81 Q27 75 0 46Z',B,3.6)
+   line(0,54,0,75,K,2.5)
+   for(let j=4;j>=0;j--)oval(0,15+j*9,21-1.7*j,j%2?A:B,9,3.3)
+   shape('M0 -52 L8 -36 Q36 -28 20 12 Q0 27 -20 12 Q-35 -25 -8 -36Z',A,4.5)
+   pair(()=>{oval(13,-35,8,W,8,3);oval(12,-37,4);pen('M14 -20 Q21 -6 12 5',W,2.8);dots([7,-17,8,-10,6,-4],1.7,K)})
+   jewel(0,5,7,B)
+   break
+ }
+ case 5: { // Carnival tiger
+   pair(()=>{
+     oval(53,-49,22,B,26,4.8,K,.63)
+     oval(55,-51,13,K,15,0,K,.63)
+     oval(58,-53,8,C,9)
+   })
+   shape('M0 -66 C39 -67 55 -48 64 -29 L71 -36 L72 -8 L81 -11 L74 12 L83 10 L67 35 L75 36 L47 54 L52 60 L21 62 L0 78 L-21 62 L-52 60 L-47 54 L-75 36 L-67 35 L-83 10 L-74 12 L-81 -11 L-72 -8 L-71 -36 L-64 -29 C-55 -48 -39 -67 0 -66Z',B,4.6)
+   shape('M-11 -65 L11 -65 L1 -24Z')
+   pair(()=>{
+     shape('M31 -59 L13 -34 L19 -55 L8 -43 L14 -63Z')
+     shape('M62 -34 Q48 -36 31 -29 L51 -27 L61 -22Z')
+     shape('M77 -9 Q64 -4 47 -2 L74 4Z M71 12 Q47 11 40 21 L69 19Z M62 33 L38 32 L53 41Z')
+     shape('M7 -15 Q27 -38 54 -21 Q35 5 14 -2Z',W)
+     shape('M6 -16 Q26 -12 49 -20 Q39 12 14 -3Z',K,2.6)
+     shape('M14 -10 Q32 -9 41 -14 Q32 -2 20 -4Z',C)
+     oval(26,-8,4,K,6);oval(29,-10,1.7,W)
+     shape('M11 -6 L10 19 L1 15Z')
+   })
+   shape('M-27 34 Q0 92 27 34Z',C,4)
+   pair(()=>{
+    shape('M0 15 Q35 -5 39 23 Q46 48 17 46 Q2 45 0 35Z',W,3.5)
+    dots([12,24,21,18,24,28,13,34],2.4,K)
+    pen('M28 25 L67 19 M30 32 L65 34 M29 39 L54 51',K,2.5)
+   })
+   shape('M-16 14 Q0 10 16 14 L0 28Z',A,4);line(0,29,0,36,K,4)
+   break
+ }
+ case 6: { // A pour of petals
+   shape('M-32 -34 C-97 -67 -96 19 -43 41 L-39 24 C-75 9 -73 -45 -40 -16Z',B,4.8)
+   pen('M-56 -33 C-76 -38 -84 -14 -66 9',W,3.2)
+   shape('M29 -7 C63 2 66 -34 60 -51 Q69 -59 83 -51 Q71 -45 73 -10 Q77 31 35 41Z',B,4.3)
+   oval(71,-51,13,K,4,0,K,.04)
+   shape('M64 -11 L73 -10 Q76 23 53 29 L49 16 Q60 13 64 -11Z',D,2.5)
+   pen('M69 -33 Q70 -27 68 -20',W,3)
+   shape('M-38 46 H29 L35 61 H-44Z',B,4.2)
+   shape('M-43 -31 Q-43 -19 -54 2 C-69 36 -35 54 -5 54 Q63 52 49 6 Q36 -14 35 -31Z',D,4.5)
+   shape('M-45 -16 Q-7 -6 38 -16 L50 11 Q31 32 -55 23 Q-57 7 -45 -16Z',W,3.5)
+   shape('M-42 -33 Q-27 -63 -4 -53 Q19 -60 35 -33Z',A,3.8)
+   oval(-4,-61,10,B,10,4)
+   shape('M-46 -37 Q-11 -29 39 -37 L38 -28 Q-4 -21 -45 -28Z',B,3.5)
+   flower(-4,6,18,A,B,8)
+   for(let x of [-33,25]){flower(x,5,10,C,K);jewel(x,34,6,W)}
+   pen('M-18 38 Q-4 42 12 38',W,3)
+   shape('M77 -82 C73 -73 63 -70 69 -63 Q77 -55 82 -65 Q84 -72 77 -82Z',C,3)
+   break
+ }
+ case 7: { // Slapstick peel
+   shape('M-24 9 Q-39 -38 9 -78 Q17 -84 23 -73 C18 -54 1 -26 15 -5Z',W,4.4)
+   pen('M-15 -8 Q-15 -36 10 -65',B,4.5);pen('M-6 -7 Q-6 -27 1 -40',K,1.9)
+   shape('M-18 3 C-11 -32 53 -26 73 11 L86 14 L79 24 L63 21 Q52 -5 14 13Z',B,4.4)
+   pen('M1 1 Q39 -29 67 13',W,3.3)
+   shape('M-16 -1 C-45 -35 -85 -21 -79 10 Q-66 29 -54 9 Q-43 -5 -21 21Z',B,4.8)
+   shape('M-75 15 Q-70 -10 -46 -6 Q-64 -4 -63 16Z',A,2.5)
+   pen('M-66 -11 Q-51 -20 -36 -8',W,3.2)
+   shape('M13 -3 C31 14 28 39 55 40 L69 40 L68 53 L56 55 C11 61 -2 37 -21 16Z',B,4.8)
+   shape('M-23 -3 Q18 -24 17 13 C17 56 -27 72 -56 71 L-66 74 L-73 64 L-64 58 C-28 49 -16 21 -23 -3Z',B,4.8)
+   pen('M-10 4 C-7 22 -21 48 -46 57 M27 25 Q34 44 54 45',W,4)
+   pen('M-5 49 Q8 32 8 14 M-61 59 L-56 69 M56 42 L56 53',K,2.5)
+   dots([-5,9,-1,15,5,7,-36,62,-27,56,-21,57,33,49,42,49,-36,-7,37,-10],2,K)
+   shape('M-64 58 L-74 64 L-66 75 L-55 71Z M56 40 L69 40 L68 54 L56 55Z')
+   jewel(42,-51,13,A);jewel(-51,-47,10,D);jewel(-34,-61,5,C)
+   break
+ }
+ case 8: { // The city strutter
+   pen('M5 40 L8 68 L-3 72 M8 68 L27 73 M7 68 L18 77 M35 35 L31 59 L23 62 M31 59 L50 64 M31 60 L44 69',K,5.3)
+   pen('M5 42 L8 65 M35 37 L30 57',A,2.6)
+   shape('M-17 6 L-85 26 L-74 56 L-12 36Z',D,4.5)
+   pen('M-22 20 L-76 37 M-29 29 L-73 46',W,3.2)
+   shape('M50 -57 L84 -39 L48 -36Z',B,4)
+   line(55,-46,74,-40,K,2)
+   shape('M-53 20 C-51 -8 6 -11 5 -45 C3 -77 42 -86 56 -61 Q62 -51 55 -31 Q50 -15 61 1 C79 38 30 72 -13 42Z',C,4.7)
+   shape('M9 -25 Q32 -6 54 -24 L60 0 Q23 18 -3 -11Z',D,3)
+   pen('M13 -15 Q29 -1 52 -13',W,3)
+   oval(37,-52,12,B,12,3.4);oval(38,-52,6);oval(40,-55,2.2,W)
+   shape('M-60 28 C-15 -26 34 -20 34 10 C35 35 -5 40 -60 28Z',D,4.5)
+   shape('M-43 24 Q-12 -6 4 -2 Q-9 11 -6 31 Q-33 31 -43 24Z',W)
+   shape('M-33 28 Q-26 7 -7 2 Q-18 14 -19 31Z')
+   pen('M0 23 Q12 28 15 12 Q25 18 27 7 M10 1 L8 12 M18 1 L17 6',K,2.7)
+   dots([42,17,51,11,46,25,36,30,52,20],2.4,W)
+   break
+ }
+ case 9: { // Disco rink
+   for(let x of [-43,42]){
+     oval(x,55,21,A,21,4.5)
+     oval(x,55,11,W,11,3)
+     oval(x,55,5,K)
+     pen('M'+(x-11)+' 44 q6 -7 15 -4',W,2.3)
+   }
+   shape('M-64 9 H62 L67 30 H-62Z',D,4.2)
+   shape('M-61 -64 Q-47 -73 -6 -76 L14 -27 Q17 -15 54 -7 Q83 -1 73 21 Q45 29 -62 19 Q-68 1 -56 -25Z',A,4.7)
+   shape('M-62 -65 L-6 -77 L-2 -63 L-60 -51Z',C,4)
+   pen('M-57 -59 L-8 -69',W,3.2)
+   shape('M-60 -3 C-12 -33 20 31 65 -4 Q70 -2 74 5 Q29 35 -19 7 Q-45 -4 -63 11Z',B,3.5)
+   shape('M-34 -46 L-28 -34 L-14 -34 L-25 -25 L-21 -11 L-34 -20 L-47 -11 L-43 -25 L-54 -34 L-40 -34Z',W,2.9)
+   jewel(-34,-29,6,D)
+   for(let j=0;j<5;j++){
+     let x=-8+j*4,y=-53+j*9
+     line(x,y,x+16,y-6,K,7);line(x,y,x+16,y-6,W,3.6)
+   }
+   shape('M71 20 L82 26 L76 39 L59 34 L63 24Z',B,3.6)
+   pen('M-61 15 Q11 23 69 15',K,3)
+   jewel(48,-43,13,C);jewel(68,-28,8,B)
+   break
+ }
+ case 10: { // Double eyespots
+   pair(()=>{
+    shape('M5 3 Q25 62 51 76 L49 61 C77 64 80 29 55 6Z',C,4.6)
+    shape('M11 8 Q42 21 33 45 Q46 26 61 40 Q56 14 11 8Z',A,2.6)
+    oval(44,39,16,K);oval(44,39,12,B);oval(44,39,7,W);oval(45,40,4,K)
+    shape('M2 1 C17 -28 40 -57 65 -61 Q97 -69 75 -33 Q85 -5 61 0 C70 13 47 22 6 10Z',A,4.6)
+    shape('M9 3 Q26 -29 69 -52 Q55 -8 9 3Z',B,3.2)
+    pen('M8 7 Q39 9 58 -3 M15 -1 L53 -33',K,2.7)
+    oval(49,-29,13,K);oval(49,-29,9,W);oval(49,-29,5,D)
+    dots([26,3,36,0,47,-4,56,-10,64,-18,70,-28,71,-40],2.6,W)
+    dots([61,28,61,47,33,54,24,44,18,32],2.2,K)
+    pen('M5 -17 Q5 -55 34 -68',K,3.2);oval(34,-68,5,B,5,2.7)
+   })
+   shape('M0 -22 Q17 3 0 46 Q-17 3 0 -22Z',D,4.8)
+   for(let y=0;y<=23;y+=7)line(-4,y,4,y,K,2.5)
+   oval(0,-19,9,B,9,3.6)
+   break
+ }
+ case 11: { // Desert in a pot
+   shape('M-18 30 L-18 8 Q-65 12 -65 -17 L-65 -40 C-65 -58 -41 -56 -41 -39 L-41 -20 Q-41 -13 -18 -16 L-18 -54 C-18 -79 17 -80 17 -54 L17 1 Q41 4 41 -9 L41 -23 C41 -42 65 -43 65 -25 L65 -6 Q65 27 17 25 L17 37Z',D,4.6)
+   pen('M-10 26 L-10 -44 Q-10 -58 -5 -61 M-21 -7 Q-54 1 -54 -22 L-54 -39 M23 13 Q51 14 51 -6 L51 -23',W,3)
+   pen('M5 -62 Q10 -54 9 -41 L9 29 M1 -48 L1 28 M-60 -39 L-60 -21 Q-62 2 -28 2 M34 19 Q60 16 59 -7 L59 -24',K,2)
+   for(let [x,y] of [[-18,-32],[18,-41],[17,-18],[-65,-28],[65,-12],[42,-7],[-42,-26],[-32,8]]){
+    let a=x<0?-1:1
+    line(x,y,x+6*a,y-5,K,2.4);line(x,y,x+8*a,y+2,K,2.4)
+   }
+   shape('M-42 29 H42 L30 73 H-30Z',A,4.4)
+   shape('M-42 40 L-24 55 L-12 44 L0 55 L12 44 L24 55 L42 40 L36 57 L24 67 L12 56 L0 67 L-12 56 L-24 67 L-36 57Z',W,2.5)
+   shape('M-47 25 H47 V39 H-47Z',B,4.2)
+   for(let j=-4;j<=4;j++)oval(j*9,32,2.1,K)
+   flower(-10,-64,19,A,B,7);flower(51,-35,15,C,W)
+   jewel(37,-62,9,B);jewel(-37,-58,6,W)
+   break
+ }
+ }
+ ctx.restore()
+}
+
+function trinket(ctx,id,p){
+ const [K,W,A,B,C,D]=p, T=Math.PI*2, ink=3.6;
+ ctx.save();ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash([]);
+ function fill(shape,col,k=K,w=ink){
+  if(col){ctx.fillStyle=col;ctx.fill(shape)}
+  if(k&&w){ctx.strokeStyle=k;ctx.lineWidth=w;ctx.stroke(shape)}
+ }
+ function P(d,...q){fill(new Path2D(d),...q)}
+ function L(d,k=K,w=3){P(d,null,k,w)}
+ function E(x,y,rx,col,ry=rx,k=K,w=ink,t=0){let r=new Path2D();r.ellipse(x,y,rx,ry,t,0,T);fill(r,col,k,w)}
+ function R(x,y,w,h,col,k=K,s=ink){let r=new Path2D();r.rect(x,y,w,h);fill(r,col,k,s)}
+ function at(x,y,t,s,f,z=s){ctx.save();ctx.translate(x,y);ctx.rotate(t);ctx.scale(s,z);f();ctx.restore()}
+ function S(x,y,r,col,n=4,ratio=.34,k=K,w=2.6,t=0){let shape=new Path2D();for(let i=0;i<n*2;i++){let q=i%2?ratio*r:r,ang=t+T*i/(2*n);shape.lineTo(x+q*Math.sin(ang),y-q*Math.cos(ang))}shape.closePath();fill(shape,col,k,w)}
+ function dots(x,y,n,dx,dy,r,col=K){for(let i=0;i<n;i++)E(x+dx*i,y+dy*i,r,col,r,null)}
+ function radial(n,f,phase=0){for(let i=0;i<n;i++)at(0,0,phase+T*i/n,1,()=>f(i))}
+ function twin(f){for(let s of [-1,1])at(0,0,0,s,()=>f(s),1)}
+ function crop(d,f){ctx.save();ctx.clip(new Path2D(d));f();ctx.restore()}
+ switch(id){
+ case 0: // Disco balls
+  L("M0 -42V-28",K,4);R(-5,-34,10,8,W);
+  at(-2,3,-.24,1,()=>{
+   const radius=32;
+   E(0,0,radius,C);
+   let coordinate=(a,b)=>{let y=radius*Math.sin(b*T/16),x=radius*Math.cos(b*T/16)*Math.sin(a*T/16);return x+' '+y};
+   for(let j=-4;j<4;j++)for(let i=-4;i<4;i++)P('M'+coordinate(i,j)+'L'+coordinate(i+1,j)+'L'+coordinate(i+1,j+1)+'L'+coordinate(i,j+1)+'Z',[A,W,C,B,W,D,K,C][(i*3+j*5+i*j+64)%8],K,1.65);
+   E(0,0,radius,null);
+  });
+  S(24,-17,15,W);S(-28,14,11,B);S(-15,-11,8,W,4,.27,null);
+  break;
+ case 1: // Ghost trains
+  P("M-26 -3L-27 -15C-28 -39 2 -43 9 -25Q12 -20 8 -12L18 -19L19 -4Z",W);
+  E(-18,-21,2.8,K,5,null);E(-6,-22,3,K,5,null);E(-10,-12,3,K,4,null);
+  P("M15 -2L14 -15H11V-21H29V-15H26L25 2Z",C);
+  P("M-31 -6H-14L-8 -1H26V14L34 19H-32Z",A);
+  R(-34,12,65,7,B);S(-18,4,6,W,5,.48,null);
+  E(26,2,5.4,B);L("M-2 4H14M-2 9H14");
+  for(let x of [-20,1,18]){E(x,21,x===-20?10:7,W);E(x,21,3,K,3,null)}
+  break;
+ case 2: // Jelly moulds
+  E(0,19,37,C,9);E(0,17,31,W,6);
+  P("M-30 16L-24 -9Q-22 -21 -12 -20Q0 -27 12 -20Q22 -21 24 -9L30 16Q26 22 17 19Q10 24 0 20Q-8 24 -16 19Q-26 22 -30 16Z",A);
+  P("M-17 18L-11 -18Q0 -23 11 -18L17 18Q10 23 0 19Q-10 23 -17 18Z",B,K,2.8);
+  L("M0 -17V19",K,2.5);L("M-19 -10L-22 4M-7 -14L-8 -6",W,4);
+  L("M0 -27Q0 -37 13 -38");E(-1,-26,7,A);E(-3,-28,2,W,2,null);
+  break;
+ case 3: // Lost luggage
+  at(0,0,-.18,1,()=>{
+   P("M-13 -14V-27Q0 -32 13 -27V-14H6V-22H-6V-14Z",C);
+   P("M-33 -13Q-33 -18 -28 -18H28Q33 -18 33 -13V20Q33 25 28 25H-28Q-33 25 -33 20Z",A);
+   twin(()=>{R(18,-18,7,43,B,K,2.6);R(16,-4,11,8,W,K,2.6)});
+   E(-6,11,8,W);S(-6,11,5,D,5,.46,null);
+   at(10,-16,.54,1,()=>{P("M0 -4L8 3V22H-8V3Z",W,K,2.8);E(0,4,2,K,2,null);L("M-4 11H4M-4 16H1",K,2)})
+  });
+  break;
+ case 4: // Spaghetti
+  E(0,4,34,W);E(0,4,27,A);
+  for(let n=0;n<4;n++){at(0,4,n*1.45,1,()=>L("M-17 -5C-26 24 3 26 15 13S12 -22 -1 -18S3 11 -10 6",B,3.4))}
+  E(-14,10,6,A,6,K,2.3);E(6,16,4,A,4,K,2);
+  at(10,-11,.58,.92,()=>{L("M0 -30V6M-6 -3V8Q0 14 6 8V-3",K,6);L("M0 -30V8M-6 -3V8Q0 14 6 8V-3",W,2.5);L("M-9 3H10M-8 8H9",B,3)});
+  break;
+ case 5: // Mirror maze
+  P("M-11 -26L-34 -18V26L-11 20L11 26L34 18V-26L11 -20Z",B);
+  P("M-11 -26V20L11 26V-20Z",A);
+  for(let j of [-1,0,1])at(22*j,-2*j,0,1,()=>{
+   P("M-7 -10Q0 -24 7 -10V14H-7Z",C,K,2.3);
+   L("M-3 2L4 -6M-3 9L4 1",W,2.4)
+  });S(17,-23,10,W);S(-22,20,8,W);
+  break;
+ case 6: // Rocket boots
+  at(1,0,.56,1,()=>{
+   twin(()=>{P("M4 -28H23V-7L34 -2Q38 0 36 7H4Z",C);R(3,-29,21,7,W,K,3);
+    L("M6 2H34M17 -16H24M17 -10H24",K,2.5);R(6,8,15,6,D,K,3);
+    P("M7 15Q3 22 14 37Q25 23 21 15Z",A,K,3);P("M11 16L14 28L17 16",B,null)})
+  });
+  break;
+ case 7: // Fried eggs
+  P("M-32 -9C-44 -27 -9 -38 5 -31C20 -22 38 -28 36 -5C33 12 15 8 13 22C12 45 -23 36 -24 17C-24 4 -36 9 -32 -9Z",W);
+  E(1,-2,17,B,16);L("M-10 -5Q-9 -12 -2 -13",W,4.5);
+  E(25,-13,2.6,A,2.6,null);E(-12,23,2.1,K,2.1,null);E(-23,-15,2.3,K,2.3,null);E(-17,-21,1.5,K,1.5,null);
+  break;
+ case 8: // Cinema tickets
+  at(0,0,-.38,1,()=>{
+   P("M-35 -18H35V-6Q24 0 35 6V18H-35V6Q-24 0 -35 -6Z",B);
+   R(-23,-12,33,24,A,K,2.7);S(-7,0,10,W,5,.47,K,1.7);
+   dots(16,-13,6,0,5,1.6);L("M22 -10V10M26 -10V10",K,2.5)
+  });S(20,-23,8,W);
+  break;
+ case 9: // Weather maps
+  P("M-35 -19L-12 -25L12 -18L35 -24V16L12 23L-12 16L-35 23Z",C);
+  L("M-12 -25V16M12 -18V23",K,2.3);
+  L("M-32 9C-27 -10 -10 -15 3 -8S17 16 32 6M-32 18C-21 3 -6 -4 6 5L12 14",W,2.5);
+  S(-17,-17,16,B,10,.66,K,2.8);
+  P("M3 -4Q0 -11 8 -11Q13 -23 21 -11Q34 -10 26 -4Z",W,K,3);
+  L("M7 1L4 7M15 1L12 7M23 1L20 7",K,2.4);
+  break;
+ case 10: // False teeth
+  P("M-37 -6Q-31 -27 -13 -23Q0 -18 13 -23Q31 -27 37 -6C38 41 -38 41 -37 -6Z",A);
+  E(0,2,31,K,18);
+  for(let n=-2;n<=2;n++)at(n*11,-n*n*1.8,-n*.25,1,()=>{
+   P("M-6 9V18Q0 21 6 18V9Q0 5 -6 9Z",W,K,2.2);
+   P("M-6 -10Q0 -12 6 -10V1Q0 9 -6 1Z",W,K,2.2)
+  });S(31,-13,11,B);
+  break;
+ case 11: // Tea leaves
+  E(-4,18,33,C,9);
+  P("M16 0C44 -16 41 13 14 11Z",A);
+  P("M-32 -7Q-30 22 -5 22Q20 22 22 -7Z",W);E(-5,-7,27,D,8);
+  P("M-7 -6Q-6 -28 16 -29Q14 -8 -7 -6Z",C,K,2.5);
+  P("M-8 -7Q-21 -11 -22 -24Q-8 -24 -8 -7Z",B,K,2.5);
+  S(-5,10,8,A,5,.52,K,2);
+  break;
+ case 12: // Haunted socks
+  at(0,0,.33,1,()=>{
+   P("M-14 -27H15V3L29 11C45 23 26 36 15 30L-13 18Q-20 13 -14 1Z",W);
+   R(-18,-33,36,10,D);P("M24 9Q11 19 15 30C30 38 45 20 24 9Z",A,K,3);
+   E(-7,-11,3,K,5,null);E(6,-11,3,K,5,null);E(0,2,3.7,K,5,null)
+  });S(-30,1,8,B);
+  break;
+ case 13: // Submarine windows
+  E(0,0,38,B);E(0,0,28,C);radial(12,()=>E(0,-33,2,K,2,null));
+  P("M-16 -5Q-1 -19 17 -5Q-2 11 -16 -5M-15 -5L-21 -11V3Z",A,K,2.5);E(9,-6,2,K,2,null);
+  L("M-21 9Q-16 4 -8 9T7 9T21 9M-14 16Q-6 11 1 16T14 16",W,3);E(15,-15,3,W,3,null);
+  break;
+ case 14: // Umbrella ribs
+  at(0,0,.31,1,()=>{
+   L("M0 -34V30C0 41 -15 40 -15 29",K,6);L("M0 -34V30C0 41 -15 40 -15 29",W,2);
+   P("M-38 3Q-35 -26 0 -29Q36 -26 38 3Q28 -5 19 3Q9 -5 0 3Q-9 -5 -19 3Q-28 -5 -38 3Z",A);
+   P("M-19 3Q-19 -19 0 -29Q19 -19 19 3Q9 -5 0 3Q-9 -5 -19 3Z",B,K,3);
+   L("M0 -29V3",K,3);E(0,-31,3.6,C,3.6,K,2)
+  });
+  break;
+ case 15: // Banquet
+  P("M-34 12Q-31 -17 0 -18Q31 -17 34 12Z",B);E(0,-23,5,A);R(-39,12,78,7,C);
+  P("M-24 19L-15 26H15L24 19Z",W);L("M-22 4Q-19 -7 -11 -8",W,5);
+  S(23,-19,11,W);S(-22,-21,6,W,4,.35,K,2);
+  break;
+ case 16: // Bingo night
+  E(-10,6,26,B);E(-11,6,18,W);E(-10,0,6,A,6,K,2.7);E(-10,12,6,A,6,K,2.7);
+  E(14,-12,20,D);E(14,-12,13,W,13,K,2.6);L("M9 -19H20L13 -5",K,3.6);
+  S(-21,-20,9,W);
+  break;
+ case 17: // Magician’s hat
+  at(0,2,-.14,1,()=>{
+   P("M-23 -1L-19 29Q0 35 19 29L23 -1Z",K);
+   R(-22,4,44,11,A);E(0,-2,38,D,9);E(0,-2,26,K,4.5);
+   twin(()=>{P("M3 0C-1 -16 7 -42 16 -37Q25 -31 10 0Z",W,K,3);L("M8 -8L14 -29",A,3)})
+  });S(-24,-19,11,B);S(24,-17,9,B);
+  break;
+ case 18: // Wind-up keys
+  at(0,0,.5,1,()=>{
+   R(-5,-12,10,45,B);R(-12,22,24,12,C);
+   twin(()=>{E(12,-14,17,B);E(13,-14,9,W,9,K,2.7)});
+   E(0,-4,5,D,5,K,2.5)
+  });S(26,15,9,W);
+  break;
+ case 19: // Hot air balloons
+  L("M-12 13L-7 27H7L12 13",K,3);
+  P("M-10 17C-43 -6 -26 -36 0 -36C26 -36 43 -6 10 17Z",A);
+  P("M-4 17C-19 0 -13 -36 0 -36C13 -36 19 0 4 17Z",W,K,3);
+  P("M-26 -7L-14 -1L0 -8L14 -1L26 -7L23 3L14 9L0 2L-14 9L-23 3Z",B,K,2.8);
+  P("M-10 26H10L8 37H-8Z",C,K,3);
+  break;
+ case 20: // Washing lines
+  P("M-21 -13L-12 -16Q-8 -4 3 -13L12 -6L8 4L3 1L-2 19L-23 13L-18 -4L-24 -2L-29 -10Z",C);
+  S(-9,2,7,W,5,.42,K,1.9);
+  P("M13 -9L25 -13L29 3L36 7Q39 12 31 16L19 10Z",D,K,3);
+  L("M-36 -22Q4 -3 37 -21",K,3.5);
+  L("M-19 -21L-22 -12M6 -17L7 -8M16 -18L18 -9",B,4);
+  break;
+ case 21: // Candy floss
+  at(0,1,.27,1,()=>{
+   P("M-5 9H6L2 39H-2Z",W);
+   P("M-6 20C-27 20 -30 7 -24 -2C-37 -9 -26 -30 -13 -27C-6 -45 19 -37 18 -26C32 -28 37 -10 26 -3C34 6 19 23 -6 20Z",D);
+   L("M-11 -9Q-19 -18 -7 -23M-8 -4Q3 4 11 -8M3 10Q17 9 18 -1",W,3.5)
+  });
+  break;
+ case 22: // Moon boots
+  at(0,1,-.22,1,()=>{
+   P("M-23 -26H9V1C29 -1 34 7 34 21H-27Q-32 10 -25 3Z",C);
+   R(-28,-30,40,10,W);R(-29,16,63,9,B);
+   L("M-24 -10H10M-26 0H10M-16 19V24M-2 19V24M12 19V24M25 19V24",K,3);
+   S(-8,8,7,A,5,.42,K,2);P("M9 2Q21 4 18 15H29Q28 3 9 2Z",W,K,2)
+  });
+  P("M18 -34Q14 -18 33 -18C19 -4 1 -23 18 -34",B,K,2.6);
+  break;
+ case 23: // Tattoo parlour
+  P("M0 -13C-25 -44 -56 -6 0 35C56 -6 25 -44 0 -13Z",A);
+  L("M-23 -5Q-23 -15 -14 -15",W,4);
+  at(0,4,-.25,1,()=>{
+   P("M-21 -7L-38 -6L-31 1L-36 8L-20 9Z M22 -4L38 -7L32 1L38 7L21 10Z",B,K,3);
+   P("M-27 -6Q0 -15 27 -6V10Q0 1 -27 10Z",W,K,3);
+   S(0,-2,6,K,5,.5,null);L("M-18 1L-10 -1M10 -1L18 1")
+  });S(6,-29,9,B);
+  break;
+ case 24: // Elastic bands
+  for(let n=0;n<3;n++)at(0,0,n*1.04+.16,1,()=>{
+   E(0,0,37,null,14,K,10);E(0,0,37,null,14,[A,B,C][n],4)
+  });
+  break;
+ case 25: // Dog show
+  P("M-15 5L-28 33L-16 29L-9 39L1 8M16 5L25 33L13 29L7 38L-2 12",C);
+  S(0,-8,30,B,13,.79,K,3.3);E(0,-8,20,A);
+  E(0,-4,8,W,6,null);E(0,-8,5,W,6,null);
+  twin(()=>{E(4,-19,3,W,4,null);E(12,-13,3,W,4,null)});
+  break;
+ case 26: // Street lamps
+  L("M0 3V36",K,7);L("M0 3V36",C,2);
+  P("M-14 37H14L8 29H-8Z",C);
+  P("M-17 -18H17L11 9H-11Z",B);
+  P("M-21 -18L0 -34L21 -18Z",A);E(0,-35,4,K,4,null);
+  L("M-6 -17L-3 8M6 -17L3 8");
+  twin(()=>L("M23 -5H34M22 -13L30 -19M21 4L27 9",K,3));
+  break;
+ case 27: // Snail mail
+  L("M-22 -1L-29 -19M-29 1L-39 -11",K,3);E(-30,-20,3.5,W,3.5,K,2.5);E(-38,-11,3.5,W,3.5,K,2.5);
+  P("M-13 13Q-20 -6 -31 -1Q-39 4 -28 22Q8 32 36 17L13 6Z",B);
+  E(-28,6,2,K,2,null);E(7,-3,21,A);
+  at(7,-3,-.28,1,()=>{R(-16,-11,32,22,W,K,3);L("M-15 -10L0 2L15 -10",K,2.5)});
+  break;
+ case 28: // Rubber gloves
+  at(0,0,-.27,1,()=>{
+   P("M-13 18L-33 -7Q-31 -18 -18 -6L-20 -26Q-18 -35 -11 -29L-8 -15L-8 -36Q-5 -42 1 -36L2 -15L5 -34Q11 -38 14 -31L13 -13L18 -25Q24 -30 26 -22L18 15Z",B);
+   P("M-15 13H19L23 32Q1 39 -19 32Z",D);L("M-14 26Q5 30 18 26",W,3);
+   S(0,0,9,W)
+  });
+  break;
+ case 29: // Tinned laughter
+  at(-1,1,-.22,1,()=>{
+   P("M-23 -22H23V26Q0 40 -23 26Z",C);
+   P("M-23 -13Q0 -4 23 -13V18Q0 28 -23 18Z",B);
+   E(0,-22,23,W,7);E(0,-22,11,K,3,null);
+   L("M-13 1L-8 -3L-4 2M4 2L9 -3L14 1",K,2.8);
+   P("M-12 6Q0 11 13 6Q2 27 -12 6Z",W,K,2.6)
+  });S(17,-25,10,A);
+  break;
+ case 30: // Fishnet tights
+  at(0,0,.25,1,()=>{
+   let leg="M-23 -30H23L18 -8L11 35H2L3 -8L-3 -8L-2 35H-11L-18 -8Z";
+   P(leg,W);crop(leg,()=>{for(let x=-65;x<=65;x+=10){L("M"+x+" -35l80 80M"+x+" -35l-80 80",K,1.8)}});
+   P("M-23 -30H23L21 -19Q0 -23 -21 -19Z",D);
+   L("M-11 34H-2M2 34H11",A,5)
+  });
+  break;
+ case 31: // Sandwiches
+  P("M-36 9L-10 -14L35 6V14L-4 30L-36 17Z",B);
+  P("M-37 0L12 -8L35 0L31 7L37 10L31 13L25 11L12 21L6 17L-7 25L-12 20L-20 21L-23 16L-35 14Z",C);
+  P("M-35 0V8L-7 18L34 4V-4Z",A);
+  P("M-35 -3L-3 -23L36 -4L-7 12Z",W);
+  E(-7,-16,7,C,6);L("M-7 -29V-7",K,3);dots(7,-4,3,6,0,1.4);
+  break;
+ case 32: // Phone boxes
+  P("M-20 33V-25Q0 -42 20 -25V33Z",A);
+  R(-15,-24,30,9,W,K,2.6);L("M-10 -19H10",K,2.6);
+  R(-14,-10,28,36,C,K,2.6);
+  L("M-14 -1H14M-14 8H14M-14 17H14M-5 -10V26M5 -10V26",K,2.5);
+  R(-22,28,44,6,K);
+  break;
+ case 33: // Broken biscuits
+  at(-7,-5,-.33,1,()=>{
+   P("M9 -28A29 29 0 1 0 -9 28L0 14L-5 6L13 -6L3 -14Z",B);
+   E(-16,-8,4,K,4,null);E(-7,-18,3.2,A,3.2,null);E(-14,12,4,K,4,null);E(0,-3,3,K,3,null);
+   P("M17 -24L12 -12L21 -4L5 8L10 16L2 31A30 30 0 0 0 17 -24Z",B);
+   E(27,3,4,K,4,null);E(18,18,3,A,3,null)
+  });E(29,21,3.5,B,3.5,K,2.3);E(18,33,2.5,B,2.5,K,2);
+  break;
+ case 34: // Fireworks
+  radial(12,i=>{
+   let a=[A,B,C,W][i%4];
+   P("M0 -9Q-7 -25 0 -31Q6 -27 0 -9Z",a,K,2.6);
+   if(i%2)E(0,-37,3,a,3,K,2.3);else S(0,-37,6,a,4,.39,K,2);
+  });S(0,0,15,B,7,.65,K,3);
+  break;
+ case 35: // Circus stilts
+  twin(()=>at(13,0,.18,1,()=>{
+   R(-4,-31,7,69,B,K,3);
+   P("M-3 -31H10L11 -9C24 -13 25 3 17 3H-3Z",A);
+   R(-7,3,26,6,C,K,3);
+   L("M2 -23H9M2 -16H9",W,4);
+   for(let j=0;j<3;j++)L("M-2 "+(14+j*8)+"l4 -3",A,2.4)
+  }));
+  break;
+ case 36: // Claw machine
+  P("M-6 -14Q-43 -1 -16 18Q-30 0 -5 -4L5 -4Q30 0 16 18Q43 -1 6 -14Z",C);
+  R(-4,-35,8,26,W);R(-14,-35,28,8,D);
+  E(0,-10,10,B);E(0,-10,3,K,3,null);
+  S(0,19,18,A,5,.57,K,3);
+  L("M-5 16V18M5 16V18M-3 22Q0 25 3 22",K,2);
+  break;
+ case 37: // Confetti cannon
+  at(-6,10,.72,1,()=>{
+   P("M-14 -12L-8 27H8L14 -12Z",B);
+   P("M-13 -2L14 -12L13 -1L-11 10Z M-10 18L10 8L9 18L-8 26Z",A,K,2.5);
+   E(0,-12,14,K,5);
+  });
+  L("M4 -5Q8 -28 -12 -23Q-20 -15 -8 -11M10 -3Q36 -9 31 6",K,3.6);
+  S(18,-20,11,D,5,.5);S(-5,-30,8,B);
+  E(-22,-8,4,C);E(19,10,4,A);L("M1 -8L-3 -16M10 2L21 -3",C,3);
+  break;
+ case 38: // Museum heist
+  at(1,1,.24,1,()=>{
+   R(-27,-29,54,58,B);R(-20,-22,40,44,C,K,2.8);
+   L("M-26 -28L-20 -22M26 -28L20 -22M-26 28L-20 22M26 28L20 22",K,2.3);
+   P("M-17 22Q-20 7 -7 6Q-22 -19 0 -20Q21 -18 7 6Q20 8 17 22Z",D);
+   P("M-9 -6Q0 -14 9 -6V1Q0 19 -9 1Z",W,K,2.2);
+   P("M-14 -8Q0 -4 14 -8L11 2Q5 5 0 0Q-6 5 -11 2Z",K);
+   dots(-6,-3,2,12,0,2.4,W);L("M-10 12L-3 20M1 11L8 19",W,2.3)
+  });S(24,-20,10,W);
+  break;
+ case 39: // Human cannonball
+  at(-3,5,.77,.90,()=>{
+   P("M-10 2L-38 25L-21 -4L-37 3L-19 -17L-16 3Z",B);
+   P("M-11 9L-18 30L7 12L11 24L17 -1Z",A);
+   E(-14,5,6,W);E(14,4,6,W);E(0,-14,20,A);
+   P("M-16 -18Q0 -26 16 -18Q17 1 0 1Q-16 1 -16 -18Z",W,K,3);
+   dots(-5,-13,2,10,0,2.5);
+   L("M-4 -8Q0 -5 4 -8",K,2.4)
+  });S(23,-21,9,B);
+  break;
+ case 40: // Fried onions
+  for(let [x,y,r] of [[-13,-12,15],[13,-10,17],[-14,13,16],[13,12,14],[1,3,15]]){
+   E(x,y,r,null,r,K,11);E(x,y,r,null,r,B,5.6);
+   L('M'+(x-r+1)+' '+y+'q0 -8 6 -11',W,2.3)
+  }break;
+ case 41: // Lava lamps
+  P("M-8 -36H8L20 15L13 23L19 35H-19L-13 23L-20 15Z",C);
+  P("M-9 -30H9L19 15Q0 21 -19 15Z",K);
+  P("M-7 -20C6 -32 12 -3 2 -5Q-10 -8 -7 -20",A,null);
+  P("M-16 11C-9 -5 -4 -6 1 7Q3 11 8 6Q15 2 15 11Q5 18 -16 11",D,null);
+  E(6,-1,3,B,3,null);E(-5,3,3.5,B,3.5,null);
+  L("M-12 23H12",K,3);S(24,-10,10,W);
+  break;
+ case 42: // Roller coasters
+  for(let i=0;i<5;i++){const x=-22+11*i;L("M"+x+" 8V27")}
+  L("M-32 27H30M-20 25L0 5L20 25",K,3.5);
+  L("M-38 12Q-15 -23 2 -1T38 -9",K,9);L("M-38 12Q-15 -23 2 -1T38 -9",C,3.6);
+  at(-11,-15,.43,1,()=>{
+   E(-6,-9,5,W);E(7,-8,5,W);P("M-18 -4H18L14 7H-14Z",A,K,3);
+   E(-9,8,4,B,4,K,2.4);E(10,8,4,B,4,K,2.4)
+  });S(24,-19,8,B);
+  break;
+ case 43: // Fortune cookies
+  at(0,1,-.2,1,()=>{
+   P("M2 0L31 5L35 25L6 17Z",W,K,3);L("M12 9L24 12M12 13L30 18",K,2.1);
+   P("M-32 10C-31 -16 -5 -32 17 -23Q29 -17 28 8L0 2Q-20 38 -32 10Z",B);
+   P("M-30 12Q-16 28 -1 0Q-8 -11 -1 -13Q26 -13 27 7Q20 -2 -1 0Q-13 37 -30 12Z",A,K,2.8);
+   L("M-21 -6Q-16 -14 -11 -15",W,4)
+  });S(22,-20,10,W);
+  break;
+ case 44: // Safety pins
+  at(0,0,.7,1,()=>{
+   let path="M13 -20V21C13 40 -13 40 -13 23C-13 12 1 14 1 24Q1 34 -12 26V-23";
+   L(path,K,8);L(path,W,2.8);
+   P("M-15 -15L-18 -25Q-18 -37 -7 -37H12Q20 -36 18 -23L14 -11H6V-24H-8L-10 -15Z",B);
+   L("M-10 -30H11");
+   S(0,0,10,A,4,.44)
+  });
+  break;
+ case 45: // Paper crowns
+  P("M-31 19L-36 -16L-17 -3L0 -28L17 -3L36 -16L31 19Z",B);
+  R(-31,10,62,11,A);dots(-24,15.5,7,8,0,2,W);
+  for(let [x,y] of [[-35,-16],[0,-29],[35,-16]])E(x,y,4.5,W,4.5,K,2.8);
+  S(0,-3,10,C,4,.5);twin(()=>E(22,3,4,D,4,K,2.4));
+  break;
+ case 46: // Snow globes
+  E(0,-5,31,C);
+  P("M-28 8Q-15 2 0 8Q21 14 28 8Q0 46 -28 8Z",W,K,2.5);
+  P("M0 -27L-11 -10H-6L-16 3H-10L-19 11H19L10 3H16L6 -10H11Z",A,K,2.6);
+  S(0,-23,7,B,5,.48,K,1.7);twin(()=>{E(18,-10,2.4,W,2.4,null);E(13,-20,1.7,W,1.7,null);E(23,1,2,W,2,null)});
+  P("M-19 20H19L26 33H-26Z",B);
+  break;
+ case 47: // Peacock fans
+  at(0,21,0,1,()=>{
+   for(let i=-3;i<=3;i++)at(0,0,i*.37,1,()=>{
+    let len=1-Math.abs(i)*.095;
+    at(0,0,0,len,()=>{
+     P("M0 0Q-25 -62 0 -61Q25 -62 0 0Z",C,K,2.8);E(0,-45,7,B,10,K,2.3);E(0,-43,4,K,5,null)
+    })
+   })
+  });E(0,20,9,A,9,K,3);L("M0 29V39",K,4);
+  break;
+ case 48: // Jellyfish
+  for(let n=-2;n<=2;n++){
+   let path="M"+(n*10)+" -3q-8 6 0 14t-1 "+(18-3*Math.abs(n));
+   L(path,K,7);L(path,n%2?A:B,2.5)
+  }
+  P("M-32 0C-32 -46 32 -46 32 0Q24 7 16 0Q8 7 0 0Q-8 7 -16 0Q-24 7 -32 0Z",D);
+  L("M-23 -14Q-20 -23 -10 -25",W,4);dots(-7,-12,2,14,0,2.8);
+  L("M-2 -8Q0 -5 3 -8",K,2.3);
+  break;
+ case 49: // Ball gowns
+  P("M-14 -18L-19 -31Q-30 -29 -27 -18L-20 -14L-8 -5Q-25 2 -32 24Q0 39 32 24Q25 2 8 -5L20 -14L27 -18Q30 -29 19 -31L14 -18Q7 -28 0 -20Q-7 -28 -14 -18Z",D);
+  P("M-3 -3Q-3 9 -21 27Q0 36 21 27Q3 9 3 -3Z",W,K,2.7);
+  L("M-10 -6H10",B,5);S(0,-6,7,B,4,.55,K,2);
+  twin(()=>{L("M15 8L23 19",W,3);L("M3 9L8 24",A,3)});
+  break;
+ case 50: // Traffic cones
+  P("M-35 16L-10 5L35 15L35 21L0 33L-35 22Z",K);
+  P("M-35 16L0 8L35 16L0 27Z",A);
+  P("M-19 15L-4 -32Q0 -35 4 -32L19 15Q0 23 -19 15Z",A);
+  P("M-9 -17Q0 -14 9 -17L12 -7Q0 -3 -12 -7Z M-14 0Q0 5 14 0L17 9Q0 16 -17 9Z",W,K,2.4);
+  S(19,-23,8,B);
+  break;
+ case 51: // Skeleton keys
+  at(0,-1,.56,1,()=>{
+   R(-4,-8,8,46,B);P("M4 20H16V27H11V31H16V37H4Z",B,K,3);
+   E(0,-18,19,W);R(-10,-9,20,11,W,K,2.8);
+   L("M-6 -5V0M0 -5V0M6 -5V0",K,2.2);
+   E(-8,-21,5,K,6,null);E(8,-21,5,K,6,null);P("M0 -19L4 -12H-4Z",K,null);
+   R(-8,7,16,5,D,K,2.7)
+  });S(-24,-8,8,B);
+  break;
+ case 52: // Ice lollies
+  at(0,0,.33,1,()=>{
+   P("M-5 9H5V34Q0 42 -5 34Z",B);
+   P("M-18 17V-20C-18 -42 18 -42 18 -20V17Z",D);
+   P("M-18 5Q-12 -6 -7 0Q0 12 7 0Q13 -6 18 5V17H-18Z",C,K,2.7);
+   P("M-18 -9V-20C-18 -42 18 -42 18 -20V-10Q9 -4 3 -10Q-4 -16 -10 -9Q-14 -4 -18 -9Z",A,K,2.6);
+   L("M-11 -17Q-11 -25 -5 -28",W,4);E(27,15,4,C,6,K,2.6)
+  });
+  break;
+ case 53: // Space helmets
+  E(0,-3,32,W);R(-37,-8,12,20,A);R(25,-8,12,20,A);
+  E(0,-4,27,K,21);P("M-25 -8Q-11 -24 14 -18Q-2 -12 -18 3Z",C,null);
+  S(10,-6,11,B,4,.29,null);S(-4,6,4,W,4,.29,null);
+  P("M-16 21Q0 27 16 21L23 30Q0 39 -23 30Z",C);
+  break;
+ case 54: // Birdcages
+  E(0,-34,6,B,6,K,3);P("M-24 25V-4C-24 -33 24 -33 24 -4V25Z",W);
+  L("M-24 15H24",K,3);
+  P("M-10 2C-11 -12 6 -8 5 -1L18 -6Q13 20 -7 11L-12 3L-18 2Z",A,K,2.7);
+  E(-5,-2,2,K,2,null);E(4,6,5,B,3,K,1.7);
+  L("M-14 24V-6Q-14 -23 0 -26Q14 -23 14 -6V24M0 -24V24",K,2.5);
+  R(-27,22,54,8,B);R(-6,-29,12,5,B,K,2.7);
+  break;
+ case 55: // Playing cards
+  for(let i of [-1,1])at(8*i,0,.27*i,1,()=>{
+   R(-18,-28,36,56,W);P("M0 -7C-9 -21 -25 -7 0 13C25 -7 9 -21 0 -7",i===1?A:K,K,2.5);
+   L("M-14 -16L-11 -25L-8 -16M-13 -19H-9M14 16L11 25L8 16M13 19H9",i===1?A:K,2.2)
+  });
+  break;
+ case 56: // Stained glass
+  E(0,0,38,B);E(0,0,32,K);radial(8,i=>{
+   P("M0 -4Q-22 -34 0 -34Q22 -34 0 -4Z",[A,C,D,C][i%4],K,3);
+   E(0,-25,3,W,3,null)
+  });E(0,0,10,W);S(0,0,8,B,6,.46,K,1.6);
+  break;
+ case 57: // Marbles
+  for(let [x,y,s,q,r] of [[-16,9,.82,C,A],[9,-14,1,D,B],[16,14,.74,B,A]]){
+   at(x,y,x*.07,s,()=>{
+    E(0,0,23,q);P("M-21 7Q-11 -12 9 -8Q16 -7 19 -11Q10 10 -5 7Q-17 4 -21 7Z",r,K,2.3);
+    L("M-12 -12Q-5 -19 3 -17",W,4);E(12,11,3,W,3,null)
+   })
+  }break;
+ case 58: // Suit of armour
+  P("M-3 -19Q-22 -43 2 -40Q13 -39 13 -29Q4 -33 -3 -19Z",A);
+  P("M-19 -5Q-22 -29 0 -28Q22 -29 19 -5V7L0 19L-19 7Z",C);
+  P("M-21 -11L0 -16L21 -11V2L0 10L-21 2Z",W);
+  for(let x=-14;x<=14;x+=7)L("M"+x+" -7v8",K,3);
+  P("M-17 10L0 18L17 10L31 22L16 28L0 36L-16 28L-31 22Z",C);
+  S(0,24,7,B,4,.56,K,2.3);
+  break;
+ case 59: // Monster slippers
+  for(let i of [-1,1])at(16*i,0,.24*i,1,()=>{
+   P("M-14 -14C-14 -37 14 -37 14 -14V14H-14Z",D);
+   E(0,-15,9,K,11);
+   P("M-14 4L-17 -7L-8 0Q0 -5 8 0L17 -7L14 4Q22 28 0 30Q-22 28 -14 4Z",C,K,2.9);
+   E(0,7,8,W,8,K,2.5);E(0,7,4,K,4,null);
+   L("M-10 19H10",K,3);P("M-8 19L-5 25L-2 19ZM2 19L5 25L8 19Z",W,K,1.5)
+  });
+  break;
+ }
+ ctx.restore()
+}
+
 const $=s=>document.getElementById(s),pad=n=>String(n).padStart(3,'0'),bloom='<svg class="flower" aria-hidden="true"><use href="#bloom"></use></svg>'
 let i=0,current,inks,linked=false,auto=true,noticeTimer,gen=0
 const pref='billyStudio_26_v1'
@@ -510,6 +1748,20 @@ function today(){let t=new Date();return Math.max(0,Math.min(364,Math.round((Dat
 function dateOf(day,style='short'){return new Date(day.date+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',month:style,day:'numeric',year:'numeric'})}
 function colourSet(n){return library.palettes[n]||DAYS[n].p}
 const cache={}
+let mix=null, tiled=false, lastMix=null, pins={a:false,b:false,m:false,w:false}
+const slotNames={a:'background',b:'accent',m:'motif',w:'wild card'}
+const pickLists={a:STYLES.map(v=>v[0]),b:STYLES.map(v=>v[0]),m:MOTIFS.map(cap),w:WILD.map(v=>v[0])}
+library.mixes=Array.isArray(library.mixes)?library.mixes.filter(k=>typeof k==='string'&&parseKey(k)):[]
+function savedKey(){return mix?mixKey(mix):i}
+function vault(){return mix?library.mixes:library.hearts}
+function paintMix(canvas,m,p,repeat=false){
+ if(!repeat){mixedPrint(canvas,m,p,canvas.width>=500);return}
+ let tile=document.createElement('canvas');tile.width=tile.height=Math.ceil(canvas.width/2)
+ mixedPrint(tile,m,p,true)
+ const ctx=canvas.getContext('2d'),s=canvas.width/2
+ for(let x=0;x<2;x++)for(let y=0;y<2;y++)ctx.drawImage(tile,s*x,s*y,s,s)
+ tile.width=tile.height=1
+}
 function illustration(no){
  if(!cache[no])cache[no]=new Promise((res,rej)=>{let pic=new Image();pic.onload=()=>res(pic);pic.onerror=rej;pic.src=PRINTS[no]})
  return cache[no]
@@ -534,8 +1786,9 @@ function recolour(ctx,from,to){
  }
  ctx.putImageData(img,0,0)
 }
-async function draw(canvas,n,p=colourSet(n)){
+async function draw(canvas,n,p=colourSet(n),variant=null,repeat=false){
  const day=DAYS[n],key=String(++gen);canvas.dataset.job=key
+ if(variant){paintMix(canvas,variant,p,repeat);return}
  if(day.plate<0){textile(canvas,day.group,p,day.s,canvas.width>=500);return}
  const pic=await illustration(day.plate);if(canvas.dataset.job!==key)return
  const ctx=canvas.getContext('2d');ctx.drawImage(pic,0,0,canvas.width,canvas.height)
@@ -550,75 +1803,176 @@ function pinkEdges(){let pts=[];const w=$('swatch').clientWidth,n=Math.max(24,Ma
 }
 function fitTitle(){
  const t=$('title');t.style.fontSize=''
- if(window.innerWidth<=760)return
+ if(window.innerWidth<=760||mix)return
  let max=0;for(let el of t.children)max=Math.max(max,el.getBoundingClientRect().width)
  const a=document.createElement('canvas').getContext('2d'),size=parseFloat(getComputedStyle(t).fontSize)
  for(let el of t.children){let s=getComputedStyle(el);a.font=s.fontStyle+' '+s.fontWeight+' '+size+'px Fraunces';let str=el.textContent;let width=a.measureText(str).width+parseFloat(s.letterSpacing)*str.length;if(width>t.clientWidth-3)t.style.fontSize=Math.min(parseFloat(getComputedStyle(t).fontSize),size*(t.clientWidth-4)/width)+'px'}
 }
-function setHeart(){const b=$('love'),isFav=library.hearts.includes(i);b.setAttribute('aria-pressed',isFav);b.title=isFav?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label',b.title)}
+function setHeart(){const b=$('love'),isFav=vault().includes(savedKey());b.setAttribute('aria-pressed',isFav);b.title=isFav?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label',b.title)}
 function palette(){
- inks=colourSet(i)
+ inks=mix?current.p:colourSet(i)
  $('chips').replaceChildren()
  for(const c of inks){let btn=document.createElement('button');btn.innerHTML='<span class="chip" style="background:'+c+'"></span><span class="code">'+c+'</span>';btn.title='Copy '+c;btn.setAttribute('aria-label',btn.title);btn.onclick=()=>copyText(c,c+' copied');$('chips').append(btn)}
- $('reset').hidden=!library.palettes[i];draw($('swatch'),i,inks)
+ $('reset').hidden=mix?mix.pal===-1:!library.palettes[i];draw($('swatch'),i,inks,mix,tiled)
 }
-function go(n,follow=false){
- auto=follow;i=(n+365)%365;current=DAYS[i]
+function go(n,follow=false,chosen=undefined){
+ auto=follow;i=(n+365)%365
+ if(chosen===undefined)chosen=mix?dailyMix(i):null
+ if(!chosen||!mix||chosen.day!==mix.day)tiled=false
+ mix=chosen?{...chosen}:null
+ if(mix)lastMix={...mix}
+ current=mix?makeMix(mix):DAYS[i]
+ updateControls()
  const d=current
  $('counter').textContent='DAY '+pad(i+1)+' / 365'
  $('date').textContent=dateOf(d,innerWidth<1020?'short':'long')
  const title=d.title.split(' ');$('title').replaceChildren()
  let first=document.createElement('span'),last=document.createElement('i')
  first.textContent=title.shift();last.textContent=title.join(' ');$('title').append(first,' ',last)
- $('sources').replaceChildren();d.src.forEach((v,n)=>{if(n)$('sources').insertAdjacentHTML('beforeend',bloom);let s=document.createElement('span');s.textContent=v;$('sources').append(s)})
+ $('sources').hidden=!!mix;$('sources').replaceChildren();d.src.forEach((v,n)=>{if(n)$('sources').insertAdjacentHTML('beforeend',bloom);let s=document.createElement('span');s.textContent=v;$('sources').append(s)})
  $('swatch').setAttribute('aria-label',d.title+' — '+d.src.join(', '))
  $('prompt').textContent=d.text;$('minutes').textContent=d.ch[0]+' MIN';$('challenge').textContent=d.ch[1]
  $('quotation').textContent=d.q[0];$('artist').textContent=d.q[1];$('author').href=d.q[3];$('author').title='Quote source · '+d.q[2];$('author').setAttribute('aria-label',d.q[1]+', source at '+d.q[2])
  fitTitle();palette();setHeart()
 }
-function showToday(){go(today(),true);window.scrollTo(0,0)}
+function showToday(){go(today(),true,mix?dailyMix(today()):null);window.scrollTo(0,0)}
 $('today').onclick=$('home').onclick=showToday
 $('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1)
 function refresh(){if(auto&&today()!=i&&!document.querySelector('dialog[open]'))showToday()}
 document.addEventListener('visibilitychange',refresh);setInterval(refresh,60000)
 window.addEventListener('resize',()=>{fitTitle();pinkEdges();$('date').textContent=dateOf(current,innerWidth<1020?'short':'long')})
-document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')go(i+(e.key==='ArrowRight'?1:-1))})
-$('love').onclick=()=>{let f=library.hearts,w=f.indexOf(i);if(w<0)f.push(i);else f.splice(w,1);setHeart();persist();notice(w<0?(localOK?'Added to favourites':'Added for this session'):'Removed from favourites')}
-$('remix').onclick=()=>{let candidates=PAL.filter(p=>p.join()!=inks.join());library.palettes[i]=candidates[Math.floor(Math.random()*candidates.length)];palette();persist()}
-$('reset').onclick=()=>{delete library.palettes[i];palette();persist()}
+document.addEventListener('keydown',e=>{if(e.target.matches('select,input,textarea')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')go(i+(e.key==='ArrowRight'?1:-1))})
+$('love').onclick=()=>{let f=vault(),key=savedKey(),w=f.indexOf(key);if(w<0)f.push(key);else f.splice(w,1);setHeart();persist();notice(w<0?(localOK?'Added to favourites':'Added for this session'):'Removed from favourites')}
+$('remix').onclick=()=>{
+ if(mix){
+  const picks=MIXPAL.map((_,n)=>n).filter(n=>n!==mix.a&&n!==mix.pal)
+  go(i,false,{...mix,pal:randomChoice(picks)})
+ }else{
+  let candidates=PAL.filter(p=>p.join()!=inks.join());library.palettes[i]=randomChoice(candidates);palette();persist()
+ }
+}
+$('reset').onclick=()=>{if(mix){go(i,false,{...mix,pal:-1});return}delete library.palettes[i];palette();persist()}
 async function copyText(text,msg){try{await navigator.clipboard.writeText(text);notice(msg)}catch{$('pasteText').textContent=text;$('paste').showModal();const r=document.createRange();r.selectNodeContents($('pasteText'));getSelection().removeAllRanges();getSelection().addRange(r)}}
 $('copy').onclick=()=>copyText(current.title+'\n'+current.src.join(' × ')+'\n\n'+current.text+'\n\n'+inks.join('  '),'Prompt and palette copied')
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d){let b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}})
-$('zoom').onclick=$('swatch').onclick=()=>{draw($('large'),i);$('big').showModal()};$('large').onclick=()=>$('big').close()
+$('zoom').onclick=$('swatch').onclick=()=>{draw($('large'),i,inks,mix,tiled);$('big').showModal()};$('large').onclick=()=>$('big').close()
 const months=[...new Set(DAYS.map(d=>d.date.slice(0,7)))]
 for(const m of months)$('month').add(new Option(new Date(m+'-02T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',month:'long',year:'numeric'}),m))
 let stamp=0
 function tiles(){
  const mine=$('months').hidden,month=$('month').value,ticket=++stamp
- const indices=DAYS.map((d,n)=>n).filter(n=>mine?library.hearts.includes(n):DAYS[n].date.startsWith(month))
- $('tiles').replaceChildren();$('empty').hidden=indices.length>0
+ let items=[]
+ if(mine){
+   for(let key of library.mixes.slice().reverse()){let m=parseKey(key);if(m)items.push([m.day,m])}
+   for(let n of library.hearts)if(Number.isInteger(n)&&DAYS[n])items.push([n,null])
+ }else{
+  DAYS.forEach((d,n)=>{if(d.date.startsWith(month))items.push([n,mix?dailyMix(n):null])})
+ }
+ $('tiles').replaceChildren();$('empty').hidden=items.length>0
  $('gallery').scrollTop=0
  const queue=[]
- for(let n of indices){
-   const d=DAYS[n],o=document.createElement('button'),c=document.createElement('canvas'),caption=document.createElement('span')
-   c.width=c.height=280;caption.className='caption';caption.textContent=dateOf(d);o.append(c,caption,d.title)
-   if(library.hearts.includes(n))o.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#heart"></use></svg>')
-   o.onclick=()=>{$('gallery').close();go(n);window.scrollTo(0,0)}
-   $('tiles').append(o);queue.push([c,n])
+ for(let [n,variant] of items){
+   const d=variant?makeMix(variant):DAYS[n],o=document.createElement('button'),c=document.createElement('canvas'),caption=document.createElement('span')
+   c.width=c.height=280;caption.className='caption';caption.textContent=(variant?'Mix · ':'')+dateOf(d);o.append(c,caption,d.title)
+   if(variant?library.mixes.includes(mixKey(variant)):library.hearts.includes(n))o.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#heart"></use></svg>')
+   o.onclick=()=>{$('gallery').close();go(n,false,variant);window.scrollTo(0,0)}
+   $('tiles').append(o);queue.push([c,n,variant])
  }
  let count=0
  function batch(){if(ticket!==stamp||!$('gallery').open)return;let until=Math.min(count+3,queue.length)
-   while(count<until){let [c,n]=queue[count++];draw(c,n)}
+   while(count<until){let [c,n,v]=queue[count++];draw(c,n,v?makeMix(v).p:colourSet(n),v)}
    if(count<queue.length)requestAnimationFrame(batch)
  }
  requestAnimationFrame(batch)
 }
-function archive(fav){$('galleryTitle').textContent=fav?'Favourites':'Yearbook';$('month').value=current.date.slice(0,7);$('months').hidden=fav;$('gallery').showModal();$('local').textContent=fav?(localOK?'Favourites and colour changes stay in this browser.':'Changes last for this session. Save a PDF to keep your favourite prints.'):'25 December 2026 to 24 December 2027';tiles()}
+function archive(fav){$('galleryTitle').textContent=fav?'Favourites':mix?'Yearbook of mixes':'Yearbook';$('month').value=current.date.slice(0,7);$('months').hidden=fav;$('gallery').showModal();$('local').textContent=fav?(localOK?'Saved mixes and daily prints stay in this browser.':'Changes last for this session. Save a PDF to keep your favourite prints.'):'25 December 2026 to 24 December 2027';tiles()}
 $('gallery').onclose=()=>{stamp++;$('tiles').replaceChildren()}
 $('year').onclick=$('date').onclick=()=>archive(false);$('favs').onclick=()=>archive(true)
 $('month').onchange=tiles
 function changeMonth(f){$('month').selectedIndex=($('month').selectedIndex+f+13)%13;tiles()}
 $('lastMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1)
+
+function randomChoice(list){return list[Math.floor(Math.random()*list.length)]}
+function swap(m){return {...m,a:m.b,b:m.a}}
+function pinUI(){
+ for(let k of Object.keys(pins)){
+  const b=$('lock'+k);b.setAttribute('aria-pressed',pins[k])
+  b.title=(pins[k]?'Unlock ':'Lock ')+slotNames[k]
+  b.setAttribute('aria-label',b.title);b.querySelector('use').setAttribute('href',pins[k]?'#locked':'#unlocked')
+ }
+ const locked=Object.values(pins).every(Boolean)
+ $('surprise').disabled=!!mix&&locked
+ $('surprise').title=locked&&mix?'Unlock a choice first':'Shuffle the unlocked ingredients'
+}
+function updateControls(){
+ document.body.classList.toggle('mixing',!!mix)
+ $('original').setAttribute('aria-pressed',!mix)
+ $('mixMode').setAttribute('aria-pressed',!!mix)
+ $('mixPanel').hidden=$('mixTip').hidden=$('showTile').hidden=!mix
+ $('showTile').querySelector('span').textContent=tiled?'Single tile':'See repeat'
+ $('showTile').setAttribute('aria-pressed',tiled)
+ if(mix){
+  for(let k of Object.keys(pickLists)){
+   const sel=$('mix'+k);sel.value=mix[k];sel.title=pickLists[k][mix[k]];sel.previousElementSibling.textContent=sel.title
+   if(k==='a'||k==='b'){
+    const other=k==='a'?'b':'a'
+    for(const o of sel.options)o.disabled=Number(o.value)===mix[other]&&pins[other]
+   }
+  }
+  for(let [k,target] of [['a','fieldNote'],['b','accentNote']]){
+   const st=STYLES[mix[k]],el=$(target),title=document.createElement('strong')
+   title.textContent=st[0]+(mix[k]===5?' (Optical Art)':'')
+   el.replaceChildren(title,document.createElement('br'),INTRO[mix[k]]+' '+st[3])
+  }
+ }
+ pinUI()
+}
+for(let k of Object.keys(pickLists)){
+ const sel=$('mix'+k),shown=document.createElement('span')
+ shown.className='selectedName';shown.setAttribute('aria-hidden','true');sel.before(shown)
+ for(let [n,title] of pickLists[k].entries())sel.add(new Option(title,n))
+ sel.onchange=()=>{
+  const updated={...mix,[k]:Number(sel.value)}
+  if(updated.a===updated.b){
+   const other=k==='a'?'b':'a'
+   if(pins[other]){updateControls();return}
+   updated[other]=mix[k]
+  }
+  go(i,false,updated)
+ }
+ $('lock'+k).onclick=()=>{pins[k]=!pins[k];updateControls()}
+}
+$('original').onclick=()=>{if(!mix)return;go(i,auto,null)}
+$('mixMode').onclick=()=>{if(mix)return;go(i,auto,lastMix?.day===i?lastMix:dailyMix(i))}
+$('surprise').onclick=()=>{
+ const m={...(mix||dailyMix(i))}
+ for(let k of Object.keys(pickLists)){
+  if(mix&&pins[k])continue
+  const others=k==='a'?m.b:k==='b'?m.a:-1
+  m[k]=randomChoice(pickLists[k].map((v,n)=>n).filter(n=>n!==m[k]&&n!==others))
+ }
+ if(m.pal===m.a)m.pal=-1
+ go(i,false,m)
+}
+$('swap').onclick=()=>go(i,false,swap(mix))
+$('showTile').onclick=()=>{tiled=!tiled;updateControls();draw($('swatch'),i,inks,mix,tiled)}
+$('notes').onclick=()=>{
+ const box=$('notesBox');box.hidden=!box.hidden
+ $('notes').setAttribute('aria-expanded',!box.hidden)
+}
+function recipeLink(){
+ const url=location.protocol==='file:'?new URL('https://marccraigartist.github.io/billys-pattern-studio/'):new URL(location.origin+location.pathname)
+ url.hash='mix='+mixKey(mix);return url.href
+}
+$('shareMix').onclick=()=>copyText(recipeLink(),'Link to this mix copied')
+function start(){
+ const chosen=location.hash.startsWith('#mix=')?parseKey(location.hash.slice(5)):null
+ if(chosen){go(chosen.day,false,chosen);return}
+ if(location.hash==='#mix'){go(today(),true,dailyMix(today()));return}
+ showToday()
+}
+window.addEventListener('hashchange',start)
+
 const INK='#1c201f',RED='#cb3b24',PAPER='#fffdf8',MUTED='#5a5954'
 function paper(art,only){
  const canvas=document.createElement('canvas');canvas.width=2480;canvas.height=3508
@@ -638,7 +1992,7 @@ function paper(art,only){
  if(only){c.drawImage(art,19,143,558,558);return canvas}
  flower(48,39,11)
  text('Billy’s Pattern Studio',66,44,'bold 15px Fraunces')
- text('DAY '+pad(i+1)+' / 365',558,43,'11px "DM Mono"',RED,'right')
+ text((mix?'MIX   /   DAY ':'DAY ')+pad(i+1)+' / 365',558,43,'11px "DM Mono"',RED,'right')
  box(38,60,520,.65,'#c9c4ba')
  text(d.title,37,99,'bold 32px Fraunces',INK,'left',353)
  text(dateOf(d,'long'),558,98,'13px "DM Sans"',MUTED,'right',154)
@@ -649,10 +2003,10 @@ function paper(art,only){
  }
  box(38,555,520,.75,'#cac6bb')
  text('PATTERN PROMPT',38,581,'bold 11px "DM Sans"',RED)
- text('CREATIVE CHALLENGE',349,581,'bold 11px "DM Sans"',RED)
+ text('CREATIVE CHALLENGE',mix?359:349,581,'bold 11px "DM Sans"',RED)
  text(d.ch[0]+' MIN',558,581,'10px "DM Mono"',MUTED,'right')
- block(d.text,38,605,'13.5px "DM Sans"',286,18.2,6)
- block(d.ch[1],349,605,'13.5px "DM Sans"',207,18.2,6)
+ block(d.text,38,603,'13.5px "DM Sans"',mix?300:286,mix?15.7:18.2,mix?7:6)
+ block(d.ch[1],mix?359:349,603,'13.5px "DM Sans"',mix?199:207,18.2,6)
  box(38,718,520,.7,'#cac6bb')
  text('“',37,769,'bold 48px Fraunces',RED)
  const bottom=block(d.q[0],72,752,'italic 17.5px Fraunces',485,22,2)
@@ -684,21 +2038,33 @@ async function prepare(only){
  dispose();let stamp=exportJob
  $('sheet').setAttribute('aria-pressed',!only);$('only').setAttribute('aria-pressed',only)
  $('saveNote').textContent='Preparing your A4 page…';$('share').hidden=true
- for(let id of ['pdfLink','imageLink','openPDF'])$(id).removeAttribute('href')
+ $('tileLink').hidden=!mix
+ $('sheet').textContent=mix?'Mix sheet':'Daily sheet'
+ for(let id of ['pdfLink','imageLink','openPDF','tileLink'])$(id).removeAttribute('href')
  try{
   await Promise.all([document.fonts.ready,document.fonts.load('italic 17px Fraunces'),document.fonts.load('bold 25px Fraunces')])
   if(stamp!==exportJob)return
-  const art=document.createElement('canvas');art.width=art.height=only?2324:1650
-  await draw(art,i,inks);if(stamp!==exportJob)return
-  let out=paper(art,only);art.width=art.height=1
+  const art=document.createElement('canvas');art.width=art.height=mix?2400:only?2324:1650
+  await draw(art,i,inks,mix,false);if(stamp!==exportJob)return
+  const png=mix?new Promise(res=>art.toBlob(res,'image/png')):null
+  let out=paper(art,only);if(!mix)art.width=art.height=1
   $('preview').getContext('2d').drawImage(out,0,0,420,594)
   const jpg=await new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(),'image/jpeg',.955))
   out.width=out.height=1
   if(stamp!==exportJob)return
-  const pdf=makePDF(jpg),file='Billy_'+pad(i+1)+'_'+current.title.replaceAll(' ','_')+(only?'_Art':'_Sheet')+'_A4'
+  const pdf=makePDF(jpg),file='Billy_'+(mix?'Mix_'+mixKey(mix).replaceAll('.','-'):pad(i+1))+'_'+current.title.replaceAll(' ','_')+(only?'_Art':'_Sheet')+'_A4'
   files=[URL.createObjectURL(pdf),URL.createObjectURL(jpg)]
   $('pdfLink').href=$('openPDF').href=files[0];$('imageLink').href=files[1];$('pdfLink').download=file+'.pdf';$('imageLink').download=file+'.jpg'
   $('saveNote').textContent='A4 portrait · 210 × 297 mm. On iPad, open the PDF and choose Share, then Save to Files.'
+  if(png){
+   png.then(blob=>{
+    art.width=art.height=1
+    if(stamp!==exportJob)return
+    if(!blob){$('tileLink').hidden=true;return}
+    const url=URL.createObjectURL(blob);files.push(url)
+    $('tileLink').download='Billy_'+current.title.replaceAll(' ','_')+'_Tile.png';$('tileLink').href=url
+   })
+  }
   if(navigator.canShare&&window.File){toShare={files:[new File([pdf],file+'.pdf',{type:'application/pdf'})]};try{$('share').hidden=!navigator.canShare(toShare)}catch{}}
  }catch(e){$('saveNote').textContent='Couldn’t prepare this page. Close the window and try again in your browser.'}
 }
@@ -706,7 +2072,7 @@ $('share').onclick=async()=>{if(toShare)try{await navigator.share(toShare)}catch
 $('saveDialog').onclose=dispose
 $('save').onclick=()=>{$('saveDialog').showModal();prepare(false)}
 $('sheet').onclick=()=>prepare(false);$('only').onclick=()=>prepare(true)
-showToday();pinkEdges();document.fonts.ready.then(fitTitle)
+start();pinkEdges();document.fonts.ready.then(fitTitle)
 
 </script>
 <!-- Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
