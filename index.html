@@ -316,9 +316,9 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 </div>
 <h1 id="title"></h1>
 <div class="ingredients" id="sources"></div>
-<div id="mixPanel" hidden><div id="mixFields"><div class="slot"><label for="mixa">Background</label><div class="control"><div class="select"><select id="mixa"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="locka" title="Lock background"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixb">Accent</label><div class="control"><div class="select"><select id="mixb"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockb" title="Lock accent"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixm">Motif</label><div class="control"><div class="select"><select id="mixm"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockm" title="Lock motif"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixw">Wild card</label><div class="control"><div class="select"><select id="mixw"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockw" title="Lock wild card"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div></div>
-<div class="mix-actions"><button id="swap"><svg aria-hidden="true"><use href="#switch"></use></svg>Swap styles</button><button id="notes" aria-expanded="false" aria-controls="notesBox"><svg aria-hidden="true"><use href="#info"></use></svg>Style notes</button><button id="shareMix"><svg aria-hidden="true"><use href="#chain"></use></svg>Copy link</button></div>
-<div id="notesBox" hidden><p id="fieldNote"></p><p id="accentNote"></p></div>
+<div id="mixPanel" hidden><div id="mixFields"><div class="slot"><label for="mixa">Rhythm</label><div class="control"><div class="select"><select id="mixa"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="locka" title="Lock rhythm"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixb">Tension</label><div class="control"><div class="select"><select id="mixb"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockb" title="Lock tension"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixm">Form source</label><div class="control"><div class="select"><select id="mixm"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockm" title="Lock form source"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixw">Wild card</label><div class="control"><div class="select"><select id="mixw"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockw" title="Lock wild card"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div></div>
+<div class="mix-actions"><button id="swap"><svg aria-hidden="true"><use href="#switch"></use></svg>Swap styles</button><button id="notes" aria-expanded="false" aria-controls="notesBox"><svg aria-hidden="true"><use href="#info"></use></svg>Source notes</button><button id="shareMix"><svg aria-hidden="true"><use href="#chain"></use></svg>Copy link</button></div>
+<div id="notesBox" hidden><p id="fieldNote"></p><p id="accentNote"></p><p id="formNote"></p><p id="markNote"></p></div>
 </div>
 <div class="brief"><div class="row"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#pencil"></use></svg>Pattern prompt</h3><button class="iconbutton" id="copy" title="Copy prompt and colours" aria-label="Copy prompt and colours"><svg aria-hidden="true"><use href="#copyicon"></use></svg></button></div><p id="prompt"></p></div>
 <div class="task"><div class="row"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#scissors"></use></svg>Creative challenge</h3><span class="timing" id="minutes"></span></div><p id="challenge"></p></div>
@@ -702,13 +702,15 @@ function dailyMix(n){
  const m=([0,6,4,7,10,2,11,3,5,1,8,9][n%12]+Math.floor(n/60)*5)%12
  return {day:n,a,b,m,w,pal:-1}
 }
-function mixKey(m){return [m.day,m.a,m.b,m.m,m.w,m.pal].join('.')}
+function mixKey(m){return (m.old?"v1.":"")+[m.day,m.a,m.b,m.m,m.w,m.pal].join('.')}
 function parseKey(key){
+ const old=key.startsWith("v1.")
+ if(old)key=key.slice(3)
  if(!/^\d{1,3}(\.\d{1,2}){4}\.(-1|\d{1,2})$/.test(key))return null
  const [day,a,b,m,w,pal]=key.split('.').map(Number)
- return day<365&&a<STYLES.length&&b<STYLES.length&&a!==b&&m<MOTIFS.length&&w<WILD.length&&pal<MIXPAL.length?{day,a,b,m,w,pal}:null
+ return day<365&&a<STYLES.length&&b<STYLES.length&&a!==b&&m<MOTIFS.length&&w<WILD.length&&pal<MIXPAL.length?{day,a,b,m,w,pal,...(old?{old:true}:{})}:null
 }
-function makeMix(m){
+function figurativeText(m){
  const day=DAYS[m.day],wild=WILD[m.w],seed=mixSeed(m)
  const src=[STYLES[m.a][0],STYLES[m.b][0],cap(MOTIFS[m.m]),wild[0]]
  const first=TITLEWORDS[m.w]
@@ -718,8 +720,9 @@ function makeMix(m){
  const prompt='On '+format+', '+line[0].toLowerCase()+line.slice(1)+' '+focus+' '+STYLES[m.b][2]
  return {...day,mix:{...m},p,src,title,text:prompt,ch:[10,wild[2]],format:FORMATS[seed%FORMATS.length],s:seed}
 }
+const MEDIA=[["Disco balls","Scatter broken squares of mirror light over the curves, brightest at the turn.","Cut twelve flecks of silver wrapping. Place them where one moving beam would catch the folds.","glint"],["Ghost trains","Let each line vanish into darkness and return a shade fainter, one beat late.","Draw one sweep in soft pencil. Fold the page, rub once and follow only the palest parts of the transfer.","echo"],["Jelly moulds","Press translucent flutes into the edges and let them wobble out of time.","Paint six wet stripes. Tilt the paper left, then right. Trace the furthest reach of each wobble.","ribs"],["Lost luggage","Unpick a section of the seam and let its stitches turn up three rows away.","Draw a running stitch across five strips of paper. Swap two strips and rescue the loose ends in red.","seam"],["Spaghetti","Feed long, slippery threads into one tight knot, then tease them apart.","Drop a loop of thread onto paper. Trace the gaps inside it, then pull one end and trace them again.","tangle"],["Mirror maze","Reflect one half into the other, slipping the joins at every turn.","Fold a drawing down the middle. Copy just three curves across the fold, each a finger’s width too high.","slip"],["Rocket boots","Send twin jets of fine strokes backwards from the fastest curve.","Press two pencils together. Flick them outwards in short bursts until the page seems to lift.","flare"],["Fried eggs","Float a dense yolk of colour off centre in each loose, spreading stain.","Wet three uneven patches with a brush. Touch one side of each with yellow and let it travel.","pool"],["Cinema tickets","Perforate a soft edge with tiny holes and tear the rhythm in half.","Fold a strip twice. Tear small bites along the crease. Open it and draw through the gaps.","pores"],["Weather maps","Crowd contour lines together where the pressure rises, then let them drift.","Draw around a damp patch as it dries. Mark the shrinking coast every minute in a different colour.","echo"],["False teeth","Fit blunt enamel curves together in two rows that almost bite.","Cut two scalloped edges freehand. Slide them past each other until the gap begins to chatter.","scale"],["Tea leaves","Gather fine dark flecks into a tide mark at the bottom of each swell.","Scatter a pinch of dry tea on paper. Tip the page and record the clusters that stay put.","spray"],["Haunted socks","Wear holes into a knitted rhythm and let the ground show through.","Fill a scrap with soft pencil loops. Rub out three thin patches. Redraw only their fraying edges.","pores"],["Submarine windows","Trap a sliver of reflected light inside each thick rim of deep colour.","Look through the base of a glass. Draw only the broken reflections, turning the glass between drawings.","glint"],["Umbrella ribs","Stretch the outer skin taut between thin spokes opening from one joint.","Fan five strips out from one point. Pull a line between their tips, varying the tension each time.","flare"],["Banquet","Let rich stains spread until they touch, leaving one place empty.","Print overlapping rings with a damp cup rim. Flood the spaces between them, keeping one patch dry.","pool"],["Bingo night","Call out bright spots in an uneven rhythm until one row fills up.","Number a scrap grid. Pick digits from a receipt and build a trail of colour with every number you find.","beads"],["Magician’s hat","Open a velvet-dark hollow where the densest marks suddenly disappear.","Cut one small slit in black paper. Bow the sheet until the slit opens. Draw the changing gap six times.","pores"],["Wind-up keys","Wind a fine line tighter with each turn and release it in a single kink.","Draw a spiral while slowly clenching your free hand. At the tightest point, let both hands fly open.","tangle"],["Hot air balloons","Inflate slender vertical panels until the seams bow under the pressure.","Draw six parallel lines on a scrap. Pleat it, ease it open and copy the curves seen from one side.","ribs"],["Washing lines","Hang short paired marks along a thread that sags under their weight.","Suspend a loose thread between two fingers. Draw its curve five times, moving your fingers closer.","seam"],["Candy floss","Spin fine filaments into a sugary haze with a nearly weightless edge.","Unwind a short length of yarn. Draw its finest fibres in two bright colours, leaving air between them.","tangle"],["Moon boots","Sink broad tread marks into the surface at long, floating intervals.","Print the ridged edge of corrugated card. Double the distance between impressions with each step.","bars"],["Tattoo parlour","Work dense pinpricks of ink into the shadow beneath each bend.","Shade a fold in cloth using dots alone. Make the deepest crease by crowding two colours together.","spray"],["Elastic bands","Stretch bands thin at the middle and let the ends snap back into thick bars.","Stretch a ribbed sock between your fingers. Copy the pull and recoil in broad strokes.","bars"],["Dog show","Space glossy beads along a taut arc, then break into a quick double step.","Tap out a slow walk, then a trot. Make one dot per footfall, changing colour whenever the pace turns.","beads"],["Street lamps","Let pools of amber bleed into the dark, their edges barely touching.","Paint two circles of water close together. Add warm colour and join the pools with one brush hair.","pool"],["Snail mail","Pass a travelling seam through overlapping layers, leaving a trail of dashes.","Fold a page into thirds. Draw a dashed line over each fold, then open it and link the interrupted paths.","seam"],["Rubber gloves","Press close ridges into a soft skin and pull them thin at the creases.","Wrap a scrap of paper loosely round your thumb. Draw the tiny ridges that gather where it bends.","ribs"],["Tinned laughter","Repeat a sudden swell in softer and softer bursts, then cut it dead.","Say a short laugh aloud. Draw its rise and fall four times, shortening the silence between bursts.","echo"],["Fishnet tights","Pull a diamond mesh over the bulges until its openings change shape.","Draw a loose pencil grid over a crease in paper. Flatten it and colour the most distorted spaces.","net"],["Sandwiches","Compress a bright, unruly layer between two thick bands of quiet colour.","Stack five strips of fabric. Squeeze one end and draw the narrow slivers that escape at the other.","bars"],["Phone boxes","Bend a lattice of red lines around pockets of trapped light.","Look through a window. Draw its divisions twice from different angles. Colour the places they cross.","net"],["Broken biscuits","Break a crisp edge into crumbs, leaving a dusting beyond the fracture.","Tear a strip of stiff paper. Enlarge one ragged inch until its fibres fill a whole page.","spray"],["Fireworks","Burst out from a single hot point and let the longest sparks fall away.","Start with a wet spot of ink. Pull it outwards with a scrap of card, turning the page after each pull.","flare"],["Circus stilts","Balance long, narrow bars on tiny points, tipping each a little further.","Stand a strip of card on its edge. Draw its lean just before it falls. Repeat until the marks dance.","bars"],["Claw machine","Pinch three deep notches into a soft edge and leave a hollow at the centre.","Pinch a fold in a piece of cloth with three fingers. Map the dark spaces under the folds in one colour.","pores"],["Confetti cannon","Blast a dense shower of colour into the gaps and let it thin as it falls.","Tear scraps from two coloured papers. Drop them from shoulder height and trace a path through the gaps.","spray"],["Museum heist","Lift out a fragment and leave a pale trace where it used to sit.","Trace a patch of pattern on thin paper. Slide the tracing sideways and darken the displaced edges.","slip"],["Human cannonball","Force a tight burst of marks through a narrow neck and let it fan out.","Draw twenty lines through one tiny gap. Start each with a hard push and finish with a feather touch.","flare"],["Fried onions","Overlap thin crescents, letting the edges darken where they curl.","Draw loose rings in warm washes. Cut through the middle and slide one half across the other.","scale"],["Lava lamps","Let a heavy drop stretch upwards, narrow at the waist and split in two.","Draw a rising blob in six stages. Decide exactly when the neck breaks and the two halves drift apart.","pool"],["Roller coasters","Lift a hairline slowly into a loop and plunge it through its own coils.","Move a pencil uphill for a slow count of eight. Dive back down in one beat. Repeat without lifting.","tangle"],["Fortune cookies","Crack the folded surface and slide a thin, pale strip through the break.","Fold a paper circle twice. Tear one edge and tuck a contrasting sliver into the fold. Trace the split.","slip"],["Safety pins","Catch two drifting edges with a bright, slanting stitch under tension.","Lay two torn edges slightly apart. Bridge the gap with five sharp pencil strokes, each at a new angle.","seam"],["Paper crowns","Fold a row of sharp peaks around a soft centre, leaving one point bent.","Fold a strip into a concertina. Clip one corner. Open it and trace the serrations over a loose wash.","flare"],["Snow globes","Stir pale specks into a slow whirl and let them settle along one edge.","Dot white paint across dark paper. Turn it a quarter turn and crowd a second snowfall along the base.","spray"],["Peacock fans","Spread a fan of fine shafts, widening the spaces towards the tips.","Draw from the wrist alone for a minute. Then pivot from the elbow. Weave the two fans together.","flare"],["Jellyfish","Trail filaments from a pulsing rim, tangling only their furthest ends.","Draw a soft arc. Hang ten long lines from it with a loose wrist, letting their tips drift together.","tangle"],["Ball gowns","Gather deep folds at one point and sweep them wide across the ground.","Twist a corner of a scarf. Sketch the shadows that spill out from your hand, each in a single stroke.","ribs"],["Traffic cones","Wrap a tapering sweep in bands of warning colour that flash as it turns.","Cut a bright strip into five unequal lengths. Arrange them so the spaces make your eye slow down.","bars"],["Skeleton keys","Cut a different sequence of teeth into the edge of each narrow opening.","Cut three tiny slots in paper. Slide them over a drawing until one hidden rhythm comes into view.","pores"],["Ice lollies","Melt hard stripes into rounded drips, keeping a thin core of solid colour.","Wet one end of a watercolour stripe. Tilt the page and follow the first run with a contrasting line.","pool"],["Space helmets","Bend a cold glint round a dark curve and fracture it at the rim.","Find a curved spoon. Draw the brightest patch on it from five angles, fitting the glints together.","glint"],["Birdcages","Bow a fine lattice outwards until a gap opens wide enough for escape.","Cross two sets of curved lines. Choose one cell and enlarge it three times, bending its neighbours.","net"],["Playing cards","Turn a fragment upside down and offset its twin across a narrow divide.","Cut a scrap of drawing in two. Rotate one piece half a turn. Let the cut edges touch at just one point.","slip"],["Stained glass","Split a luminous patch into uneven shards held by fine dark seams.","Overlap coloured scraps against a window. Trace the brightest fragments with a thick dark line.","glint"],["Marbles","Roll glassy beads of colour along a groove, bunching them at the turn.","Draw a curved track. Pack it with circles of three sizes until one spills over the side.","beads"],["Suit of armour","Overlap hard, curved plates and leave a supple gap at each joint.","Cut six curved scales from scrap card. Fan them round a bend. Draw only the shadows between them.","scale"],["Monster slippers","Comb a shaggy fringe against the grain, flattening it in uneven patches.","Brush a towel first one way, then the other. Sketch the shift in its pile with short, blunt strokes.","ribs"]]
 
-function mixedPrint(canvas,m,p,fine=true){
+function figurative(canvas,m,p,fine=true){
  const c=canvas.getContext('2d'),seed=mixSeed(m),rng=randomiser(seed)
  const [K,W,A,B,C,D]=p,swatches=p.slice(2),tau=Math.PI*2,pi=Math.PI
  const mod=(n,v)=>(n%v+v)%v,ink=n=>p[2+mod(n,4)]
@@ -969,6 +972,399 @@ function mixedPrint(canvas,m,p,fine=true){
  c.restore()
  if(fine)texture(canvas,seed)
 }
+
+// A repeat is a set of curved spines with two independently changing edges.
+// Every mark is placed in the local coordinates of its host curve.
+function mixedPrint(canvas,m,p,fine=true){
+ if(m.old)return figurative(canvas,m,p,fine)
+ const ctx=canvas.getContext('2d'), {sin,cos,PI,abs,min,max,sqrt,pow,floor}=Math,T=2*PI,U=1000
+ const [K,W,A,B,C,D]=p,{a,b,m:f,w}=m
+ const style=MEDIA[w][3],seed=mixSeed(m),wave=2.39996*w
+ const r=randomiser((m.day+19)*15581+3511*a+84*f),R=(l,h)=>l+r()*(h-l)
+ const ink=(i)=>p[2+((i%4+4)%4)]
+ const sparse=a===6,rich=a===0||a===1||a===12
+ const ground=[K,A,W,K,W,W,W,W,K,B,K,W,C,W,W,D,W,K,K,W][a]
+ const light=ground===W,edge=light?K:W
+ const palette=[A,C,B,D]
+ const rot=[.145,.55,-.55,-.74,.9,.48,-.52,-.61,-1.3,.1,-1,.92,.85,-1.22,-.65,1.18,-.79,.7,-1.55,-.88][a]
+ const swing=[1,.78,.66,1.19,.94,1.22,.77,.55,1.35,.52,.72,.92,1.44,.9,.56,.97,.35,.81,.93,1.07][a]
+ const tremor=[.016,.037,.07,.03,.114,.03,.004,.015,.02,.004,.014,.061,.064,.028,.021,.019,.006,.032,.018,.044][a]
+ const density=[1.12,1.16,1.07,1.20,1.04,1.03,.79,1.05,1.15,.93,1.05,1,1.18,.95,1.04,1,1.01,1.13,1,.98][a]
+ const rough=(a===4||b===4||a===2||b===2||a===19||b===19)
+ ctx.save();ctx.scale(canvas.width/U,canvas.height/U);ctx.lineJoin='round';ctx.lineCap='round'
+ ctx.fillStyle=ground;ctx.fillRect(0,0,U,U)
+ function dot(x,y,r,col,h=r,angle=0){
+  if(!(r>.01&&h>.01))return
+  ctx.beginPath();ctx.ellipse(x,y,r,h,angle,0,T);ctx.fillStyle=col;ctx.fill()
+ }
+ function mark(points,col,width=0){
+  ctx.beginPath()
+  for(const xy of points)ctx.lineTo(xy[0],xy[1])
+  if(width){ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke()}
+  else{ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+ }
+ function repeat(x0,x1,y0,y1,fn){
+  for(let ix=Math.ceil(-x1/U);ix<=floor((U-x0)/U);ix++)
+   for(let iy=Math.ceil(-y1/U);iy<=floor((U-y0)/U);iy++){
+    ctx.save();ctx.translate(ix*U,iy*U);fn();ctx.restore()
+   }
+ }
+ // Separate streams keep the scaffold steady when only the surface source changes.
+ const curves=[],add=(x,y,t,L,h,bend,curl,k,kind='limb',layer=1)=>curves.push({x,y,t,L,h,bend,curl,k,kind,layer,idx:curves.length})
+ const rel=(x,y,t,d,across=0)=>[x+d*cos(t)-across*sin(t),y+d*sin(t)+across*cos(t)]
+ function grow(x,y,s,dir,who,flip){
+  const k=who*3+f, tr=(v,z)=>rel(x,y,dir,v*s,z*s*flip)
+  function arm(v,z,d,l,h,bend,curl,j,kind='limb',layer=1){
+   const [u,t]=tr(v,z)
+   add(u,t,dir+flip*d,s*l,s*h,flip*bend*swing,flip*curl*(.6+.4*swing),k+j,kind,layer)
+  }
+  if(f===0){
+   // Extension, grip, recoil.
+   const n=sparse?4:6
+   for(let j=0;j<n;j++)arm(0,0,T*j/n+R(-.16,.16),R(300,495),R(39,78),R(.36,1.4),R(2.1,5.45)*(j%3===1?-1:1),j,'coil',1+(j%2))
+   arm(-80,-30,-.55,237,76,1.63,1.1,1,'plump',3)
+  }else if(f===1){
+   // A gill opens under tension then folds back.
+   for(let j=0;j<6;j++)arm(-111,18,-1.35+j*.47,315+55*sin(j*.75),44+12*cos(j*1.3),.24*(j-3),-.6,j,'gill',1+(j%2))
+   arm(-153,48,-2.6,363,69,2.36,-.5,4,'plump',3)
+  }else if(f===2){
+   for(let j=-3;j<=3;j++)arm(R(-385,-162),j*85,.25*sin(.5+j),R(305,612),R(24,55),R(-.72,.24),R(-.65,.7),j+5,'dart',j%2?1:2)
+  }else if(f===3){
+   for(let j=0;j<4;j++){
+    const t=j*1.58;arm(106*cos(t),106*sin(t),t+1.07,445-j*12,R(67,92),2.8,.63,j,'rim',1+(j%2))
+   }
+   arm(-52,-28,-1,230,54,3.45,1.01,2,'rim',3)
+  }else if(f===4){
+   for(let j=-2;j<=2;j++){
+    const t=.69*j
+    arm(310*sin(t),310*(1-cos(t))-162,t+1.41,316-35*abs(j),112-20*abs(j),.7*j,1.15,j+3,'plate',j+3)
+   }
+   arm(308,104,-.7,307,49,2.84,1.96,3,'clasp',1)
+  }else if(f===5){
+   for(let j=0;j<7;j++){
+    let v=R(-295,-200)
+    arm(v,(j-3)*85+.12*v,R(-.44,.21),R(371,665),R(38,71),.46+.65*sin(j*.7),R(-2,.9),j,'stripe',2)
+    if(j%2)arm(v+127,(j-3)*85-34,-.36,298,24,.12,.61,j+2,'dart',3)
+   }
+  }else if(f===6){
+   arm(-172,70,-1.6,789,121,4.13,1.1,0,'pour',1)
+   arm(-87,108,.6,607,88,-2.4,-2.67,1,'pour',2)
+   arm(-199,104,1.78,442,45,-3.5,.85,3,'coil',1)
+   arm(78,61,-1.39,570,37,-3.96,-2,5,'dart',3)
+  }else if(f===7){
+   for(let j=0;j<5;j++)arm(-315+32*j,40*j+68,-1.33+.28*j,774-j*66,75-j*7,2.2-.13*j,.26-j*.32,j,'crescent',j+1)
+  }else if(f===8){
+   for(let j=0;j<8;j++)arm(-122+18*j,134-19*j,j*.37-2.17,R(290,465),R(45,79),.68,1.12,j,'quill',1+(7-j)*.15)
+  }else if(f===9){
+   for(let j=-2;j<=2;j++){
+    arm(-311,76*j,.18*j-.45,735,28+j*4,1.38,1.85,j+4,'skid',1)
+    arm(-310,76*j+37,.18*j-.45,760,7,1.38,1.85,j+1,'skid',2)
+   }
+   arm(55,-42,1,382,79,2.65,2.4,0,'rim',3)
+  }else if(f===10){
+   for(let sign of [-1,1])for(let j=-1;j<=1;j++){
+    arm(-64,-16,sign*(1.18+.86*j)+R(-.12,.12),R(248,449),R(64,97),sign*R(.15,.94),-sign*R(.1,1.7),j+2,'wing',2-j*.3)
+   }
+  }else{
+   for(let j=0;j<3;j++){
+    let d=j*2.09+.31
+    arm(0,0,d,257,88,.4,.24,j,'bud',1)
+    arm(176*cos(d),176*sin(d),d-.34,220,70,-.47,.2,j+1,'bud',2)
+    arm(192*cos(d),192*sin(d),d+1.08,165,44,.52,.21,j+3,'bud',3)
+   }
+  }
+ }
+ const spin=rot+R(-.5,.5),lift=R(-51,51)
+ const layouts=[
+ [[189,178,1.02,.04],[726,675,1.1,2.97],[778,109,.61,.95],[257,740,.57,-1.1]],
+ [[144,349,1.15,-.2],[683,743,1.17,2.8],[709,159,.75,-.9]],
+ [[293,314,1.32,0],[784,854,1.1,2.54],[828,363,.65,.67],[222,840,.53,-1.2]],
+ [[206,226,.94,.09],[769,170,.84,2.7],[357,758,1.08,.7],[861,674,.77,-2.3]],
+ [[292,478,1.25,.25],[760,57,1.13,-2.97],[875,656,.81,-.21],[305,980,.46,2.4]]
+ ]
+ let plan=layouts[(a*3+f+floor(r()*5))%5]
+ if(sparse)plan=[[220,329,1.29,.02],[788,807,.94,2.87],[742,268,.38,.5]]
+ for(let [i,[x,y,s,d]] of plan.entries())grow(x+lift,y+R(-32,32),s*density,spin+d+R(-.2,.2),i,i%3===1?-1:1)
+ // Broad, quieter underprinting and stray filaments cross the principal forms.
+ let families=curves.slice()
+ for(let j=0;j<(sparse?2:9);j++){
+  let g=families[floor(j*families.length/9)]
+  const [x,y]=rel(g.x,g.y,g.t,75,R(-215,215))
+  add(x,y,g.t-.45,R(302,707),R(37,96),g.bend*.65,1.45,j,'drift',-1)
+ }
+ curves.sort((u,v)=>u.layer-v.layer)
+ function draw(g){
+  const {x,y,t,L,h,bend,curl,k,kind,idx}=g
+  const base=kind==='drift', tiny=h<24
+  const pr=randomiser(3131*idx+987*f+777*a+m.day*5009), ph=pr()*T
+  const N=64,root=[], n1=pr()*T, n2=pr()*T
+  let x0=x,x1=x,y0=y,y1=y,q=x,z=y
+  let bias=['coil','stripe','dart','pour'].includes(kind)?.59:['quill','gill','bud','wing'].includes(kind)?-.43:.03
+  let power=['plate','plump','rim','bud'].includes(kind)?.47:kind==='dart'?1.18:.77
+  // Pressure changes the width and its ripples, even between two similar gestures.
+  for(let i=0;i<=N;i++){
+   let v=i/N,u=(i-.5)/N
+   const angle=t+bend*u+curl*u*u*u+.18*sin(u*T+ph)+.08*sin(4*PI*u+wave)+tremor*.5*sin(u*12*PI+n1)
+   if(i){q+=cos(angle)*L/N;z+=sin(angle)*L/N}
+   x0=min(x0,q);y0=min(y0,z);x1=max(x1,q);y1=max(y1,z)
+   let bulge=1+bias*(1-2*v)+.13*sin(v*T*2+n1)+.075*cos(v*T*3+n2)
+   if(kind==='pour')bulge+=.26*sin(v*T)
+   if(kind==='bud')bulge+=.23*sin(v*PI)
+   const rr=h*pow(max(0,sin(PI*v)),power)*max(.08,bulge)
+   const sub=style==='ribs'?.11:style==='scale'?.14:.04
+   const bump=sub*sin((5+w%6)*T*v+wave)
+   const rx=rr*(1+tremor*(pr()-.5)*2.5+bump),ry=rr*(1+tremor*(pr()-.5)*2.5+.1*cos(T*2*v+ph)-bump*.7)
+   root.push([q,z,-sin(angle),cos(angle),rx,ry])
+  }
+  const margin=3.4*h+32
+  let main=palette[(k+Math.floor(idx/6))%4]
+  if(main===ground)main=ink(k+1)===ground?edge:ink(k+1)
+  if(a===7||a===19||a===5)main=idx%3!==2?K:main
+  if(sparse)main=[K,A,K,C,D][idx%5]
+  if(idx%8===6&&!sparse)main=edge
+  const paper=main===K?W:main===W?K:(k%3===1?K:W)
+  const opposite=main===K?A:main===W?A:paper===K?W:K
+  const flash=ink(k+2)===main?ink(k+3):ink(k+2)
+  function loc(u,v=0){
+   u=max(0,min(1,u));let l=u*N,j=min(floor(l),N-1),q=l-j,e=root[j],o=root[j+1],r=v<0?5:4
+   return [e[0]+e[2]*e[r]*v+q*(o[0]-e[0]+v*(o[2]*o[r]-e[2]*e[r])),e[1]+e[3]*e[r]*v+q*(o[1]-e[1]+v*(o[3]*o[r]-e[3]*e[r]))]
+  }
+  function band(v,l,h){const ar=[],M=max(3,Math.ceil((h-l)*N));for(let i=0;i<=M;i++){const u=l+(h-l)*i/M;ar.push(loc(u,typeof v==='function'?v(u):v))}return ar}
+  function stroke(col,v,width=2,l=.01,h=.99){mark(band(v,l,h),col,width)}
+  function inked(col,v,r,l=0,h=1){mark(band(v,l,h).concat(band(r,l,h).reverse()),col)}
+  function oval(u,v,size,col,ratio=1,twist=0){
+   const xy=loc(u,v),d=root[Math.round(max(0,min(1,u))*N)]
+   dot(...xy,size,col,size*ratio,Math.atan2(-d[2],d[3])+twist)
+  }
+  function fleck(col,u,v,du,dv,lean=0){mark([loc(u-du,v-dv),loc(u+du,v-dv+lean),loc(u+du*.55,v+dv),loc(u-du*1.1,v+dv-lean)],col)}
+  function hatch(col,n,l0,l1,wd,step=.08,shift=0){
+    for(let i=0;i<n;i++){const u=.09+.82*(i+.5)/n;mark([loc(u,l0),loc(u+step*.66,(l0+l1)/2+shift),loc(u+step,l1)],col,wd)}
+  }
+  function language(id,first,dice){
+   const l=first?-1:-.12,h=first?.2:1,cen=(l+h)/2
+   const col=first?paper:opposite===main?paper:opposite,pep=flash===col?paper:flash
+   const sw=Math.max(1,g.h*.04)
+   switch(id){
+    case 0:
+     if(first)inked(flash,-.95,-.58,.08,.84)
+     for(let i=0;i<25;i++)for(let j=0;j<=5;j++){
+      const u=(i+.5)/27+.04,v=l+.09+.16*j
+      let size=.055*g.h*(.46+.6*sin(PI*u))*(1.23-.16*j)
+      oval(u,v,size,j<2?opposite:col)
+     }break
+    case 1:
+     for(let j=0;j<6;j+=2)inked((j===2?pep:col),u=>l+j*.19+.16*sin(8*u),u=>l+.07+j*.19+.31*sin(PI*u)*.6+.16*sin(8*u))
+     for(let j=0;j<17;j++)oval(.08+.05*j,h-.03,2.7,first?opposite:paper)
+     break
+    case 2:{
+     let arr=[]
+     for(let j=0;j<=49;j++)arr.push(loc(.09+.017*j,cen+.21*sin(j*.29)+.44*(dice()-.5)))
+     mark(arr.concat(band(l,.09,.923).reverse()),col)
+     for(let i=0;i<32;i++)fleck(i%4?main:pep,.07+dice()*.87,cen+dice()-.5,.005+dice()*.033,dice()*.059,.03)
+     break}
+    case 3:
+     inked(pep,l+.07,u=>cen+.41*sin(4*u+ph),.04,.91)
+     stroke(col,u=>cen+.44*sin(4*u+ph),sw*1.62,.17,.81)
+     stroke(col,h+.01,sw*.74,.05,.94)
+     for(let j=0;j<57;j++)oval(.67+.26*dice(),cen+1.1*(dice()-.45),dice()*1.9+.28,col)
+     break
+    case 4:
+     for(let j=0;j<8;j++){
+      const z=dice()-.5,pts=[]
+      for(let i=0;i<=13;i++)pts.push(loc(.05+i*.064+dice()*.015,cen+z+.39*sin(i*.81+z)+dice()*.33))
+      mark(pts,j===0?pep:col,sw*(j===0?4:.12+dice()*.68))
+     }break
+    case 5:
+     for(let j=0;j<11;j++){
+      const val=u=>l+.096*j+.19*sin(6*u+3*j/11)
+      inked(j%2?main:col,val,u=>val(u)+.112)
+     }break
+    case 6:stroke(col,cen,sw*.84,.14,.78);break
+    case 7:
+     for(let j=0;j<13;j++){
+      let z=l+.08*j
+      mark([loc(.1,z),loc(.14,z+.058),loc(.63+dice()*.36,z+.12*sin(j*.4))],col)
+     }
+     inked(col,h-.13,h,.46,.92);break
+    case 8:
+     inked(col,cen,u=>cen+.42*sin(T*u))
+     {const o=loc(.67,cen),e=loc(.36,l+.19)
+      ctx.beginPath()
+      for(let j=0;j<=64;j++){
+       const t=j/64,rr=(1-t)*g.h*.38
+       ctx.lineTo(o[0]+rr*cos(t*10),o[1]+rr*sin(t*10))
+      }ctx.strokeStyle=pep;ctx.lineWidth=sw*1.35;ctx.stroke()
+      dot(...e,sw*1.86,col)}
+     stroke(pep,l+.16,sw,.06,.95);break
+    case 9:
+     inked(col,l,h,.38,.62);oval(.56,cen,g.h*.55,pep);oval(.47,cen,g.h*.17,main)
+     stroke(col,cen,sw*2,.07,.29);break
+    case 10:
+     for(let i=0;i<12;i++)mark([loc(.24,cen),loc(.72+i*.021,l+i*.09),loc(.74+i*.021,l+.051+i*.09)],i%2?pep:col)
+     stroke(col,h-.03,sw);break
+    case 11:
+     for(let i=0;i<7;i++)fleck(i%2?col:pep,.13+.112*i,cen+.21*sin(9*i),.018+.052*dice(),.17+dice()*.38,dice()-.5)
+     stroke(col,l+.1,sw,.4,.72);break
+    case 12:
+     for(let j=0;j<5;j++){
+      let v=u=>l+j*.2+.18*sin(u*11+j*.45)
+      inked([pep,col,main,flash,paper][j],v,u=>v(u)+.27)
+     }break
+    case 13:
+     stroke(col,u=>cen+.29*sin(u*47),sw*2.6,.12,.81)
+     for(let j=0;j<10;j++)oval(.08+.08*j,cen+.46,sw*1.41,pep)
+     break
+    case 14:
+     for(let j=0;j<6;j++){
+      const u=.07+j*.14
+      mark([loc(u,l),loc(u+.15,h),loc(u+.26,l+.19)],j%3?col:pep)
+     }break
+    case 15:
+     inked(col,u=>cen+.41*sin(u*5),u=>cen-.31*sin(u*5))
+     oval(.3,cen,g.h*.26,main);oval(.3,cen,g.h*.13,pep);stroke(pep,h-.23,sw,.49,.9)
+     break
+    case 16:
+     mark([loc(.02,l),loc(.87,cen),loc(.52,h)],col)
+     mark([loc(.94,h),loc(.6,l),loc(.72,l)],pep);break
+    case 17:
+     for(let j=0;j<215;j++)oval(.07+dice()*.85,l+dice()*(h-l),.8+dice()*sw*1.09,j%3?col:pep)
+     break
+    case 18:
+     stroke(col,cen,.95*sw,.02,.98)
+     for(let j=0;j<11;j++)for(let s of [-1,1])oval(.14+.069*j,cen+.275*s,sw*2.72,col,.36,s*.7)
+     break
+    case 19:
+     for(let j=0;j<9;j++){
+      const z=l+.127*j
+      inked(col,u=>z+.045*sin(u*26+j),u=>z+.077+.036*sin(u*24+j),.025+.21*dice(),.75+.22*dice())
+     }break
+   }
+  }
+  function material(dice){
+   let n=6+w%8,h0=.09+.11*dice(),side=idx%2?-1:1,off=side*.76
+   let size=min(9,h*.106)
+   let col=paper
+   switch(style){
+    case 'glint':
+     for(let j=0;j<11;j++){
+      let u=.28+.036*j
+      fleck(j%3?W:flash,u,off+.24*sin(6*u),.014,.098,.039)
+      if(j>2&&j<8)fleck(j%2?W:B,u+.003,off+.24*sin(6*u)-side*.25,.013,.099,.022)
+     }break
+    case 'echo':
+     for(let i=0;i<4;i++){ctx.globalAlpha=.83-i*.17;stroke(edge,side*(1.06+i*.13),size*.55,.11+i*.062,.7+i*.077)}
+     ctx.globalAlpha=1;break
+    case 'ribs':
+     for(let j=0;j<12;j++){let u=.07+.075*j
+      mark([loc(u,.9),loc(u+.016,.46),loc(u-.041,-.26),loc(u+.012,-.89)],j%3?W:flash,2+dice()*3)}
+     break
+    case 'tangle':
+     for(let j=0;j<3;j++)stroke(j?col:flash,u=>off+sin(17*u+j*1.27)*.41,1.65,.13,.96)
+     break
+    case 'pores':case 'beads':case 'pool':
+     for(let j=0;j<n;j++){
+      let u=h0+j*.66/n,d=size*(.43+.85*sin(j*PI/n)),z=off+.08*sin(j)
+      if(style==='pool'){d*=1+dice();z*=.68*dice()}
+      oval(u,z,d,col,style==='pores'?.64:1)
+      if(style!=='beads')oval(u,z,d*.58,style==='pores'?ground:flash,.8)
+     }break
+    case 'bars':hatch(flash,n,off*.06,off*1.26,size,.041);break
+    case 'seam':
+     for(let j=0;j<n;j++)stroke(paper,off,size*.47,h0+.7*j/n,h0+.7*(j+.55)/n);break
+    case 'net':
+     for(let n of [-1,1])hatch(col,15,-.59,.63,1.85,.144*n);break
+    case 'spray':
+     for(let j=0;j<90;j++)oval(.13+.7*dice(),off+(dice()-.5)*1.18,.55+dice()*2,dice()>.45?paper:flash)
+     break
+    case 'flare':
+     for(let j=0;j<n;j++){let u=h0+j*.64/n;mark([loc(u,off),loc(u+.024,off),loc(u+.09*(j/n-.5),off*(1.36+.53*dice()))],paper)}
+     break
+    case 'slip':
+     for(let j=0;j<5;j++){
+      const u=.19+j*.137
+      inked(j%2?ground:flash,side*.09,side*(1.19+dice()*.23),u,u+.032+j*.008)
+     }break
+    case 'scale':
+     for(let j=0;j<n;j++){let u=.17+.67*j/n;oval(u,off,size*1.8,col,.87);oval(u-.004,off*.87,size*1.48,flash,.86)}
+     break
+   }
+  }
+  repeat(x0-margin,x1+margin,y0-margin,y1+margin,()=>{
+   const dice=randomiser(771*idx+seed)
+   if(base){
+    if(!sparse){ctx.globalAlpha=light?.23:.38;inked(k%4===3?edge:main,-1,1);ctx.globalAlpha=1}
+    for(let j=0;j<(sparse?1:5);j++)stroke(k%2?main:edge,j*.14-1.15,j===0?2.6:1.25,.05+j*.051,.77+.19*dice())
+    return
+   }
+   if(!sparse){
+    if(a===3||a===7||a===19||b===3){
+     ctx.save();ctx.translate(7,11);inked(K,-1.05,1.05);ctx.restore()
+     stroke(W,1.01,3.4,.12,.96)
+    }
+    if((a===5||a===8||a===12||b===5)&&!tiny)for(let i=0;i<3;i++)stroke(i%2?flash:edge,-1.12-.125*i,2.7,.1,.91)
+   }
+   inked(main,-1,1)
+   if(tiny)return
+   if(!sparse&&idx%4!==1)language(a,true,dice)
+   if(sparse||idx%4!==2)language(b,false,dice)
+   if(!sparse&&idx%4===1)inked(flash,-.92,-.27,.01,.88)
+   if(kind==='coil')for(let j=0;j<18;j++){
+    const v=.085+.046*j;oval(v,-.87,1.4+3*sin(PI*v),paper)
+   }
+   if(kind==='rim')for(let j=0;j<3;j++)stroke(j===1?flash:paper,j*.14-.51,2)
+   if(kind==='gill'||kind==='quill')hatch(paper,18,-.89,-.17,1.65,.19)
+   if(kind==='bud')hatch(edge,13,.85,1.22,1.88,.021)
+   if(kind==='plate')stroke(paper,-.87,4,.15,.93)
+   if(!sparse&&idx%3===0)stroke(flash,.02,2.4,.1,.88)
+   if(idx%3!==1||sparse)material(dice)
+  })
+ }
+ curves.forEach(draw)
+ ctx.restore()
+ if(fine)texture(canvas,seed)
+}
+
+// One gesture from the natural or material source, one negotiation between
+// two ways of making a mark, then a surface experiment.
+const GESTURE=[
+ ['Tide','let several arms of ink reach from one point and curl back on themselves.','With a fingertip, follow the way an arm uncoils. Let the tip make a tighter turn than the base.'],
+ ['Fold','open a single crease into a fan of fine, crowded pleats.','Look underneath a mushroom. Notice how short gills fill the gaps as the rim widens.'],
+ ['Shoal','make a shoal of thin strokes turn together, almost touching.','Follow the flash as a shoal changes direction. The gap between two bodies can be the brightest shape.'],
+ ['Orbit','wrap a small absence in rings that never quite close.','Borrow the tension of a pupil opening in the dark. Let the rings around the opening take the strain.'],
+ ['Fault','hinge broad plates of colour together with narrow gaps that flex.','Bend a joint in a shell and watch the plates separate. Carry the change in spacing across the cloth.'],
+ ['Pulse','pull a dark stripe thin, let it fork and feed it back into its neighbour.','Follow a stripe as it turns with the muscles beneath the skin. Look for the point where it splits.'],
+ ['Current','pool colour in a generous curve and pour it into a thread.','Feel the shift of weight as a full pot tips. Follow the flow from first drip to full pour.'],
+ ['Arc','peel one curve away from another until a sliver of light opens up.','Try following the inside of the bend, then the outside. Let the two lines separate towards the tip.'],
+ ['Drift','overlap soft strokes until a change of angle makes the whole surface turn.','Look at the tiny shifts in the overlapping feathers of a pigeon’s neck when it turns.'],
+ ['Glide','let twin tracks swerve apart and swing back into step.','Follow the pressure on the inside wheels of a skate as it turns. Give the outside track a lighter touch.'],
+ ['Wing','let two lobes almost mirror each other, then stretch one off balance.','Catch the moment a wing begins to close. The same surface has two very different outlines.'],
+ ['Bloom','let one swollen edge bud into another, each pricked with tiny spines.','Watch where the next pad pushes out of an older one. Repeat that little change of direction.']
+]
+const FEEL='Shattered Ghost Soft Stray Tangled Split Ignited Molten Torn Weather Grinning Steeped Threadbare Submerged Taut Velvet Lucky Vanishing Wound Swollen Sagging Spun Lunar Etched Elastic Glossy Amber Travelling Pleated Canned Netted Layered Scarlet Crumbled Sudden Poised Hollow Scattered Stolen Propelled Braided Liquid Plunging Hidden Pinned Creased Snow Prismatic Floating Gathered Warning Secret Melting Silver Caged Reversed Luminous Glass Armoured Shaggy'.split(' ')
+const SOURCE=[
+ 'a field of halftone dots','a sweep of circus stripes','a patch of weathered poster paper','the swollen loop of a spray line','a raw sweep of wet paint','a vibrating band of fine lines','the bare space between two strokes','a fan of speed lines','a long, sinuous stem','a half circle of solid colour','a stepped fan of light','a torn scrap of printed type','a ribbon of melting colour','a crooked zigzag','a fractured plane of colour','a floating shadow','a forceful diagonal','a cloud of separate dots','a pair of mirrored brush marks','a dark ridge of block ink'
+]
+const COUNTER=[
+ 'break into dots as big as thumbprints','stretch across stripes pulled tight at one end','show through the ragged edges of a stencil','swell into a loop drawn in one breath','fray into a tangle of scratched lines','bend a set of fine stripes until they shimmer','taper to one mark in an expanse of bare cloth','splinter into speed lines at the turn','curl back into a long, fine tendril','cut across a flat disc of colour','open into a fan of sharp, stepped rays','break apart and reappear in the wrong order','bleed into bands of clashing colour','collide with a skipping trail of zigzags','split into planes seen from different angles','fold in on itself around an impossible hollow','push against the thrust of a diagonal','dissolve into two colours of scattered dots','grow a second row of paired, hand-painted marks','open up under the bite of a gouge'
+]
+const FIRSTS=[
+ 'For a silk scarf, send a single pool of ink curling out in many directions. Make halftone dots swell where the circus stripes pinch tight. Scatter broken squares of mirror light over the curves, brightest at the turn.',
+ 'For a satin lining, catch the instant a heavy pour thins to a thread. Let a swollen graffiti loop split into manga speed lines just there. Let it vanish into darkness and return a shade fainter, one beat late.',
+ 'On a length of linen, hinge a few plates of colour together. Give them acres of bare cloth, then scratch a furious line through every joint. Let the hard edges wobble into soft, translucent flutes.',
+ 'For a pleated skirt, peel one curve from another. Bend parallel lines around the gap until it seems to breathe. Tear through the illusion like a pasted street poster and slide the reflections out of step.'
+]
+function makeMix(m){
+ if(m.old)return figurativeText(m)
+ const day=DAYS[m.day],wild=MEDIA[m.w],seed=mixSeed(m),shape=GESTURE[m.m]
+ const src=[STYLES[m.a][0],STYLES[m.b][0],cap(MOTIFS[m.m]),wild[0]]
+ const title=FEEL[m.w]+' '+shape[0],p=MIXPAL[m.pal<0?m.a:m.pal]
+ const format=FORMATS[(seed*7+floorOffset(m))%FORMATS.length]
+ const opening=[[0,1,0,0],[3,7,6,1],[6,4,4,2],[5,2,7,5]].findIndex(([a,b,f,w])=>a===m.a&&b===m.b&&f===m.m&&w===m.w)
+ const text=opening>=0?FIRSTS[opening]:'For '+format+', '+shape[1]+' Let '+SOURCE[m.a]+' '+COUNTER[m.b]+'. '+wild[1]
+ return {...day,mix:{...m},p,src,title,text,ch:[10,wild[2]],format,s:seed}
+}
+function floorOffset(m){return Math.floor(m.w/7)+m.a}
+const OBSERVE=["One beam hits the mirror ball and a hundred small squares of light skate over the dancers.","Which outline stays on the back of your eyelids when the carriage pitches into the dark?","The ridges remember the shape of the mould long after the jelly starts to tremble.","How many times does the empty stretch of carousel travel past before your case appears?","A fork turns a plateful of loose, slippery lines into a surprisingly dense little coil.","At the join between two mirrors, your shoulder can slip a fraction ahead of the rest of you.","What traces would two heels leave in the air if you took a corner at full thrust?","The yolk holds its shape while the white races off to explore the pan.","A row of pinpricks on a paper ticket predicts the exact route of the tear.","Where the isobars squeeze together, a patch of quiet paper can tell you about a gale.","Can you see the thin zigzag of darkness that runs between the upper and lower teeth?","The last sip leaves a little crescent of dark specks where the cup met your lip.","If a sock kept the memory of its missing foot, would the heel or the toe wear through first?","The thicker the glass of the porthole looks, the thinner that bright glimmer at its edge seems.","A whole roof of fabric takes its shape from the distance between a handful of metal tips.","Which chair stood empty when the white cloth became a map of wine rings and spills?","A whole room can hold its breath over one blank square in a row of pink dots.","How deep does the black inside a hat have to look before you believe anything might fit?","Each small turn of the key stores up a much longer stretch of movement inside the toy.","Up close, the vast round belly of the balloon is a collection of long, narrow strips of cloth.","A wet sheet draws a deeper curve between the posts than a pair of socks ever could.","At what distance do the spun strands of sugar stop looking like thread and start looking like fog?","A single heavy bootprint in fine dust gives no hint of how long the next step hung in the air.","From across the room a tattoo looks softly shaded, but up close you may see the separate dots of ink.","Where does the colour of a rubber band go when you pull it almost thin enough to see through?","Watch the bright links of a show lead rise and fall to the uneven beat of four paws.","How many steps of darkness separate one lamp’s circle of light from the next?","A single postmark can cross the perforated edge of a stamp and end up on the envelope.","The tiny ridges on a washing-up glove part and crowd together as the fingers curl.","What gives away a recorded laugh when the same little hitch turns up a second time?","A single diamond in the stocking can look quite different at the knee and at the ankle.","A clean cut through soft bread reveals how far the filling has wandered under pressure.","At dusk, the glass panes of a red phone box each hold a slightly different piece of the street.","The two halves of a snapped biscuit almost fit together until you account for the crumbs.","How long does a spark keep climbing before its trail begins to bow?","The wobble of a stilt walker’s shoulder can begin in a patch of floor smaller than a heel.","Three metal fingers close around a soft prize and for a moment all you see are the dents.","A fistful of paper can fill the air above a room, then land with wide gaps between the pieces.","After the picture goes missing, the unfaded patch of wall gives away its exact size.","How much of that long flight could you guess from the narrow mouth of the cannon?","A pale ring in the frying pan turns to amber first at its thinnest, most tightly curled edges.","For a second the wax seems to hang from a thread made of its own weight.","The wheels spend an age climbing a track that the eye can follow down in a blink.","A tiny corner of white paper gives away the hollow inside the crisp folded shell.","Two pieces of cloth pull in opposite directions and the slender silver pin tilts between them.","A bent point on a tissue crown tells you exactly where a hand tried to get the fit right.","The last flake in the globe is a tiny measure of how much movement is left in the water.","How can so many separate plumes share such a narrow grip at the base of a fan?","The bell has already changed direction while the long threads beneath it are still catching up.","A few centimetres of gathered silk at the waist can open into metres of moving hem.","Even in the dark, a headlamp can pick out a narrowing stack of bright bands along the road.","Can you recognise a key by the little piece of air cut out of its blade?","The first thaw softens the corners while the colours beside the stick still meet in straight lines.","A whole horizon can fit into the thin strip of light that curves across a visor.","How few wires would have to move before the space between them became a door?","Where do the two halves of a court card meet when both faces seem to be the right way up?","The dark lead between two pieces of coloured glass draws a line you can still see when the light fades.","On a sloping track, the first marble to slow down gathers a string of bright neighbours.","How does a sleeve made of hard metal find enough give for an elbow to bend?","Every scuff of a furry foot leaves a small patch where the pile catches the light the other way."]
 
 /* Original textile cuts, centred on a 180-unit square. */
 function oddity(ctx,id,p,seed){
@@ -1749,9 +2145,14 @@ function dateOf(day,style='short'){return new Date(day.date+'T12:00:00Z').toLoca
 function colourSet(n){return library.palettes[n]||DAYS[n].p}
 const cache={}
 let mix=null, tiled=false, lastMix=null, pins={a:false,b:false,m:false,w:false}
-const slotNames={a:'background',b:'accent',m:'motif',w:'wild card'}
+const slotNames={a:'rhythm',b:'tension',m:'form source',w:'wild card'}
 const pickLists={a:STYLES.map(v=>v[0]),b:STYLES.map(v=>v[0]),m:MOTIFS.map(cap),w:WILD.map(v=>v[0])}
 library.mixes=Array.isArray(library.mixes)?library.mixes.filter(k=>typeof k==='string'&&parseKey(k)):[]
+// Keep previously hearted figurative studies intact.
+if(library.mixEdition!==2){
+ library.mixes=library.mixes.map(k=>k.startsWith('v1.')?k:'v1.'+k)
+ library.mixEdition=2;persist()
+}
 function savedKey(){return mix?mixKey(mix):i}
 function vault(){return mix?library.mixes:library.hearts}
 function paintMix(canvas,m,p,repeat=false){
@@ -1820,7 +2221,7 @@ function go(n,follow=false,chosen=undefined){
  if(chosen===undefined)chosen=mix?dailyMix(i):null
  if(!chosen||!mix||chosen.day!==mix.day)tiled=false
  mix=chosen?{...chosen}:null
- if(mix)lastMix={...mix}
+ if(mix&&!mix.old)lastMix={...mix}
  current=mix?makeMix(mix):DAYS[i]
  updateControls()
  const d=current
@@ -1893,7 +2294,7 @@ function changeMonth(f){$('month').selectedIndex=($('month').selectedIndex+f+13)
 $('lastMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1)
 
 function randomChoice(list){return list[Math.floor(Math.random()*list.length)]}
-function swap(m){return {...m,a:m.b,b:m.a}}
+function swap(m){const fresh={...m,a:m.b,b:m.a};delete fresh.old;return fresh}
 function pinUI(){
  for(let k of Object.keys(pins)){
   const b=$('lock'+k);b.setAttribute('aria-pressed',pins[k])
@@ -1924,6 +2325,12 @@ function updateControls(){
    title.textContent=st[0]+(mix[k]===5?' (Optical Art)':'')
    el.replaceChildren(title,document.createElement('br'),INTRO[mix[k]]+' '+st[3])
   }
+  for(let [id,name,words] of [['formNote',cap(MOTIFS[mix.m]),GESTURE[mix.m][2]],['markNote',MEDIA[mix.w][0],OBSERVE[mix.w]]]){
+   const el=$(id),title=document.createElement('strong')
+   el.hidden=!!mix.old
+   title.textContent=name
+   el.replaceChildren(title,document.createElement('br'),words)
+  }
  }
  pinUI()
 }
@@ -1932,7 +2339,7 @@ for(let k of Object.keys(pickLists)){
  shown.className='selectedName';shown.setAttribute('aria-hidden','true');sel.before(shown)
  for(let [n,title] of pickLists[k].entries())sel.add(new Option(title,n))
  sel.onchange=()=>{
-  const updated={...mix,[k]:Number(sel.value)}
+  const updated={...mix,[k]:Number(sel.value)};delete updated.old
   if(updated.a===updated.b){
    const other=k==='a'?'b':'a'
    if(pins[other]){updateControls();return}
@@ -1945,7 +2352,7 @@ for(let k of Object.keys(pickLists)){
 $('original').onclick=()=>{if(!mix)return;go(i,auto,null)}
 $('mixMode').onclick=()=>{if(mix)return;go(i,auto,lastMix?.day===i?lastMix:dailyMix(i))}
 $('surprise').onclick=()=>{
- const m={...(mix||dailyMix(i))}
+ const m={...(mix||dailyMix(i))};delete m.old
  for(let k of Object.keys(pickLists)){
   if(mix&&pins[k])continue
   const others=k==='a'?m.b:k==='b'?m.a:-1
@@ -1968,8 +2375,8 @@ $('shareMix').onclick=()=>copyText(recipeLink(),'Link to this mix copied')
 function start(){
  const chosen=location.hash.startsWith('#mix=')?parseKey(location.hash.slice(5)):null
  if(chosen){go(chosen.day,false,chosen);return}
- if(location.hash==='#mix'){go(today(),true,dailyMix(today()));return}
- showToday()
+ if(location.hash==='#daily'){go(today(),true,null);return}
+ go(today(),true,dailyMix(today()))
 }
 window.addEventListener('hashchange',start)
 
