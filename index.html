@@ -387,7 +387,14 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 .bpResult{display:flex;flex-direction:column;align-items:center;background:#efebe2;border-radius:14px;padding:0 14px 14px}
 .bpTop{width:100%;min-height:40px}
 .bpTop h3{margin:0;font-size:12px}.bpTop button{font-size:13px}
-#bpPreview{display:block;width:min(100%,273px);aspect-ratio:1;border-radius:4px;background:var(--paper)}
+#bpStage{width:min(100%,273px);aspect-ratio:1;position:relative}
+#bpPreview{display:block;width:100%;aspect-ratio:1;border-radius:4px;background:var(--paper)}
+#bpPreview[data-transparent=yes]{background:conic-gradient(#f1eee8 25%,#fff 0 50%,#f1eee8 0 75%,#fff 0) 0 0/20px 20px}
+#bpBlank{position:absolute;inset:0;display:grid;place-items:center;font:italic 17px var(--serif);color:var(--muted);pointer-events:none}
+#swatch[data-transparent=yes],#large[data-transparent=yes],#tiles canvas[data-transparent=yes]{background:#fff}
+#bpDrawingPNG{font-size:13px;min-height:40px;flex:none;gap:5px;padding:0 11px;white-space:nowrap}
+#bpDrawingPNG svg{width:16px;height:16px}
+#bpDrawingPNG:not([href]){opacity:.45;pointer-events:none}
 .bpOptions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:12px}
 .bpOptions label{display:flex;flex-direction:column;font-size:12px;gap:3px;font-weight:700}
 .bpOptions select{appearance:auto;background:#fffdf8;height:39px;min-width:0;width:100%;padding:0 5px;border-radius:7px;color:var(--ink);font-size:14px;font-weight:500}
@@ -614,14 +621,17 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
     <p class="bpNote" id="bpGuide"></p>
     <div id="bpTray"></div>
    </div>
-   <label id="bpNaming">Name <input maxlength="24" type="text" id="bpName" placeholder="Optional, e.g. Sea fern" autocomplete="off"></label>
+   <div id="bpNaming"><label for="bpName">Name</label><input maxlength="24" type="text" id="bpName" placeholder="e.g. Sea fern" autocomplete="off">
+    <a class="btn outline" id="bpDrawingPNG" download="Billy_Drawing.png" aria-label="Save drawing as PNG" title="Download just the drawing with a transparent background"><svg aria-hidden="true"><use href="#download"></use></svg>Save PNG</a>
+   </div>
   </div>
   <div class="bpResult">
    <div class="row bpTop"><h3 class="label">Live preview</h3><button class="small" id="bpEmpty">Deselect all</button></div>
-   <canvas id="bpPreview" width="530" height="530" role="img" aria-label="Live pattern preview"></canvas>
+   <div id="bpStage"><canvas id="bpPreview" width="530" height="530" role="img" aria-label="Live pattern preview"></canvas>
+   <span id="bpBlank" hidden>Your repeat will appear here</span></div>
    <div class="bpOptions">
     <label>Repeat<select id="bpRepeat"><option value="drop">Half-drop</option><option value="toss">Scatter</option><option value="rosette">Pinwheel</option><option value="mirror">Mirror</option><option value="grid">Grid</option></select></label>
-    <label>Background<select id="bpGround"><option value="soft">Soft print</option><option value="full">Full print</option><option value="light">Ivory</option><option value="dark">Midnight</option><option value="pop">Palette colour</option></select></label>
+    <label>Background<select id="bpGround"><option value="clear" selected>Transparent</option><option value="full">Full print</option><option value="light">Ivory</option><option value="dark">Midnight</option><option value="pop">Palette colour</option><option value="soft">Soft print</option></select></label>
     <label>Element colour<select id="bpInk"><option value="keep">Original</option><option value="mix">Palette</option><option value="white">Ivory</option><option value="black">Midnight</option><option value="cut">Print inside</option></select></label>
     <label>Size<input id="bpScale" type="range" min="25" max="170" value="86"></label>
    </div>
@@ -2567,7 +2577,9 @@ function megaText(m){
 
 // Periodic displacement moves every colour, vein and stitch together. Use the
 // same field at thumbnail size and at 2400 px. Sample across opposite edges.
-function printFlow(canvas,m){
+// Periodic displacement moves every colour, vein and stitch together. Use the
+// same field at thumbnail size and at 2400 px. Sample across opposite edges.
+function printFlow(canvas,m,alpha=false){
  const power=(m.flow??48)*.01
  if(!power)return
  const n=canvas.width,c=canvas.getContext('2d'),source=c.getImageData(0,0,n,n),data=source.data
@@ -2591,15 +2603,23 @@ function printFlow(canvas,m){
    if(y<0)y+=n;else if(y>=n)y-=n
    const t=floor(y),s=floor(x),r=x-s,q=y-t,pix=4*(j*n+i)
    let z=4*(t*n+s),z1=z+(s===n-1?4-4*n:4),z2=z+(t===n-1?4*n*(1-n):4*n),z3=z2+z1-z
-   for(let h=0;h<3;h++)d[pix+h]=(1-q)*((1-r)*data[z+h]+r*data[z1+h])+q*((1-r)*data[z2+h]+r*data[z3+h])
-   d[pix+3]=255
+   if(alpha){
+    // Weight each colour by its coverage before interpolating. Otherwise
+    // clear pixels bleed black into the edge of a distorted pen stroke.
+    const a0=(1-q)*(1-r)*data[z+3],a1=(1-q)*r*data[z1+3],a2=q*(1-r)*data[z2+3],a3=q*r*data[z3+3]
+    const coverage=a0+a1+a2+a3
+    if(coverage<.5)continue
+    d[pix+3]=coverage
+    for(let h=0;h<3;h++)d[pix+h]=(a0*data[z+h]+a1*data[z1+h]+a2*data[z2+h]+a3*data[z3+h])/coverage
+   }else{
+    for(let h=0;h<3;h++)d[pix+h]=(1-q)*((1-r)*data[z+h]+r*data[z1+h])+q*((1-r)*data[z2+h]+r*data[z3+h])
+    d[pix+3]=255
+   }
   }
  }
  c.putImageData(out,0,0)
 }
 
-// Mega Mix. All contours live on a 1000-unit repeating square.
-// The seed pockets, filaments and printed edge share one local coordinate system.
 function megaPrint(canvas,m,p,fine){
  const c=canvas.getContext('2d'),{PI,sin,cos,sqrt,atan2,abs,pow,max,min,floor}=Math,TAU=2*PI
  const [K,W,A,B,C,D]=p,{a,day,seed,cell,shell,leaf,glyph}=m
@@ -3288,7 +3308,7 @@ function paper(art,only){
   return y+leading*(lines.length-1)
  }
  function flower(x,y,r){c.save();c.translate(x,y);c.fillStyle='#ed4627';for(let j=0;j<10;j++){c.rotate(Math.PI/5);c.beginPath();c.ellipse(0,-.57*r,.22*r,.47*r,0,0,Math.PI*2);c.fill()}c.fillStyle=INK;c.beginPath();c.arc(0,0,r*.28,0,Math.PI*2);c.fill();c.restore()}
- box(0,0,sw,sh,only?'#ffffff':PAPER)
+ if(!only||bpActive?.ground!=='clear')box(0,0,sw,sh,only?'#ffffff':PAPER)
  if(only){c.drawImage(art,19,143,558,558);return canvas}
  flower(48,39,11)
  text('Billy’s Pattern Studio',66,44,'bold 15px Fraunces')
@@ -3337,6 +3357,9 @@ let exportJob=0,files=[],toShare
 function dispose(){++exportJob;for(let url of files){let release=url;setTimeout(()=>URL.revokeObjectURL(release),60000)}files=[];toShare=null}
 async function prepare(only){
  dispose();let stamp=exportJob
+ const transparent=bpActive?.ground==='clear',clearPage=transparent&&only
+ $('tileLink').lastChild.textContent=transparent?'Transparent tile (PNG)':'Save repeat tile (PNG)'
+ $('imageLink').lastChild.textContent=clearPage?'Transparent A4 (PNG)':transparent?'Save A4 sheet (JPG)':'Save as image'
  $('sheet').setAttribute('aria-pressed',!only);$('only').setAttribute('aria-pressed',only)
  $('saveNote').textContent='Preparing your A4 page…';$('share').hidden=true
  $('tileLink').hidden=!mix&&!bpActive
@@ -3349,21 +3372,31 @@ async function prepare(only){
   await draw(art,i,inks,mix,false);if(stamp!==exportJob)return
   const png=mix||bpActive?new Promise(res=>art.toBlob(res,'image/png')):null
   let out=paper(art,only);if(!png)art.width=art.height=1
+  // Capture the clear A4 artwork first. The printable PDF needs a white page.
+  let sheetPNG=null
+  if(clearPage){
+   sheetPNG=await new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(),'image/png'))
+   if(stamp!==exportJob){art.width=out.width=1;return}
+   const ctx=out.getContext('2d')
+   ctx.save();ctx.resetTransform();ctx.globalCompositeOperation='destination-over'
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.restore()
+  }
   $('preview').getContext('2d').drawImage(out,0,0,420,594)
   const jpg=await new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(),'image/jpeg',.955))
   out.width=out.height=1
   if(stamp!==exportJob)return
   const pdf=makePDF(jpg),file='Billy_'+(bpActive?'Personal_':'')+(mix?(mix.mega?'Mega_':'Mix_')+mixKey(mix).replaceAll('.','-'):pad(i+1))+'_'+current.title.replaceAll(' ','_')+(only?'_Art':'_Sheet')+'_A4'
-  files=[URL.createObjectURL(pdf),URL.createObjectURL(jpg)]
-  $('pdfLink').href=$('openPDF').href=files[0];$('imageLink').href=files[1];$('pdfLink').download=file+'.pdf';$('imageLink').download=file+'.jpg'
+  files=[URL.createObjectURL(pdf),URL.createObjectURL(sheetPNG||jpg)]
+  $('pdfLink').href=$('openPDF').href=files[0];$('imageLink').href=files[1];$('pdfLink').download=file+'.pdf';$('imageLink').download=file+(clearPage?'.png':'.jpg')
   $('saveNote').textContent='A4 portrait · 210 × 297 mm. On iPad, open the PDF and choose Share, then Save to Files.'
+  if(transparent)$('saveNote').textContent=only?'The PNG keeps the background transparent. The PDF prints on white paper.':'Choose Art only for a transparent A4 PNG, or save the transparent tile for repeating.'
   if(png){
    png.then(blob=>{
     art.width=art.height=1
     if(stamp!==exportJob)return
     if(!blob){$('tileLink').hidden=true;return}
     const url=URL.createObjectURL(blob);files.push(url)
-    $('tileLink').download='Billy_'+current.title.replaceAll(' ','_')+'_Tile.png';$('tileLink').href=url
+    $('tileLink').download='Billy_'+current.title.replaceAll(' ','_')+(transparent?'_Transparent':'')+'_Tile.png';$('tileLink').href=url
    })
   }
   if(navigator.canShare&&window.File){toShare={files:[new File([pdf],file+'.pdf',{type:'application/pdf'})]};try{$('share').hidden=!navigator.canShare(toShare)}catch{}}
@@ -3414,16 +3447,16 @@ $('fluid').oninput=()=>{
  cancelAnimationFrame(flowFrame)
  flowFrame=requestAnimationFrame(()=>{
   const canvas=$('swatch'),tmp=document.createElement('canvas')
-  if(!flowBase){
+  if((!bpActive||bpNeedsPrint(bpActive))&&!flowBase){
    flowBase=document.createElement('canvas')
    flowBase.width=flowBase.height=560
    megaPrint(flowBase,{...mix,flow:0},inks,false)
   }
-  tmp.width=tmp.height=flowBase.width
-  tmp.getContext('2d').drawImage(flowBase,0,0)
+  tmp.width=tmp.height=560
+  if(!bpActive||bpNeedsPrint(bpActive))tmp.getContext('2d').drawImage(flowBase,0,0)
   if(bpActive)bpFinish(tmp,bpActive,inks,mix);else printFlow(tmp,mix)
   const count=tiled?2:1,h=canvas.width/count,c=canvas.getContext('2d')
-  for(let x=0;x<count;x++)for(let y=0;y<count;y++)c.drawImage(tmp,h*x,h*y,h,h)
+  c.clearRect(0,0,canvas.width,canvas.height);for(let x=0;x<count;x++)for(let y=0;y<count;y++)c.drawImage(tmp,h*x,h*y,h,h)
  })
 }
 $('fluid').onchange=()=>{
@@ -3448,15 +3481,19 @@ function bpTrim(src){
  out.getContext('2d').drawImage(src,x0,y0,dx,dy,2,2,dx,dy)
  return out
 }
+function bpNeedsPrint(parts){
+ return parts.ink==='cut'||parts.ground==='soft'||parts.ground==='full'
+}
 function bpComposite(tile,parts,p,proposal=null){
  const {layout,ground,ink,scale,ids}=parts
  const sources=ids.map(id=>bpItems.get(id)?.art).filter(Boolean)
  if(proposal)sources.push(proposal)
- if(!sources.length)return
  const w=tile.width,c=tile.getContext('2d')
+ if(ground==='clear')c.clearRect(0,0,w,w)
+ if(!sources.length)return
  const printing=ink==='cut', layer=printing?bpCanvasOf(w):tile,ctx=layer.getContext('2d')
  c.save()
- if(ground!=='full'){
+ if(ground!=='full'&&ground!=='clear'){
   c.fillStyle=ground==='dark'?'#181729':ground==='pop'?p[2]:'#fff9eb'
   c.globalAlpha=ground==='soft'?(printing?.88:.69):1
   c.fillRect(0,0,w,w)
@@ -3482,7 +3519,7 @@ function bpComposite(tile,parts,p,proposal=null){
   }
  }
  const tints=new Map()
- ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=ground==='clear'?'medium':'high'
  poses.forEach(({x,y,r,angle,flip,fy},j)=>{
   const index=j%sources.length,src=sources[index],span=Math.max(src.width,src.height),dx=r*src.width/span,dy=r*src.height/span
   let img=src
@@ -3520,16 +3557,19 @@ function bpFinish(tile,parts,p,variant,proposal){
  }
  bpComposite(tile,{...parts,backing},p,proposal)
  if(backing)backing.width=backing.height=1
- if(variant?.mega)printFlow(tile,variant)
+ if(variant?.mega)printFlow(tile,variant,parts.ground==='clear')
 }
 async function draw(canvas,n,p=colourSet(n),variant=null,repeat=false,parts=bpActive){
+ canvas.dataset.transparent=parts?.ground==='clear'?'yes':'no'
  if(!parts)return drawBase(canvas,n,p,variant,repeat)
  const key=String(++gen);canvas.dataset.job=key
  const size=canvas.width/(repeat?2:1),tile=bpCanvasOf(Math.ceil(size))
- await drawBase(tile,n,p,variant?.mega?{...variant,flow:0}:variant)
+ if(bpNeedsPrint(parts))await drawBase(tile,n,p,variant?.mega?{...variant,flow:0}:variant)
  if(canvas.dataset.job!==key){tile.width=tile.height=1;return}
  bpFinish(tile,parts,p,variant)
  const ctx=canvas.getContext('2d')
+ // Transparent texels must replace the previous drawing, even on a repeat toggle.
+ ctx.clearRect(0,0,canvas.width,canvas.height)
  for(let u=0;u<(repeat?2:1);u++)for(let v=0;v<(repeat?2:1);v++)ctx.drawImage(tile,u*size,v*size,size,size)
  tile.width=tile.height=1
 }
@@ -3898,6 +3938,27 @@ function bpLetters(){
  c.save();c.translate(512,280);c.scale(ratio,ratio);c.fillText(content,0,0);c.restore()
  return word?cv:null
 }
+// Keep the original, unwarped pen marks separate from the repeating artwork.
+let bpDrawingURL=null,bpImageJob=0
+function bpDrawingLink(art){
+ const link=$('bpDrawingPNG'),ticket=++bpImageJob
+ if(bpDrawingURL){
+  const url=bpDrawingURL
+  setTimeout(()=>URL.revokeObjectURL(url),15000)
+  bpDrawingURL=null
+ }
+ link.removeAttribute('href')
+ link.hidden=bpTab!=='Draw'
+ if(!art||link.hidden)return
+ art.toBlob(blob=>{
+  if(ticket!==bpImageJob||!blob)return
+  link.href=bpDrawingURL=URL.createObjectURL(blob)
+ },'image/png')
+}
+$('bpDrawingPNG').onclick=()=>{
+ const name=$('bpName').value.trim().replace(/[^a-z0-9-]+/gi,'_')
+ $('bpDrawingPNG').download='Billy_'+(name||'Drawing')+'.png'
+}
 function bpPaint(message){
  if(!bpDraft)return
  const count=bpDraft.ids.length+(bpProposed?1:0)
@@ -3906,12 +3967,19 @@ function bpPaint(message){
  $('bpMore').disabled=!bpProposed||bpBusy||count>=8
  $('bpEmpty').hidden=!bpDraft.ids.length
  $('bpTotal').textContent=bpItems.size||''
- $('bpInfo').textContent=message||(count?count+' in this print · '+(bpLocal?'Saved on this device when you use them.':'Session only. Download a copy to keep it.'):bpDefaultNote())
+ const clear=bpDraft.ground==='clear'
+ $('bpPreview').dataset.transparent=clear?'yes':'no'
+ $('bpBlank').hidden=!!count||!clear
+ const hint=clear?'Checks show transparent areas.':'Saved on this device when you use them.'
+ $('bpInfo').textContent=message||(count?count+' in this print · '+(bpLocal?hint:'Session only. Download a copy to keep it.'):bpDefaultNote())
  cancelAnimationFrame(bpFrame)
  bpFrame=requestAnimationFrame(()=>{
   if(!bpBase||!bpDraft)return
   const canvas=$('bpPreview')
-  canvas.getContext('2d').drawImage(bpBase,0,0)
+  const ctx=canvas.getContext('2d')
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  if(!count&&clear)return
+  if(!count||bpNeedsPrint(bpDraft))ctx.drawImage(bpBase,0,0)
   if(count)bpFinish(canvas,bpDraft,inks,mix,bpProposed)
   else if(mix?.mega)printFlow(canvas,mix)
  })
@@ -3920,6 +3988,7 @@ function bpChanged(){
  if(!bpDraft)return
  const input=bpTab==='Draw'?bpPad.canvas:bpTab==='Import'?bpImport.canvas:bpTab==='Type'?bpLetters():null
  bpProposed=bpTrim(input)
+ bpDrawingLink(bpProposed)
  bpPaint()
 }
 function bpSwitch(tab){
@@ -3991,6 +4060,9 @@ function bpClearInput(tab){
 }
 function bpClose(){
  bpTicket++;bpNextTab=bpDraft=bpProposed=bpBase=null
+ bpDrawingLink(null)
+ const preview=$('bpPreview')
+ preview.getContext('2d').clearRect(0,0,preview.width,preview.height)
  cancelAnimationFrame(bpFrame)
  for(const k of Object.keys(bpLabels))bpClearInput(k)
  $('bpTray').replaceChildren()
@@ -3999,7 +4071,7 @@ async function bpOpen(){
  const ticket=++bpTicket
  await bpReady
  if(ticket!==bpTicket||$('bpStudio').open)return
- bpDraft=bpActive?{...bpActive,ids:[...bpActive.ids]}:{ids:[],layout:'drop',ground:'soft',scale:86,ink:'keep'}
+ bpDraft=bpActive?{...bpActive,ids:[...bpActive.ids]}:{ids:[],layout:'drop',ground:'clear',scale:86,ink:'keep'}
  for(let [k,id] of Object.entries(bpFields))$(id).value=bpDraft[k]
  bpSwitch(bpItems.size?'Saved':'Draw')
  $('bpStudio').showModal();$('bpStudio').scrollTop=0
