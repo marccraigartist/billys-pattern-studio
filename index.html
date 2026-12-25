@@ -260,6 +260,57 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
  .slot>label{margin-bottom:0}
 }
 
+.picture{grid-area:art;min-width:0;order:-2}
+#megaFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px}
+#flowBar{display:flex;align-items:center;gap:12px;padding:15px 0 0}
+#flowBar label{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700}
+#flowBar span,#level{font-size:.84rem;color:var(--muted)}
+#fluid{accent-color:var(--accent);flex:1;min-width:0;cursor:pointer;height:33px}
+#level{font-family:var(--mono);width:3ch;text-align:right;color:var(--accent)}
+.mega .palette{padding-top:9px}
+.mega h1{font-size:clamp(43px,4vw,63px);margin:12px 0 16px}
+.mega .brief,.mega .task,.mega .quote{padding-top:16px;margin-top:14px}
+.mega .brief{margin-top:4px}
+.mega .slot select{height:42px}
+.mega .brief p,.mega .task p{font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.46}
+.mixbar,.copy{min-width:0}
+.modes button{padding-inline:13px}
+#megaMode svg{width:16px}
+@media(max-width:1250px){
+ .modes button{padding-inline:11px;font-size:.87rem}
+ #surprise{font-size:.88rem;padding-inline:13px}
+ .modes button svg{display:none}
+}
+@media(min-width:761px) and (max-width:1050px),(max-width:510px){
+ #surprise span{display:none}
+ #surprise{width:43px;min-width:43px;height:43px;padding:0}
+ #surprise svg{display:block;width:22px;height:22px}
+ .modes{display:flex;flex:1}
+ .modes button{flex:1;padding:0 7px;font-size:.84rem}
+ .mega h1{font-size:clamp(35px,4.3vw,47px)}
+ #megaFields{gap:8px 10px}
+ #megaFields label{font-size:11px;letter-spacing:.062em}
+ .mix-actions button{font-size:.81rem;gap:4px}
+ #flowBar{gap:8px}
+}
+@media(max-width:760px){
+ .mega h1{font-size:clamp(32px,9.5vw,52px);margin:10px 0 15px}
+ #flowBar{padding:7px 1px 0}
+ #fluid{height:36px}
+}
+@media(max-width:390px){
+ .modes button{font-size:.78rem;padding:0 4px}
+ .mix-actions button{font-size:.77rem}
+ #megaFields label{font-size:10.6px}
+}
+@media(max-width:346px){
+ #megaFields{grid-template-columns:minmax(0,1fr)}
+ #megaFields .slot{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center}
+ #megaFields label{margin:0}
+ .modes button{font-size:.73rem;padding-inline:2px}
+ .mix-actions button svg{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -300,16 +351,18 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 </div></header>
 <main class="layout">
 <div class="mixbar">
-<div class="modes" role="group" aria-label="Choose a pattern"><button id="original" aria-pressed="true">Daily print</button><button id="mixMode" aria-pressed="false"><svg aria-hidden="true"><use href="#shuffle"></use></svg>Mix &amp; match</button></div>
-<button id="surprise" class="dark"><svg aria-hidden="true"><use href="#dice"></use></svg>Surprise me</button>
+<div class="modes" role="group" aria-label="Choose a pattern"><button id="original" aria-pressed="true">Daily print</button><button id="mixMode" aria-pressed="false"><svg aria-hidden="true"><use href="#shuffle"></use></svg>Mix &amp; match</button><button id="megaMode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8 19.8 4.2"/><circle cx="12" cy="12" r="6.2"/></svg>Mega Mix</button></div>
+<button id="surprise" aria-label="Surprise me" class="dark"><svg aria-hidden="true"><use href="#dice"></use></svg><span>Surprise me</span></button>
 </div>
-<div class="art">
+<div class="picture"><div class="art">
 <canvas id="swatch" width="1200" height="1200" role="img"></canvas>
 <button id="love" class="float" title="Add to favourites" aria-label="Add to favourites"><svg aria-hidden="true"><use href="#heart"></use></svg></button>
 <button id="showTile" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#repeat"></use></svg><span>See repeat</span></button>
 <button id="zoom" class="float" title="Enlarge print" aria-label="Enlarge print"><svg aria-hidden="true"><use href="#expand"></use></svg></button>
 </div>
-<section class="copy" aria-live="polite">
+<div id="flowBar" hidden>
+ <label for="fluid">Flow</label><span>Still</span><input id="fluid" type="range" min="0" max="100" step="1" aria-label="Flow" value="48"><span>Wild</span><output for="fluid" id="level">48</output>
+</div></div><section class="copy" aria-live="polite">
 <div class="datebar">
 <div class="daterow"><span class="datecount" id="counter"></span><button class="datetext" id="date" title="Browse dates"></button></div>
 <div class="row"><button class="round" id="prev" aria-label="Previous day"><svg aria-hidden="true"><use href="#left"></use></svg></button><button class="round" id="next" aria-label="Next day"><svg aria-hidden="true"><use href="#right"></use></svg></button></div>
@@ -317,8 +370,8 @@ h1 i{display:inline}.ingredients{gap:9px;font-size:.94rem}
 <h1 id="title"></h1>
 <div class="ingredients" id="sources"></div>
 <div id="mixPanel" hidden><div id="mixFields"><div class="slot"><label for="mixa">Rhythm</label><div class="control"><div class="select"><select id="mixa"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="locka" title="Lock rhythm"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixb">Tension</label><div class="control"><div class="select"><select id="mixb"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockb" title="Lock tension"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixm">Form source</label><div class="control"><div class="select"><select id="mixm"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockm" title="Lock form source"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div><div class="slot"><label for="mixw">Wild card</label><div class="control"><div class="select"><select id="mixw"></select><svg aria-hidden="true"><use href="#down"></use></svg></div><button class="lock" id="lockw" title="Lock wild card"><svg aria-hidden="true"><use href="#unlocked"></use></svg></button></div></div></div>
-<div class="mix-actions"><button id="swap"><svg aria-hidden="true"><use href="#switch"></use></svg>Swap styles</button><button id="notes" aria-expanded="false" aria-controls="notesBox"><svg aria-hidden="true"><use href="#info"></use></svg>Source notes</button><button id="shareMix"><svg aria-hidden="true"><use href="#chain"></use></svg>Copy link</button></div>
-<div id="notesBox" hidden><p id="fieldNote"></p><p id="accentNote"></p><p id="formNote"></p><p id="markNote"></p></div>
+<div id="megaFields" hidden></div><div class="mix-actions"><button id="resetMega" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.6 7M3 4v6h6"/></svg>Reset mix</button><button id="swap"><svg aria-hidden="true"><use href="#switch"></use></svg>Swap styles</button><button id="notes" aria-expanded="false" aria-controls="notesBox"><svg aria-hidden="true"><use href="#info"></use></svg>Source notes</button><button id="shareMix"><svg aria-hidden="true"><use href="#chain"></use></svg>Copy link</button></div>
+<div id="notesBox" hidden><div id="megaNotes" hidden></div><div id="classicNotes"><p id="fieldNote"></p><p id="accentNote"></p><p id="formNote"></p><p id="markNote"></p></div></div>
 </div>
 <div class="brief"><div class="row"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#pencil"></use></svg>Pattern prompt</h3><button class="iconbutton" id="copy" title="Copy prompt and colours" aria-label="Copy prompt and colours"><svg aria-hidden="true"><use href="#copyicon"></use></svg></button></div><p id="prompt"></p></div>
 <div class="task"><div class="row"><h3 class="label" style="margin:0"><svg aria-hidden="true"><use href="#scissors"></use></svg>Creative challenge</h3><span class="timing" id="minutes"></span></div><p id="challenge"></p></div>
@@ -702,8 +755,8 @@ function dailyMix(n){
  const m=([0,6,4,7,10,2,11,3,5,1,8,9][n%12]+Math.floor(n/60)*5)%12
  return {day:n,a,b,m,w,pal:-1}
 }
-function mixKey(m){return (m.old?"v1.":"")+[m.day,m.a,m.b,m.m,m.w,m.pal].join('.')}
-function parseKey(key){
+function mixKey(m){if(m.mega)return megaID(m);return (m.old?"v1.":"")+[m.day,m.a,m.b,m.m,m.w,m.pal].join('.')}
+function parseKey(key){if(key.startsWith("m."))return megaRead(key);
  const old=key.startsWith("v1.")
  if(old)key=key.slice(3)
  if(!/^\d{1,3}(\.\d{1,2}){4}\.(-1|\d{1,2})$/.test(key))return null
@@ -975,7 +1028,7 @@ function figurative(canvas,m,p,fine=true){
 
 // A repeat is a set of curved spines with two independently changing edges.
 // Every mark is placed in the local coordinates of its host curve.
-function mixedPrint(canvas,m,p,fine=true){
+function mixedPrint(canvas,m,p,fine=true){if(m.mega)return megaPrint(canvas,m,p,fine);
  if(m.old)return figurative(canvas,m,p,fine)
  const ctx=canvas.getContext('2d'), {sin,cos,PI,abs,min,max,sqrt,pow,floor}=Math,T=2*PI,U=1000
  const [K,W,A,B,C,D]=p,{a,b,m:f,w}=m
@@ -1353,7 +1406,7 @@ const FIRSTS=[
  'On a length of linen, hinge a few plates of colour together. Give them acres of bare cloth, then scratch a furious line through every joint. Let the hard edges wobble into soft, translucent flutes.',
  'For a pleated skirt, peel one curve from another. Bend parallel lines around the gap until it seems to breathe. Tear through the illusion like a pasted street poster and slide the reflections out of step.'
 ]
-function makeMix(m){
+function makeMix(m){if(m.mega)return megaText(m);
  if(m.old)return figurativeText(m)
  const day=DAYS[m.day],wild=MEDIA[m.w],seed=mixSeed(m),shape=GESTURE[m.m]
  const src=[STYLES[m.a][0],STYLES[m.b][0],cap(MOTIFS[m.m]),wild[0]]
@@ -2133,6 +2186,588 @@ function trinket(ctx,id,p){
  ctx.restore()
 }
 
+
+const megaWords={
+ seed:[
+  ['Lotus','The pits in a lotus pod gather like pools of shadow on a tilted plane.','Dot a wet patch of turquoise with indigo. Tip the paper until two shadows meet.'],
+  ['Poppy','Tiny gaps beneath the poppy’s crown turn a solid rim into a broken line.','Lay a strip of paper over a red wash. Flick ink along its edge, leaving three little gates.'],
+  ['Milkweed','A split seam releases a cloud of silk, each fine line weighted at one end.','Draw a tight seam in charcoal. Drag the dust out with a fingertip and anchor each wisp in pink.'],
+  ['Honesty','The papery discs of honesty hold the light even where their edges overlap.','Trace a coin through thin paper in three places. Give the shared slivers a wash of apricot.'],
+  ['Star anise','Each pointed pocket cradles a dark oval, a soft beat inside a sharp one.','Fold a scrap into points and print its edge in rust. Nest a single glossy black mark in each angle.'],
+  ['Pea','A row of peas presses a rhythm of humps and little valleys into a single skin.','Draw a line over a row of fingertips. Shift your hand and repeat in a colour that makes it hum.'],
+  ['Maple keys','Two papery wings share a hinge, pulling a fine spray of lines in opposite directions.','Pivot a ruler round one dot. Fan out six lines, then colour the widest gap with cobalt.'],
+  ['Pine cone','One scale slips beneath the next, leaving a staggered path of dark crescents.','Dip a spoon rim in paint and rock it along a curve. Slip a second row into the gaps.']
+ ],
+ cell:[
+  ['Pearl chains','A string of round marks can turn a corner more softly than a continuous stroke.','Dip the blunt end of a pencil in ink. Walk a trail of dots round a bend until the ink runs out.'],
+  ['Paired rods','Two short strokes lean together and trap a thin blade of light between them.','Hold two pencils in one hand and draw short strokes. Fill just the widening gaps in lemon yellow.'],
+  ['Comma trails','A swollen head and a fine tail give even a tiny curved mark a direction of travel.','Press a loaded brush down and twist as you lift. Turn the page a little after every third mark.'],
+  ['Spirals','A coil packs a long line into a small space, with the tightest turns holding the darkest tone.','Start a coil with a loose wrist. Tighten each turn until the ink closes up, then reverse in orange.'],
+  ['Clusters','A crowd of uneven dots leaves little angular islands of bare paper.','Pack a patch of paper with purple fingerprints. Pick out five of the spaces they leave in lime.'],
+  ['Wavy threads','Two rippling threads drift in and out of step, opening little pockets of air.','Drag a length of wool through paint and lay it down in waves. Print its faintest echo beside it.'],
+  ['Bent chains','A change of angle in a chain makes a soft line suddenly feel jointed.','Draw linked dashes with the edge of a rubber. At every bend, swap a long mark for three short ones.'],
+  ['Tetrads','Four rounded marks almost touching can make a fifth shape appear at the centre.','Press four dots round a gap. Trace the gap, enlarge it twice and turn it on its side.']
+ ],
+ shell:[
+  ['Beaded halo','An edging of bright beads lets a dark shape dissolve into the space around it.','Cut an uneven hole in scrap paper. Stipple round the inside rim and lift the paper away.'],
+  ['Facets','A shell of little flat planes makes a curve flicker between light and shade.','Crumple a sheet, open it out and follow six creases. Fill alternate planes with two shades of blue.'],
+  ['Long rays','Fine strokes radiating from a small core can pull a whole field of colour outwards.','Pull wet ink outwards with the corner of a card. Let the longest streak cross into another colour.'],
+  ['Scalloped rim','A series of shallow arcs gives the edge of a rounded form a second, smaller pulse.','Roll a curved scrap along a torn edge and trace each turn. Flood the shallowest dip with scarlet.'],
+  ['Helix','A twisting band hides and reveals the same strip of colour in quick succession.','Twist a strip of paper and draw only the parts that catch the light. Link them with a violet wash.'],
+  ['Double shell','One contour tucked inside another makes a narrow channel that swells and pinches shut.','Trace a wet ring twice, once from memory. Feed a drop of ink into the widest part of the channel.'],
+  ['Soft fringe','A haze of short filaments can soften a hard outline until it seems to breathe.','Rub a dark patch with the side of a pencil. Comb its edge into the white with a dry brush.'],
+  ['Knotted crown','Loops bunched along a rim make tiny dark knots where their paths cross.','Scrawl loose loops round a thumbprint. Thicken only the crossings, then cut a path through in chalk.']
+ ],
+ leaf:[
+  ['Ginkgo','A ginkgo leaf spreads a fine fan of veins around a sudden dip in its outer edge.','Draw ten strokes from one point, leaving a gap in the middle. Tear a notch into that gap.'],
+  ['Fern','Each smaller branch repeats the sweep of the main stem at a slightly different angle.','Draw one long curve, then tuck five smaller versions along it. Reverse the direction in bright green.'],
+  ['Eucalyptus','Alternating ovals turn on a fine stem, shifting from broad pools of colour to narrow slits.','Print with a flat brush, turning it from face to edge. Let the last sliver start the next row.'],
+  ['Monstera','Openings in a broad blade pull the background colour deep into the middle of the shape.','Tear slits in a patch of dark paper. Slide a hot colour underneath and coax it out through the gaps.'],
+  ['Willow','The weight of a long, tapering blade draws a graceful dip into a hanging line.','Hold a brush at the very end. Let it swing in slow arcs and lift to a thread at the bottom.'],
+  ['Oak','The rounded lobes of an oak leaf push out against the deep cuts between them.','Trace a rolling edge in soft pencil. Push every other hollow deeper with the corner of a rubber.'],
+  ['Palm','A broad sweep breaks into long, narrow strips that all lean into the same wind.','Cut a fringe in a scrap of paper. Fan it across wet colour and press down to catch the gaps.'],
+  ['Nasturtium','Veins radiate from an off-centre point, dividing a round surface into unequal wedges.','Put a pinprick of gold near the edge of a painted circle. Draw lines through it from far outside.']
+ ],
+ glyph:[
+  ['@ At sign','A small loop almost escapes a larger one where the outer stroke swings free.','Draw a loop inside a loop without lifting your hand. Stretch the exit stroke into the next repeat.'],
+  ['# Hash','Two pairs of crossing strokes fence off a tiny patch of silence.','Cross four strips of coloured paper. Trace the space they trap, then let one side of it sag.'],
+  ['</> Code','Two sharp angles lean towards a slanting stroke that seems to hold them apart.','Make a fold in a zigzag. Slide one half along the crease and paint the sliver that appears.'],
+  ['{ } Braces','A pair of mirrored curves pinches the empty space between them at the waist.','Paint a wavering line along a fold. Close the paper, press one spot firmly and open it again.'],
+  ['+ Plus','Four short arms hold each other in balance until one begins to grow.','Cross two strokes in different colours. Tug one wet end into a hook and repeat with a shorter pull.'],
+  ['01 Binary','A hollow and a stroke alternate like open and closed beats in a rhythm.','Tap out a rhythm with a pencil. Give each sound a dash and each pause an opening in the ink.'],
+  ['* Asterisk','Several short strokes crossing at one point leave a dense knot and a spray of fine tips.','Lay three coloured threads across one spot. Trace their shadows, moving the light after each pass.'],
+  ['>_ Cursor','A sharp turn followed by a low horizontal stroke leaves the eye poised for the next mark.','Make a row of angled strokes. Drop the last one below the line and let it trail into a long curve.']
+ ]
+}
+
+const megaKeys=['seed','cell','shell','leaf','glyph','a']
+const megaLabels=['Seed pods','Bacteria','Viruses','Leaves','Digital symbols','Art style']
+const megaPal=[
+'181537 FFF6D5 F73F69 FFBC19 355CFA 41DDAC',
+'391336 FFEECD F5472B FAA7BF F1BC23 22A393',
+'1B2754 FBEAD5 EC5623 F3C80D 20AEB3 F583CA',
+'21192A FFFBE5 F44097 D0FC36 FE6728 8B73FC',
+'2C143C FAE9CD E92834 2063ED FFE03F EB78AE',
+'131124 FFFCF2 F33F2C C3B4FF 1876FC FFB501',
+'162A3A FAF1DB E25136 859C8D EAA922 E4948E',
+'211835 FFFBFA EA2B50 5AC9E8 A98AFF FFCA22',
+'102843 FFF0C8 FF5751 FFC833 05C8A2 F698C9',
+'162844 FFF2C8 FB482F 3774DD FFCA21 58C49E',
+'0A3038 FFF2CD 1AA18C ECA430 E95C45 E596C3',
+'172846 F8EACE EE3246 FDC800 197B8A B993FF',
+'3D1167 FFF7C6 FF3279 B5EF43 FD7833 38DEDB',
+'172751 FBF0D2 FC746B 19D5BB F9C228 8967F3',
+'342637 FADDB6 47A999 F7A430 E94F38 838DE9',
+'30204A FFF1DB 3ABFA8 FE749C FAD63A 7CA8FC',
+'1B292E F6F4D7 ED3528 32948F FFC344 E79965',
+'251D50 FFECCF FF4169 FFA638 66DCBE 9879F2',
+'212343 FFE9C1 D93846 58BDA1 F4A91E 88B4F4',
+'162738 FDF0C9 E0482E 319D94 F4B71D A6BD9E'
+].map(s=>s.split(' ').map(c=>'#'+c))
+const megaHead='Electric Signal Velvet Acid Cobalt Lunar Tangled Atomic Soft Paper Hidden Salt Liquid Quiet Solar Amber Violet Coral Sugar Indigo Glass Wild Neon Silver Scarlet Echo Shifting Polar Broken Jazz Honey Spiral'.split(' ')
+const megaTail='Orchard Drift Circuit Lace Tide Static Chorus Pulse Canopy Current Garden Bloom Corona Mesh Rain Reef Dusk Fountain Flock Field Dance Veil Ribbon Halo Pool Whorl Constellation Filament Tidepool Kite Glade Lagoon'.split(' ')
+const megaPlan=(()=>{
+ const first=[[0,0,0,0,0,8],[2,2,1,4,1,5],[4,4,6,1,3,19],[3,3,2,3,5,12],[7,6,5,7,7,13],[6,7,3,5,2,18],[1,1,7,2,6,0],[5,5,4,6,4,7]]
+ let used=new Set(first.map(ar=>ar.join())),rnd=randomiser(172001)
+ const order=first.slice()
+ function deck(n){
+  let d=Array.from({length:n},(_,j)=>j)
+  for(let i=n-1;i>0;i--){let j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+  return d
+ }
+ let stacks=[[],[],[],[],[],deck(20).filter(i=>!first.some(t=>t[5]===i))]
+ while(order.length<365){
+  let picks=stacks.map((q,j)=>{if(!q.length)q.push(...deck(j===5?20:8));return q.pop()})
+  while(used.has(picks.join()))picks[2]=(picks[2]+1)%8
+  order.push(picks);used.add(picks.join())
+ }
+ return order
+})()
+function dailyMega(day){
+ const [seed,cell,shell,leaf,glyph,a]=megaPlan[day]
+ return {mega:true,day,seed,cell,shell,leaf,glyph,a,pal:-1}
+}
+function megaID(m){return 'm.'+[m.day,...megaKeys.map(k=>m[k]),m.pal].join('.')+(m.flow===undefined?'':'.'+m.flow)}
+function megaRead(s){
+ if(!/^m\.\d{1,3}(?:\.[0-7]){5}\.\d{1,2}\.(?:-1|\d{1,2})(?:\.\d{1,3})?$/.test(s))return null
+ const [day,seed,cell,shell,leaf,glyph,a,pal,flow]=s.slice(2).split('.').map(Number)
+ return day<365&&a<20&&pal<20&&(flow===undefined||flow<=100)?{mega:true,day,seed,cell,shell,leaf,glyph,a,pal,...(flow===undefined?{}:{flow})}:null
+}
+const megaPress=[
+ 'Enlarge the dots until they touch.','Alternate broad stripes with fine ones.','Keep the torn edges of the first layer.','Let a spray of ink escape the outline.','Scratch through the last wet layer.','Bend the stripes until they shimmer.','Leave most of the cloth untouched.','Pull speed lines through one fold.','Let the longest curve turn back on itself.','Break the rhythm with flat half circles.','Step the light out in fans of gold.','Splice the pieces back in the wrong order.','Melt the colours into rippling bands.','Let zigzags skip between the gaps.','Slide one facet out of alignment.','Make one tiny detail impossibly large.','Cut a bold diagonal across the cloth.','Build the shadows from scattered dots.','Answer each gesture with a reflected one.','Let the cuts shine through the ink.'
+]
+function megaText(m){
+ const {day,seed,cell,shell,leaf,glyph,a,pal}=m
+ const v=megaKeys.map(k=>m[k]),o=megaPlan[day]
+ const num=v.reduce((n,t)=>31*n+t+1,day+1)>>>0
+ const changed=v.some((n,j)=>n!==o[j])
+ const head=changed?(glyph*5+a+cell)%32:day<4?day:(day%32+Math.floor(day/32)*7)%32
+ const tail=changed?(seed*4+leaf+shell*3)%32:(head+5*Math.floor(day/32))%32
+ let title=megaHead[head]+' '+megaTail[tail]
+ const src=megaKeys.map(k=>k==='a'?STYLES[a][0]:megaWords[k][m[k]][0])
+ const base=['hollows in a lotus pod','ribs of a poppy head','split seam of a milkweed pod','paper discs of honesty','folds of star anise','curve of an open pea pod','twin wings of a maple key','scales of a pine cone'][seed]
+ const lines=['strings of pearls','short paired strokes','trails of commas','tiny coils','islands of dots','wavering threads','elbowed chains','groups of four dots'][cell]
+ const trim=['a rim of beads','a faceted skin','long, thin rays','a scalloped hem','a twisting braid','a double outline','a soft fringe','loops of knotted thread'][shell]
+ const veins=['a ginkgo fan','a fern frond','a spray of eucalyptus','a split monstera leaf','a willow arc','a lobed oak leaf','a palm fan','a nasturtium wheel'][leaf]
+ const code=['the curl of an @','a crooked hash grid','a pair of code brackets','a pair of curling braces','a cross of four stitches','a flicker of ones and zeros','a six-pointed asterisk','a blinking cursor'][glyph]
+ const item=FORMATS[num%FORMATS.length]
+ let text=[
+ 'For '+item+', stretch the '+base+' into '+veins+'. Give it '+trim+'. Thread '+lines+' through the gaps until they form '+code+'. '+megaPress[a],
+ 'Draw '+code+' so slowly that it starts to resemble '+veins+'. Fill the spaces with '+lines+'. Give the '+base+' '+trim+' and let the repeat spill across '+item+'. '+megaPress[a],
+ 'Print the '+base+' twice on '+item+'. Slip '+veins+' between the layers. Let '+lines+' gather into '+trim+'. Hide '+code+' in the join. '+megaPress[a],
+ 'Take a line from '+veins+' for a walk across '+item+'. Where it meets the '+base+', let it divide into '+lines+'. Use '+code+' to break through '+trim+'. '+megaPress[a],
+ 'Cut '+veins+' from folded paper. Pierce the fold with '+lines+' and open it out over the '+base+'. Print the shadows on '+item+'. Give '+code+' '+trim+'. '+megaPress[a],
+ 'Imagine '+item+' seen through a magnifying glass. Enlarge the '+base+' until '+veins+' fits inside. Frame it with '+trim+' and turn '+lines+' into '+code+'. '+megaPress[a],
+ 'On '+item+', leave a gap shaped like '+code+'. Pull '+lines+' through it, borrowing the rhythm of the '+base+'. Wrap '+veins+' around '+trim+'. '+megaPress[a],
+ 'Give '+veins+' '+trim+'. Turn it over and trace the overlap with '+lines+'. Let a single stroke of ink carry the '+base+' into '+code+' on '+item+'. '+megaPress[a]
+ ][(day+seed*3+glyph+2*leaf)%8]
+ const first=[
+  'On a silk scarf, let the hollows of a lotus pod pull a ginkgo fan into a spiral. Run tiny beads along the rim. Follow a chain of dots into the veins until the curl of an @ is almost lost in the fold.',
+  'Pull a milkweed seam open across a satin lining. Send a trail of commas down a willow curve. Break the surface into facets and stretch the lines of a hash through them until the cloth seems to ripple.',
+  'Cut a star into a dark block. Let each fold open into a fern, then fray the edges to a soft fringe. Cluster pinpricks of light inside two curling braces. Print the second layer a little off centre.',
+  'Overlap paper discs of honesty on a velvet cushion. Split the edges into broad lobes and draw out fine rays. Wind tiny coils into the gaps until ones and zeros drift through the colour.'
+ ]
+ if(!changed&&day<4)text=first[day]
+ let k=megaKeys[(day+(changed?num%5:0))%5]
+ return {...DAYS[day],title,src,text,ch:[10,megaWords[k][m[k]][2]],s:num,mix:{...m},p:megaPal[pal<0?a:pal]}
+}
+
+// Periodic displacement moves every colour, vein and stitch together. Use the
+// same field at thumbnail size and at 2400 px. Sample across opposite edges.
+function printFlow(canvas,m){
+ const power=(m.flow??48)*.01
+ if(!power)return
+ const n=canvas.width,c=canvas.getContext('2d'),source=c.getImageData(0,0,n,n),data=source.data
+ const out=c.createImageData(n,n),d=out.data,F=Math.PI*2,phase=(m.day*17+m.seed*5+m.leaf*7+m.glyph*3+m.cell+3)*.375
+ const frq=88,span=frq+1,xx=new Float64Array(span*span),yy=new Float64Array(span*span)
+ const {sin,cos,floor}=Math
+ for(let y=0;y<=frq;y++)for(let x=0;x<=frq;x++){
+  let s=x*F/frq,t=y*F/frq,k=y*span+x
+  let u=s+power*(.58*sin(2*t+phase)+.23*sin(3*t-phase)+.31*sin(t-.3*phase))
+  let v=t+power*(.55*cos(2*u+phase)+.29*sin(u-phase)+.15*cos(3*u+1.3*phase))
+  u+=power*(.23*sin(2*v-1.4*phase)+.115*cos(4*v+phase))
+  xx[k]=(u-s)*n/F;yy[k]=(v-t)*n/F
+ }
+ for(let j=0;j<n;j++){
+  let fy=j*frq/n,b=floor(fy),v=fy-b,base=b*span
+  for(let i=0;i<n;i++){
+   let fx=i*frq/n,a=floor(fx),u=fx-a,k=base+a,l=k+span
+   let x=i+(1-v)*((1-u)*xx[k]+u*xx[k+1])+v*((1-u)*xx[l]+u*xx[l+1])
+   let y=j+(1-v)*((1-u)*yy[k]+u*yy[k+1])+v*((1-u)*yy[l]+u*yy[l+1])
+   if(x<0)x+=n;else if(x>=n)x-=n
+   if(y<0)y+=n;else if(y>=n)y-=n
+   const t=floor(y),s=floor(x),r=x-s,q=y-t,pix=4*(j*n+i)
+   let z=4*(t*n+s),z1=z+(s===n-1?4-4*n:4),z2=z+(t===n-1?4*n*(1-n):4*n),z3=z2+z1-z
+   for(let h=0;h<3;h++)d[pix+h]=(1-q)*((1-r)*data[z+h]+r*data[z1+h])+q*((1-r)*data[z2+h]+r*data[z3+h])
+   d[pix+3]=255
+  }
+ }
+ c.putImageData(out,0,0)
+}
+
+// Mega Mix. All contours live on a 1000-unit repeating square.
+// The seed pockets, filaments and printed edge share one local coordinate system.
+function megaPrint(canvas,m,p,fine){
+ const c=canvas.getContext('2d'),{PI,sin,cos,sqrt,atan2,abs,pow,max,min,floor}=Math,TAU=2*PI
+ const [K,W,A,B,C,D]=p,{a,day,seed,cell,shell,leaf,glyph}=m
+ const key=day*7919+a*439+seed*71+17
+ const bg=[B,K,W,K,W,W,W,W,K,W,K,W,K,K,B,C,W,K,K,W][a],contrast=bg===W?K:W
+ const reduced=a===6,strong=a===19||a===7
+ const scale=canvas.width/1000,clr=j=>p[2+((j%4+4)%4)]
+ const lineInk=q=>q===K?W:K
+ const pairs=(n,fn)=>Array.from({length:n},(_,k)=>fn(k/n,k))
+ const samples=(n,fn)=>Array.from({length:n+1},(_,k)=>fn(k/n,k))
+ const polar=(t,r)=>[r*cos(t),r*sin(t)]
+ const vec=(x,y,r,angle)=>[x+cos(angle)*r,y+sin(angle)*r]
+ function at(x,y,t,s,fn,h=s){c.save();c.translate(x,y);c.rotate(t);c.scale(s,h);fn();c.restore()}
+ function apply(col,outline,width=1.8){
+  if(col){c.fillStyle=col;c.fill()}
+  if(outline){c.strokeStyle=outline;c.lineWidth=width;c.stroke()}
+ }
+ function path(pts,fill,line,width,closed=!!fill){
+  c.beginPath();for(let v of pts)c.lineTo(v[0],v[1]);if(closed)c.closePath();apply(fill,line,width)
+ }
+ function pen(arr,col,w=1.6){path(arr,null,col,w)}
+ function dot(x,y,r,f,h=r,t=0,l=null,w=1.5){
+  c.beginPath();c.ellipse(x,y,abs(r),abs(h),t,0,TAU);apply(f,l,w)
+ }
+ function petal(x,y,dir,L,h,bend,col,ink,sz=1.4){
+  at(x,y,dir,1,()=>{
+   c.beginPath();c.moveTo(0,0);c.bezierCurveTo(.37*L,bend-h*1.47,.74*L,-h*.92,L,0)
+   c.bezierCurveTo(.56*L,h*.91,.34*L,bend+h*1.38,0,0);apply(col,ink,sz)
+  })
+ }
+ function ring(n,fn,phase=0){for(let i=0;i<n;i++)fn(i*TAU/n+phase,i)}
+ function wrap(x,y,extent,turn,sc,code,fn){
+  const d=extent*sc
+  for(let X=x-floor(x/1000)*1000-1000;X<1000+d;X+=1000)if(X>=-d)
+   for(let Y=y-floor(y/1000)*1000-1000;Y<1000+d;Y+=1000)if(Y>=-d)
+    at(X,Y,turn,sc,()=>fn(randomiser(code)))
+ }
+ function yarn(f,n,t0,t1,col,width=1.4){
+  pen(samples(n,u=>f(t0+(t1-t0)*u)),col,width)
+ }
+ function capsule(x,y,theta,s,ink,sec){
+  at(x,y,theta,s,()=>{
+   switch(cell){
+    case 0:dot(0,0,4.5,ink);dot(-1,0,1.7,sec);break
+    case 1:for(let q of [-1,1])pen([[-3.2,2.6*q],[3.2,2.6*q]],ink,3.7);break
+    case 2:dot(-2,-1,3.9,ink,2.9);pen([[-2,-2],[.7,-2],[3,-.6],[4,2],[3,4],[1,4.6]],ink,1.9);break
+    case 3:pen(samples(17,u=>polar(11*u,1+5*u)),ink,1.85);break
+    case 4:for(let [X,Y,Z] of [[-3,1,2.6],[1,-3,3.1],[3,1,1.9],[0,4,2.2]])dot(X,Y,Z,ink);break
+    case 5:pen(samples(13,t=>[14*t-7,2.8*sin(t*TAU)]),ink,2.3);break
+    case 6:pen([[-5,1.6],[0,-2.4],[5,1.6]],ink,3.5);break
+    case 7:for(let u of [-2.8,2.8])for(let v of [-2.8,2.8])dot(u,v,2.22,ink);break
+   }
+  })
+ }
+ function chain(f,n,s,col,other,start=0,end=1){
+  for(let i=0;i<n;i++){
+   let t=start+(end-start)*(i+.5)/n,xy=f(t),z=f(t+.002)
+   capsule(...xy,atan2(z[1]-xy[1],z[0]-xy[0]),s*(.66+.45*sin(i*PI/n)),col,other)
+  }
+ }
+ // Turn the symbol into pen strokes. A curl can replace a vein or enclose a pocket.
+ function sign(x,y,t,s,col,second){
+  at(x,y,t,s,()=>{
+   let L=(v,w=2.35,ink=col)=>pen(v,ink,w)
+   switch(glyph){
+    case 0:
+     L(samples(34,u=>polar(-.7-u*10,13-9*u)),2.3)
+     L([[3.7,-4],[3.5,3],[5,5],[7,4.5]],2);dot(-1,.45,2.25,second);break
+    case 1:
+     for(let z of [-1,1]){L([[z*4+2,-12],[z*4-3,12]],2.7);L([[-10,z*4+1],[10,z*4-1]],2.7)}
+     dot(0,0,1.83,second);break
+    case 2:L([[-6,-7],[-13,0],[-6,7]]);L([[6,-7],[13,0],[6,7]]);L([[4,-10],[-4,10]],2.9,second);break
+    case 3:
+     for(let d of [-1,1])at(0,0,0,d,()=>{c.beginPath();c.moveTo(2,-13);c.bezierCurveTo(12,-15,2,-1,12,0);c.bezierCurveTo(2,1,12,15,2,13);apply(null,col,2.6)},1)
+     dot(0,0,2.4,second);break
+    case 4:L([[0,-11],[0,11]],4);L([[-11,0],[11,0]],4);dot(0,0,2.2,second);break
+    case 5:dot(-5,0,4.6,null,8,0,col,2.9);L([[3,-4],[8,-8],[8,8]],3);break
+    case 6:ring(6,q=>L([[0,0],polar(q,11)],3.5));dot(0,0,3.3,second);break
+    case 7:L([[-10,-9],[1,-1],[-10,6]],3.2);L([[2,9],[13,9]],3.3);break
+   }
+  })
+ }
+ // The printing language changes the treatment inside each silhouette.
+ function screen(coords,col,secondary,alt,rnd){
+  if(reduced)return
+  let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity
+  for(let [x,y] of coords){xmin=min(xmin,x);xmax=max(xmax,x);ymin=min(ymin,y);ymax=max(ymax,y)}
+  const d=xmax-xmin,h=ymax-ymin,x=(xmin+xmax)/2,y=(ymin+ymax)/2
+  c.save();path(coords,null,null,0,true);c.clip()
+  const P=secondary,Q=alt
+  function box(x,y,w,h,q){c.fillStyle=q;c.fillRect(x,y,w,h)}
+  switch(a){
+   case 0:case 17:{
+    const step=a===0?11:8
+    for(let i=xmin;i<xmax+step;i+=step)for(let j=ymin;j<ymax+step;j+=step){
+     const o=a===17?rnd()*6:0
+     dot(i+o,j-o,1.1+(a===0?3.1:2.1)*(.5+.5*sin(i*.023+j*.018)),a===0?P:rnd()>.5?P:Q)
+    }break}
+   case 1:case 10:case 7:{
+    let n=a===10?18:a===7?28:11
+    for(let i=0;i<n;i++){
+     let u=xmin+d*i/n
+     path([[x,ymax],[u,ymin],[u+(a===7?rnd()*.9:a===10?.25:.5)*d/n,ymin]],i%3?P:Q)
+    }break}
+   case 2:case 4:case 19:{
+    for(let i=0;i<(a===2?6:14);i++){
+     let u=xmin+rnd()*d,v=ymin+rnd()*.42*h
+     let w=a===19?2+rnd()*3:2+rnd()*17
+     const tip=[u+d*(a===4?.46:.25),v+h*(.45+rnd()*.46)]
+     path([[u,v],[u+w,v-4],tip],i%4?P:Q)
+     if(a!==19)for(let k=0;k<5;k++)pen([[u+rnd()*w,v-rnd()*22],tip],P,1+rnd()*1.3)
+    }break}
+   case 3:case 8:case 12:case 5:{
+    const count=a===8?3:a===3?5:a===5?17:6
+    for(let i=0;i<count;i++){
+     const w=a===8?2:a===5?d/count*.56:a===3?5:d/count*.74
+     const f=u=>[xmin+d*((i+.5)/count+.13*sin(u*6+i*.21)+.03*cos(9*u+i*.66)),ymin+h*u]
+     yarn(f,32,0,1,a===5?P:i%2?P:Q,w)
+    }break}
+   case 9:case 15:dot(x,y,d*.33,P);dot(x+d*.12,y-h*.12,d*.17,Q)
+    if(a===9)box(xmin,y,d,h*.14,Q)
+    else dot(x+d*.18,y-h*.21,d*.1,col)
+    break
+   case 11:case 13:
+    for(let j=0;j<14;j++){
+     const u=xmin+d*rnd(),v=ymin+h*rnd()
+     if(a===13)yarn(t=>[u+34*t,v+sin(t*13)*6],15,0,1,j%3?Q:P,3.6)
+     else sign(u,v,rnd()*2,rnd()*1.55+.75,j%2?P:Q,col)
+    }break
+   case 14:case 16:for(let j=0;j<6;j++)path([[xmin,ymin+j*.21*h],[xmax,ymin+(j-1)*.21*h],[x+d*.23,ymin+j*.21*h]],j%2?P:Q);break
+   case 18:for(let j=-2;j<=2;j++)for(let k=-3;k<=3;k++)dot(x+j*29,y+k*32,4.6,(k+j)%2?P:Q,9,(j+k)%2?.52:-.52)
+  }
+  c.restore()
+ }
+ function frond(rnd,i){
+  const L=245+rnd()*121,fl=i%2?-1:1,tilt=(rnd()-.42)*1.2
+  const leafInk=strong&&i%3?K:clr(i+2),ink=leafInk===bg?contrast:leafInk,opp=lineInk(ink)
+  const V=clr(i+3)===ink?A:clr(i+3),wash=i%2?W:K
+  function mid(t,u=0){return [L*t,L*(.19*sin(t*3.7+tilt)-.19*sin(tilt))*fl+u]}
+  function shade(pts,col,v,q){
+   path(pts,col,ink===bg?contrast:K,1.8)
+   screen(pts,col,v,q,rnd)
+  }
+  pen(samples(35,u=>mid(u)),opp,5)
+  if(leaf===0||leaf===6||leaf===7){
+   const palm=leaf===6,wheel=leaf===7,arc=wheel?2.98:palm?1.45:1.21
+   let [bx,by]=mid(wheel?.61:.57)
+   const edge=(t,s=1)=>{
+    const bend=t*arc+tilt*.5
+    const ripple=1-(wheel?.06:.04)*cos(27*t)+.033*sin(51*t)
+    let l=L*(palm?.61:wheel?.40:.47)*ripple*(1-(wheel||palm?0:.24*Math.exp(-120*t*t)))
+    return vec(bx,by,s*l,bend+.24*(1-s)*fl)
+   }
+   const org=[bx,by]
+   if(!palm){
+    const blade=[org,...samples(140,u=>edge(u*2-1))]
+    shade(blade,ink,V,opp)
+    if(!reduced)path([org,...samples(62,u=>edge(-.95+u*.78,.98))],V)
+   }
+   let rays=wheel?31:palm?17:22
+   for(let j=0;j<rays;j++){
+    let t=(j+.5)*2/rays-1,rc=u=>edge(t,u)
+    if(palm){
+     const head=rc(1)
+     petal(bx,by,atan2(head[1]-by,head[0]-bx),Math.hypot(head[0]-bx,head[1]-by),10+rnd()*6,fl*24,j%3?ink:V,K)
+    }
+    yarn(rc,18,.02,.977,j%4?opp:W,j%4?1.5:3.2)
+    if(j%4===1){chain(rc,6,.61,j%3?K:W,ink,.42,.88)}
+   }
+   if(!palm)pen(samples(143,u=>edge(u*2-1,.94)),opp,2.1)
+   dot(bx,by,11.5,opp);sign(bx,by,0,.65,ink,V)
+   pen(samples(21,u=>mid(u*.57)),ink,6)
+  }else if(leaf===1||leaf===2){
+   const n=leaf===1?13:5
+   for(let j=0;j<n;j++)for(let q of [-1,1]){
+    let u=.13+.76*j/n+.033*q,[x,y]=mid(u)
+    const ll=L*(.1+.22*sin((u+.11)*PI)),g=q*(.88+.41*(1-u))+.32*cos(3.7*u+tilt)*fl
+    const col=j%4===1?V:ink
+    if(leaf===1){
+     petal(x,y,g,ll,10+3*(1-u),q*15,col,opp,1.2)
+     pen([[x,y],vec(x,y,.74*ll,g+.16*q)],opp,1)
+    }else{
+     let z=vec(x,y,ll*.58,g)
+     dot(...z,ll*.61,col,.41*ll,g,opp,1.6)
+     pen([[x,y],vec(x,y,ll,g)],opp,1.7)
+     if(j%2===0)sign(...z,g,1.16,opp,col)
+    }
+   }
+   pen(samples(28,u=>mid(u)),K,3)
+   chain(u=>mid(u),11,.73,W,ink,.14,.88)
+  }else{
+   let side=(t,q,s=1)=>{
+    let angle=fl*.66*cos(3.7*t+tilt)
+    let w=pow(max(0,sin(t*PI)),.74)*L*(leaf===4?.097:leaf===5?.23:.31)
+    if(leaf===3)w*=1-.72*pow(.5+.5*cos(t*29+.78*q),6)
+    if(leaf===5)w*=.69+.31*sin(t*32+.76*q)
+    const [x,y]=mid(t)
+    return vec(x,y,w*s*q,angle+PI/2)
+   }
+   let pts=[...samples(87,u=>side(u,1)),...samples(87,u=>side(1-u,-1))]
+   shade(pts,ink,V,opp)
+   if(leaf!==4)path([...samples(60,u=>side(u,-1,.97)),...samples(29,u=>mid(1-u))],V)
+   for(let j=1;j<13;j++){
+    const t=.071*j
+    for(let q of [1,-1])pen([mid(t*.91),side(t,q,.91)],opp,leaf===4?1:1.8)
+    if(leaf===3&&j%2===0)dot(...side(t,1,.5),7,bg,11,-.48)
+   }
+   yarn(u=>mid(u),36,0,1,opp,3)
+   chain(u=>side(u,-1,.33),14,.79,opp,ink,.14,.85)
+  }
+ }
+ function pod(rnd,i){
+  const rouge=clr(i),u=rouge===bg?contrast:rouge,v=clr(i+1),z=clr(i+2)
+  const low=lineInk(u),tint=(a===6?W:v),P=seed===5||seed===2||seed===6
+  const phase=rnd()*TAU,elong=seed===3?.82:seed===7?.73:seed===1?.84:1
+  let ratio=P?.51:elong
+  const r0=(t)=>{
+   let n=1+.047*sin(3*t+phase)+.053*cos(2*t+.85)+.023*sin(t*9+.55)
+   if(seed===1)n+=.056*cos(12*t)
+   if(seed===4)n+=.213*cos(8*t)
+   if(seed===6)n+=.16*cos(2*t)
+   if(seed===5)n+=.055*sin(8*t)
+   return 120*n
+  }
+  function xy(t,k=1){
+   let r=r0(t)*k
+   let x=r*cos(t)*(P?1.41:ratio),y=r*sin(t)*(P?ratio:1)
+   if(P)y+=sin(x*.016)*x*.33
+   if(seed===2)y+=x*.09
+   return [x,y]
+  }
+  const edge=r=>samples(136,t=>xy(TAU*t,r))
+  const dark=bg===K?W:K
+  // Perimeter and interior follow the same undulation.
+  if(shell===1){
+   let n=14
+   ring(n,(t,j)=>path([xy(t,.89),xy(t,1.29),xy(t+PI/n,1.48),xy(t+TAU/n,1.19),xy(t+TAU/n,.84)],j%2?z:tint,K,2))
+  }else if(shell===3){
+   ring(19,(t,j)=>{
+    dot(...xy(t,1.065),23,K)
+    dot(...xy(t,1.065),20,j%2?v:z)
+    dot(...xy(t,1.096),9,u)
+   })
+  }else if(shell===5){
+   path(edge(1.26),tint,K,2.1)
+   path(edge(1.18),K,W,2)
+   path(edge(1.11),u,tint,2.3)
+   chain(t=>xy(t*TAU,1.19),51,.81,W,K)
+  }else if(shell===4||shell===7){
+   for(let j=0;j<2;j++){
+    const f=t=>xy(t*TAU,1.135+.13*sin(t*TAU*13+j*PI))
+    yarn(f,190,0,1,K,10)
+    yarn(f,190,0,1,j?W:z,6)
+   }
+   if(shell===7)ring(13,t=>{dot(...xy(t,1.25),10,z,11,t,K,2);dot(...xy(t,1.25),5,low)})
+  }else{
+   const n=[35,0,39,0,0,0,92][shell]
+   ring(n,(t,j)=>{
+    let L=shell===0?.15+.112*(j%3===0):shell===2?.2+.47*rnd():.21+.16*sin(6*t+phase)
+    let s=shell===6?.12:.043,pt=xy(t+s,1+L)
+    let col=j%3?tint:dark
+    if(shell===6)petal(...xy(t,.98),atan2(pt[1]-xy(t)[1],pt[0]-xy(t)[0]),L*130,3.5,-4,j%3?z:W)
+    else pen([xy(t,.98),xy(t+.01,1+.54*L),pt],col,j%3?2.3:4)
+    if(shell!==6){
+     dot(...pt,shell===0?6.6:3.4,col,shell===0?7.4:5,t,bg,1.3)
+     if(shell===0)dot(...pt,2.4,bg)
+    }
+   })
+  }
+  path(edge(1.04),K,tint,2.1)
+  path(edge(.98),u,W,1.9)
+  screen(edge(.96),u,v,low,rnd)
+  if(!reduced)path(edge(.79),u,K,3)
+  let seedSpot=(x,y,R,b=0,fill=K)=>{
+   dot(x,y,R,fill,R*.82,b,W,1.85)
+   dot(x,y,R*.64,v,R*.48,b)
+   dot(x,y,R*.32,fill,R*.27,b)
+   dot(x-.28*R,y-.24*R,R*.14,W)
+  }
+  switch(seed){
+   case 0:
+    for(let j=0;j<15;j++){
+     let t=j*2.4+phase,q=xy(t,.19+.49*sqrt((j+.4)/15))
+     seedSpot(...q,11+rnd()*7,t+.75)
+    }
+    break
+   case 1:
+    ring(12,(t,j)=>{
+     let pt=xy(t,.76)
+     petal(0,0,atan2(pt[1],pt[0]),Math.hypot(...pt),14,6,j%2?K:tint,W,1.3)
+     seedSpot(...xy(t,.625),6.4,t)
+    })
+    break
+   case 2:case 5:
+    for(let side of [-1,1]){
+     let inner=t=>{let x=242*(t-.5);return [x,sin(x*.016)*x*.33+side*25*sin(t*PI)]}
+     yarn(inner,42,0,1,K,5);chain(inner,16,.72,W,K)
+    }
+    for(let j=-3;j<=3;j++){
+     let x=(j+.03)*34,y=sin(x*.016)*x*.33
+     if(seed===2){
+      for(let l=0;l<10;l++)pen([[x,y],[x+l*2,y-9],[x+25+l*2,y-21-sin(l)*10]],W,1.17)
+     }
+     seedSpot(x,y,seed===2?10.5:15,j*.3)
+    }
+    break
+   case 3:
+    path(edge(.72),W,K,1.65)
+    for(let j=0;j<3;j++){
+     c.globalAlpha=.7
+     dot((j-1)*19,(j-1)*29,45,j===0?u:j===1?v:z,49,j*.2,K,1.2)
+     c.globalAlpha=1
+    }
+    pen([xy(-1.5,.84),[12,-29],[-9,32],xy(1.3,.85)],K,3)
+    seedSpot(10,-38,16,.7)
+    seedSpot(-7,36,12,.89)
+    break
+   case 4:
+    ring(8,(t,j)=>{
+     let pt=xy(t,.88)
+     petal(0,0,t,Math.hypot(...pt),30,12,j%2?K:z,W,2)
+     seedSpot(...xy(t,.49),18,t,j%2?u:K)
+    })
+    break
+   case 6:
+    for(let z of [-1,1]){
+     let pt=xy(z>0?0:PI,.79)
+     for(let j=0;j<11;j++)pen([[0,0],[pt[0]*.53,pt[1]*.43-26+j*4],pt],j%2?W:K,1.8)
+     seedSpot(z*62,12,19,.27*z)
+    }break
+   case 7:
+    for(let j=-3;j<=3;j++){
+     let n=5-Math.abs(j)
+     for(let k=0;k<n;k++){
+      let x=(k-(n-1)/2)*23,y=22*j
+      petal(x,y-15,1.58,38,16,1,k%2?K:z,W)
+      dot(x,y+3,5,v)
+     }
+    }
+  }
+  chain(t=>xy(TAU*t,.878),seed===4?60:46,.76,K,W)
+  dot(0,0,seed===2||seed===5?20:29,K,seed===2||seed===5?19:28,.16,W,2)
+  sign(0,0,-.18,(seed===2||seed===5?1.18:1.68),W,tint)
+  if(a===4||a===3||a===2){
+   for(let j=0;j<33;j++)dot(...xy(.91*rnd()+phase,1.13+rnd()*.37),1+rnd()*2.5,j%3?u:dark)
+  }
+ }
+ const pr=randomiser(key),ang=TAU*pr()
+ const plans=[
+ [[.32,.28,1.07],[.79,.76,.91],[.87,.13,.53],[.21,.82,.55]],
+ [[.2,.45,1.3],[.75,.12,.87],[.73,.72,.61]],
+ [[.46,.56,1.55],[.89,.13,1.04],[.25,.02,.54]],
+ [[.16,.24,.85],[.52,.16,.68],[.83,.33,.79],[.33,.72,.89],[.8,.78,.77]],
+ [[.14,.24,.96],[.59,.66,1.17],[.77,.09,.61]],
+ [[.32,.28,1.38],[.68,.8,.85],[.22,.84,.55],[.83,.27,.86]]
+ ]
+ const plan=(reduced?[[.24,.29,.92],[.69,.7,.63]]:plans[(day*5+seed+Math.floor(a/3)+4)%plans.length])
+ const objects=plan.map(([x,y,k],i)=>({x:x*1000+pr()*24,y:y*1000+pr()*27,rad:k,dir:ang+i*2.4+(pr()-.5),i}))
+ c.save();c.scale(scale,scale);c.lineJoin='round';c.lineCap='round';c.fillStyle=bg;c.fillRect(0,0,1000,1000)
+ // Echoes and stems are printed first. Every off-edge stroke has a partner.
+ if(!reduced)for(let j=0;j<14;j++){
+  const x=pr()*1000,y=pr()*1000,phi=pr()*TAU,col=j%3?clr(j):contrast
+  wrap(x,y,350,phi,1,73*j+key,rnd=>{
+   c.globalAlpha=.28
+   const wavy=t=>[t*422-211,49*sin(t*6.8+phi)]
+   yarn(wavy,38,0,1,col,j%2?8:20)
+   c.globalAlpha=.73
+   if(j%3===0)yarn(t=>[t*422-211,21+49*sin(t*6.8+phi)],37,0,1,col,2.3)
+   else chain(wavy,19,.99,col,bg)
+   c.globalAlpha=1
+  })
+ }
+ for(let {x,y,dir,i,rad} of objects){
+  const branches=reduced?2:rad>.75?4:3
+  for(let j=0;j<branches;j++){
+   const t=dir+TAU*j/branches+(pr()-.5)*.57
+   const mag=(.75+pr()*.45)*(.44+.56*rad)
+   wrap(...vec(x,y,65*rad,t),495,t,mag,key+i*88+j*17,rnd=>frond(rnd,(i*3+j+(day%4))%12))
+  }
+ }
+ for(let {x,y,dir,i,rad} of objects){
+  for(let j=0;j<(reduced?1:3);j++){
+   let theta=dir+.78+j*2.04,hand=j%2?-1:1
+   wrap(x,y,537,theta,rad,day+i+7*j,rnd=>{
+    const q=1.8+rnd()*2
+    const sweep=t=>[t*336+43*sin(q*t*2.7),hand*84*sin(t*q)-t*t*63]
+    const ink=clr(i+j+2)===bg?contrast:clr(i+j+2)
+    yarn(sweep,64,.04,1,K,13);yarn(sweep,64,.04,1,ink,9)
+    chain(sweep,19,.8,W,ink,.25,.97)
+    const [u,v]=sweep(1)
+    dot(u,v,20,ink,19,.47,K,1.7)
+    sign(u,v,.34,1.19,K,W)
+   })
+  }
+ }
+ for(let {x,y,dir,i,rad} of objects)wrap(x,y,363,dir,rad,3001+i*271+key,rnd=>pod(rnd,i+day%4))
+ c.restore()
+ printFlow(canvas,m)
+ if(fine)texture(canvas,key+cell*3+glyph)
+}
+
 const $=s=>document.getElementById(s),pad=n=>String(n).padStart(3,'0'),bloom='<svg class="flower" aria-hidden="true"><use href="#bloom"></use></svg>'
 let i=0,current,inks,linked=false,auto=true,noticeTimer,gen=0
 const pref='billyStudio_26_v1'
@@ -2144,6 +2779,9 @@ function today(){let t=new Date();return Math.max(0,Math.min(364,Math.round((Dat
 function dateOf(day,style='short'){return new Date(day.date+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',month:style,day:'numeric',year:'numeric'})}
 function colourSet(n){return library.palettes[n]||DAYS[n].p}
 const cache={}
+let lastMega=null,flowFrame=0,flowBase=null
+const megaLocks=Object.fromEntries(megaKeys.map(k=>[k,false]))
+function calendar(n){return mix?.mega?dailyMega(n):mix?dailyMix(n):null}
 let mix=null, tiled=false, lastMix=null, pins={a:false,b:false,m:false,w:false}
 const slotNames={a:'rhythm',b:'tension',m:'form source',w:'wild card'}
 const pickLists={a:STYLES.map(v=>v[0]),b:STYLES.map(v=>v[0]),m:MOTIFS.map(cap),w:WILD.map(v=>v[0])}
@@ -2218,10 +2856,12 @@ function palette(){
 }
 function go(n,follow=false,chosen=undefined){
  auto=follow;i=(n+365)%365
- if(chosen===undefined)chosen=mix?dailyMix(i):null
- if(!chosen||!mix||chosen.day!==mix.day)tiled=false
+ if(chosen===undefined)chosen=calendar(i)
+ flowBase=null;cancelAnimationFrame(flowFrame)
+ if(!chosen||!mix||chosen.day!==mix.day||!!chosen.mega!==!!mix.mega)tiled=false
  mix=chosen?{...chosen}:null
- if(mix&&!mix.old)lastMix={...mix}
+ if(mix?.mega)lastMega={...mix}
+ else if(mix&&!mix.old)lastMix={...mix}
  current=mix?makeMix(mix):DAYS[i]
  updateControls()
  const d=current
@@ -2236,7 +2876,7 @@ function go(n,follow=false,chosen=undefined){
  $('quotation').textContent=d.q[0];$('artist').textContent=d.q[1];$('author').href=d.q[3];$('author').title='Quote source · '+d.q[2];$('author').setAttribute('aria-label',d.q[1]+', source at '+d.q[2])
  fitTitle();palette();setHeart()
 }
-function showToday(){go(today(),true,mix?dailyMix(today()):null);window.scrollTo(0,0)}
+function showToday(){go(today(),true,calendar(today()));window.scrollTo(0,0)}
 $('today').onclick=$('home').onclick=showToday
 $('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1)
 function refresh(){if(auto&&today()!=i&&!document.querySelector('dialog[open]'))showToday()}
@@ -2246,7 +2886,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('select,input,textar
 $('love').onclick=()=>{let f=vault(),key=savedKey(),w=f.indexOf(key);if(w<0)f.push(key);else f.splice(w,1);setHeart();persist();notice(w<0?(localOK?'Added to favourites':'Added for this session'):'Removed from favourites')}
 $('remix').onclick=()=>{
  if(mix){
-  const picks=MIXPAL.map((_,n)=>n).filter(n=>n!==mix.a&&n!==mix.pal)
+  const picks=(mix.mega?megaPal:MIXPAL).map((_,n)=>n).filter(n=>n!==mix.a&&n!==mix.pal)
   go(i,false,{...mix,pal:randomChoice(picks)})
  }else{
   let candidates=PAL.filter(p=>p.join()!=inks.join());library.palettes[i]=randomChoice(candidates);palette();persist()
@@ -2267,14 +2907,14 @@ function tiles(){
    for(let key of library.mixes.slice().reverse()){let m=parseKey(key);if(m)items.push([m.day,m])}
    for(let n of library.hearts)if(Number.isInteger(n)&&DAYS[n])items.push([n,null])
  }else{
-  DAYS.forEach((d,n)=>{if(d.date.startsWith(month))items.push([n,mix?dailyMix(n):null])})
+  DAYS.forEach((d,n)=>{if(d.date.startsWith(month))items.push([n,calendar(n)])})
  }
  $('tiles').replaceChildren();$('empty').hidden=items.length>0
  $('gallery').scrollTop=0
  const queue=[]
  for(let [n,variant] of items){
    const d=variant?makeMix(variant):DAYS[n],o=document.createElement('button'),c=document.createElement('canvas'),caption=document.createElement('span')
-   c.width=c.height=280;caption.className='caption';caption.textContent=(variant?'Mix · ':'')+dateOf(d);o.append(c,caption,d.title)
+   c.width=c.height=280;caption.className='caption';caption.textContent=(variant?.mega?'Mega · ':variant?'Mix · ':'')+dateOf(d);o.append(c,caption,d.title)
    if(variant?library.mixes.includes(mixKey(variant)):library.hearts.includes(n))o.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#heart"></use></svg>')
    o.onclick=()=>{$('gallery').close();go(n,false,variant);window.scrollTo(0,0)}
    $('tiles').append(o);queue.push([c,n,variant])
@@ -2286,7 +2926,7 @@ function tiles(){
  }
  requestAnimationFrame(batch)
 }
-function archive(fav){$('galleryTitle').textContent=fav?'Favourites':mix?'Yearbook of mixes':'Yearbook';$('month').value=current.date.slice(0,7);$('months').hidden=fav;$('gallery').showModal();$('local').textContent=fav?(localOK?'Saved mixes and daily prints stay in this browser.':'Changes last for this session. Save a PDF to keep your favourite prints.'):'25 December 2026 to 24 December 2027';tiles()}
+function archive(fav){$('galleryTitle').textContent=fav?'Favourites':mix?.mega?'Mega Mix yearbook':mix?'Yearbook of mixes':'Yearbook';$('month').value=current.date.slice(0,7);$('months').hidden=fav;$('gallery').showModal();$('local').textContent=fav?(localOK?'Saved mixes and daily prints stay in this browser.':'Changes last for this session. Save a PDF to keep your favourite prints.'):'25 December 2026 to 24 December 2027';tiles()}
 $('gallery').onclose=()=>{stamp++;$('tiles').replaceChildren()}
 $('year').onclick=$('date').onclick=()=>archive(false);$('favs').onclick=()=>archive(true)
 $('month').onchange=tiles
@@ -2301,18 +2941,24 @@ function pinUI(){
   b.title=(pins[k]?'Unlock ':'Lock ')+slotNames[k]
   b.setAttribute('aria-label',b.title);b.querySelector('use').setAttribute('href',pins[k]?'#locked':'#unlocked')
  }
- const locked=Object.values(pins).every(Boolean)
+ const locked=Object.values(mix?.mega?megaLocks:pins).every(Boolean)
  $('surprise').disabled=!!mix&&locked
  $('surprise').title=locked&&mix?'Unlock a choice first':'Shuffle the unlocked ingredients'
 }
 function updateControls(){
+ const mega=!!mix?.mega
+ document.body.classList.toggle('mega',mega)
+ $('megaMode').setAttribute('aria-pressed',mega)
+ $('mixFields').hidden=$('swap').hidden=$('classicNotes').hidden=mega
+ $('megaFields').hidden=$('flowBar').hidden=$('resetMega').hidden=$('megaNotes').hidden=!mega
+ if(mega)refreshMega()
  document.body.classList.toggle('mixing',!!mix)
  $('original').setAttribute('aria-pressed',!mix)
- $('mixMode').setAttribute('aria-pressed',!!mix)
+ $('mixMode').setAttribute('aria-pressed',!!mix&&!mega)
  $('mixPanel').hidden=$('mixTip').hidden=$('showTile').hidden=!mix
  $('showTile').querySelector('span').textContent=tiled?'Single tile':'See repeat'
  $('showTile').setAttribute('aria-pressed',tiled)
- if(mix){
+ if(mix&&!mega){
   for(let k of Object.keys(pickLists)){
    const sel=$('mix'+k);sel.value=mix[k];sel.title=pickLists[k][mix[k]];sel.previousElementSibling.textContent=sel.title
    if(k==='a'||k==='b'){
@@ -2350,8 +2996,18 @@ for(let k of Object.keys(pickLists)){
  $('lock'+k).onclick=()=>{pins[k]=!pins[k];updateControls()}
 }
 $('original').onclick=()=>{if(!mix)return;go(i,auto,null)}
-$('mixMode').onclick=()=>{if(mix)return;go(i,auto,lastMix?.day===i?lastMix:dailyMix(i))}
+$('mixMode').onclick=()=>{if(mix&&!mix.mega)return;go(i,auto,lastMix?.day===i?lastMix:dailyMix(i))}
 $('surprise').onclick=()=>{
+ if(mix?.mega){
+  const m={...mix}
+  for(const k of megaKeys){
+   if(megaLocks[k])continue
+   const n=k==='a'?20:8
+   m[k]=(m[k]+1+Math.floor(Math.random()*(n-1)))%n
+  }
+  if(m.pal===m.a)m.pal=-1
+  go(i,false,m);return
+ }
  const m={...(mix||dailyMix(i))};delete m.old
  for(let k of Object.keys(pickLists)){
   if(mix&&pins[k])continue
@@ -2369,12 +3025,13 @@ $('notes').onclick=()=>{
 }
 function recipeLink(){
  const url=location.protocol==='file:'?new URL('https://marccraigartist.github.io/billys-pattern-studio/'):new URL(location.origin+location.pathname)
- url.hash='mix='+mixKey(mix);return url.href
+ url.hash=mix.mega?'mega='+mixKey(mix).slice(2):'mix='+mixKey(mix);return url.href
 }
 $('shareMix').onclick=()=>copyText(recipeLink(),'Link to this mix copied')
 function start(){
- const chosen=location.hash.startsWith('#mix=')?parseKey(location.hash.slice(5)):null
+ const chosen=location.hash.startsWith('#mega=')?parseKey('m.'+location.hash.slice(6)):location.hash.startsWith('#mix=')?parseKey(location.hash.slice(5)):null
  if(chosen){go(chosen.day,false,chosen);return}
+ if(location.hash==='#mega'){go(today(),true,dailyMega(today()));return}
  if(location.hash==='#daily'){go(today(),true,null);return}
  go(today(),true,dailyMix(today()))
 }
@@ -2399,11 +3056,11 @@ function paper(art,only){
  if(only){c.drawImage(art,19,143,558,558);return canvas}
  flower(48,39,11)
  text('Billy’s Pattern Studio',66,44,'bold 15px Fraunces')
- text((mix?'MIX   /   DAY ':'DAY ')+pad(i+1)+' / 365',558,43,'11px "DM Mono"',RED,'right')
+ text((mix?.mega?'MEGA MIX   /   DAY ':mix?'MIX   /   DAY ':'DAY ')+pad(i+1)+' / 365',558,43,'11px "DM Mono"',RED,'right')
  box(38,60,520,.65,'#c9c4ba')
  text(d.title,37,99,'bold 32px Fraunces',INK,'left',353)
  text(dateOf(d,'long'),558,98,'13px "DM Sans"',MUTED,'right',154)
- text(d.src.join('   ×   '),39,122,'bold 12.5px "DM Sans"',INK)
+ text(d.src.join(mix?.mega?' × ':'   ×   '),39,122,mix?.mega?'bold 11.35px "DM Sans"':'bold 12.5px "DM Sans"',INK)
  c.drawImage(art,38,141,395,395)
  for(let j=0;j<6;j++){
   const y=141+j*67.4;box(450,y,108,42,inks[j]);text(inks[j],504,y+56,'10.5px "DM Mono"',MUTED,'center')
@@ -2446,7 +3103,7 @@ async function prepare(only){
  $('sheet').setAttribute('aria-pressed',!only);$('only').setAttribute('aria-pressed',only)
  $('saveNote').textContent='Preparing your A4 page…';$('share').hidden=true
  $('tileLink').hidden=!mix
- $('sheet').textContent=mix?'Mix sheet':'Daily sheet'
+ $('sheet').textContent=mix?.mega?'Mega sheet':mix?'Mix sheet':'Daily sheet'
  for(let id of ['pdfLink','imageLink','openPDF','tileLink'])$(id).removeAttribute('href')
  try{
   await Promise.all([document.fonts.ready,document.fonts.load('italic 17px Fraunces'),document.fonts.load('bold 25px Fraunces')])
@@ -2459,7 +3116,7 @@ async function prepare(only){
   const jpg=await new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(),'image/jpeg',.955))
   out.width=out.height=1
   if(stamp!==exportJob)return
-  const pdf=makePDF(jpg),file='Billy_'+(mix?'Mix_'+mixKey(mix).replaceAll('.','-'):pad(i+1))+'_'+current.title.replaceAll(' ','_')+(only?'_Art':'_Sheet')+'_A4'
+  const pdf=makePDF(jpg),file='Billy_'+(mix?(mix.mega?'Mega_':'Mix_')+mixKey(mix).replaceAll('.','-'):pad(i+1))+'_'+current.title.replaceAll(' ','_')+(only?'_Art':'_Sheet')+'_A4'
   files=[URL.createObjectURL(pdf),URL.createObjectURL(jpg)]
   $('pdfLink').href=$('openPDF').href=files[0];$('imageLink').href=files[1];$('pdfLink').download=file+'.pdf';$('imageLink').download=file+'.jpg'
   $('saveNote').textContent='A4 portrait · 210 × 297 mm. On iPad, open the PDF and choose Share, then Save to Files.'
@@ -2479,6 +3136,64 @@ $('share').onclick=async()=>{if(toShare)try{await navigator.share(toShare)}catch
 $('saveDialog').onclose=dispose
 $('save').onclick=()=>{$('saveDialog').showModal();prepare(false)}
 $('sheet').onclick=()=>prepare(false);$('only').onclick=()=>prepare(true)
+// A second set of controls lets Billy return to a mix with her choices intact.
+const fieldList=megaKeys.map((key,j)=>{
+ const slot=$('mixFields').firstElementChild.cloneNode(true)
+ const sel=slot.querySelector('select'),label=slot.querySelector('label'),lock=slot.querySelector('.lock')
+ label.htmlFor=sel.id='nature-'+key;label.textContent=megaLabels[j]
+ lock.id='pin-'+key
+ const shown=slot.querySelector('.selectedName')
+ const options=key==='a'?STYLES:megaWords[key]
+ sel.replaceChildren(...options.map((row,n)=>new Option(row[0],n)))
+ sel.onchange=()=>go(i,false,{...mix,[key]:Number(sel.value)})
+ lock.onclick=()=>{megaLocks[key]=!megaLocks[key];refreshMega();pinUI()}
+ $('megaFields').append(slot)
+ return {key,sel,lock,shown,label:megaLabels[j]}
+})
+function refreshMega(){
+ $('fluid').value=mix.flow??48
+ $('level').value=$('fluid').value
+ const notes=$('megaNotes');notes.replaceChildren()
+ for(let {key,sel,lock,shown,label} of fieldList){
+  const n=mix[key],opt=key==='a'?STYLES[n]:megaWords[key][n],pinned=megaLocks[key]
+  sel.value=n;sel.title=shown.textContent=opt[0]
+  lock.title=(pinned?'Unlock ':'Lock ')+label.toLowerCase()
+  lock.setAttribute('aria-pressed',pinned);lock.setAttribute('aria-label',lock.title)
+  lock.querySelector('use').setAttribute('href',pinned?'#locked':'#unlocked')
+  const p=document.createElement('p'),strong=document.createElement('strong')
+  strong.textContent=label+' · '+opt[0]
+  p.append(strong,document.createElement('br'),key==='a'?INTRO[n]:opt[1]);notes.append(p)
+ }
+}
+$('megaMode').onclick=()=>{if(!mix?.mega)go(i,auto,lastMega?.day===i?lastMega:dailyMega(i))}
+$('resetMega').onclick=()=>{go(i,false,dailyMega(i));notice('Restored the day’s Mega Mix')}
+$('fluid').oninput=()=>{
+ if(!mix?.mega)return
+ auto=false
+ const flow=Number($('fluid').value)
+ if(flow===48)delete mix.flow
+ else mix.flow=flow
+ lastMega={...mix};current.mix={...mix};$('level').value=flow;setHeart()
+ cancelAnimationFrame(flowFrame)
+ flowFrame=requestAnimationFrame(()=>{
+  const canvas=$('swatch'),tmp=document.createElement('canvas')
+  if(!flowBase){
+   flowBase=document.createElement('canvas')
+   flowBase.width=flowBase.height=560
+   megaPrint(flowBase,{...mix,flow:0},inks,false)
+  }
+  tmp.width=tmp.height=flowBase.width
+  tmp.getContext('2d').drawImage(flowBase,0,0)
+  printFlow(tmp,mix)
+  const count=tiled?2:1,h=canvas.width/count,c=canvas.getContext('2d')
+  for(let x=0;x<count;x++)for(let y=0;y<count;y++)c.drawImage(tmp,h*x,h*y,h,h)
+ })
+}
+$('fluid').onchange=()=>{
+ cancelAnimationFrame(flowFrame)
+ draw($('swatch'),i,inks,mix,tiled)
+}
+
 start();pinkEdges();document.fonts.ready.then(fitTitle)
 
 </script>
